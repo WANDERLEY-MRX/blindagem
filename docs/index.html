@@ -60,7 +60,7 @@
             <code id="hero-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
             <button type="button" class="copy-button" data-copy-target="hero-command" aria-label="Copiar comando de instalação">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-              <span>Copiar</span>
+              <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copiar</span>
             </button>
           </div>
           <a class="button button-light button-arrow" href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
@@ -363,7 +363,7 @@
           <code id="install-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
           <button type="button" class="copy-button" id="copy-command" data-copy-target="install-command" aria-label="Copiar comando de instalação">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-            <span>Copiar</span>
+            <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copiar</span>
           </button>
         </div>
       </div>
@@ -389,11 +389,13 @@
         </div>
         <div class="report-window" data-report-window>
           <div class="report-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>relatório-final.md</b><span class="report-gate">gate: PASS</span></div>
+          <div class="report-prompt" aria-hidden="true"><span class="rp-caret">&gt;</span> <span class="rp-typed">audita antes de publicar, sem alterar código</span><span class="rp-spinner"></span></div>
           <div class="report-body">
             <div class="report-lines" aria-hidden="true">
               <p class="report-line"><span class="rl-tag tag-ok">confirmed</span> IDOR em /api/pedidos, traço completo</p>
               <p class="report-line"><span class="rl-tag tag-warn">needs_validation</span> RLS depende de config fora do repo</p>
               <p class="report-line"><span class="rl-tag tag-no">rejected</span> XSS barrado pela camada de escape</p>
+              <p class="report-line"><span class="rl-tag tag-ok">diff</span> patch mínimo aguardando sua autorização</p>
               <p class="report-line"><span class="rl-tag tag-gate">gate</span> 20/20 seções · validate-gate.cjs PASS</p>
             </div>
             <div class="report-score" aria-hidden="true">
@@ -412,11 +414,13 @@
     <section class="faq" id="faq" data-header-theme="light" aria-labelledby="faq-title">
       <h2 class="section-title reveal" id="faq-title">Perguntas frequentes</h2>
       <div class="faq-grid reveal">
+        <article><h3>O que ela faz, na prática?</h3><p>Mapeia, caça, refuta e entrega veredito com traço.</p></article>
         <article><h3>Quanto custa?</h3><p>Baixar é grátis: repo público. Fontes com licença dos autores; material original ainda sem licença aberta.</p></article>
         <article><h3>Instalei. E agora?</h3><p>Peça: “audita antes de publicar”. Sai mapa, vereditos e o que falta confirmar.</p></article>
         <article><h3>Ela mexe no meu código?</h3><p>Não. Só lê. Correção só com sua ordem, com teste e re-scan.</p></article>
         <article><h3>Funciona no meu agente?</h3><p>Claude Code, Codex, Cursor, OpenCode e quem aceite Agent Skills.</p></article>
         <article><h3>Isso garante que meu site está seguro?</h3><p>Não. Desconfie de quem garante. Aqui sai evidência e limite escrito.</p></article>
+        <article><h3>De onde vêm as regras?</h3><p>De 15 fontes nomeadas, com licença e commit.</p></article>
         <article><h3>Como fico na versão nova?</h3><p>Rode o comando de novo. O CI reprova versão divergente.</p></article>
       </div>
     </section>
@@ -458,15 +462,16 @@
     </section>
 
     <!-- CTA FINAL -->
-    <section class="final-cta" id="cta-final" data-header-theme="blue" aria-label="Prova antes de publicar">
+    <section class="final-cta" id="cta-final" data-header-theme="light" aria-label="Prova antes de publicar">
       <div class="final-cta-sticky">
         <div class="final-blob" aria-hidden="true"></div>
+        <p class="final-cta-small">15 fontes · 85 referências · gate de 20 seções</p>
         <h2 class="final-cta-title">Peça a auditoria.<br>Prove antes de publicar.</h2>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" data-header-theme="dark">
+  <footer class="site-footer" data-header-theme="light">
     <div class="footer-top">
       <div class="footer-install">
         <h2>Antes de publicar,<br>peça a prova</h2>
@@ -476,7 +481,7 @@
           <code id="footer-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
           <button type="button" class="copy-button copy-button-dark" data-copy-target="footer-command" aria-label="Copiar comando de instalação">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-            <span>Copiar</span>
+            <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copiar</span>
           </button>
         </div>
       </div>
@@ -501,7 +506,7 @@
       <p><strong>Blindagem</strong> <span data-version>v6.1.0</span> · feita por Wanderley</p>
       <p>Sem promessa de segurança absoluta: processo, evidência e limite.</p>
     </div>
-    <div class="footer-wordmark" aria-hidden="true">BLINDAGEM</div>
+    <button type="button" class="footer-wordmark" data-back-top aria-label="Voltar ao topo">BLINDAGEM</button>
   </footer>
 </body>
 </html>
