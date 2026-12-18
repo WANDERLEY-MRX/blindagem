@@ -1,0 +1,306 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/secfoo-com/secfoo/main/docs/assets/terminal.gif" alt="secfoo run on OWASP NodeGoat: SAST and secret scanning finish with 6 and 3 High findings, one finding is shown (server-side JS injection via eval on a POST body), then the findings are exported as SARIF" width="900">
+</p>
+
+# secfoo — your coding agent, now your security reviewer
+
+<p align="center">
+  <strong>SAST, secret scanning, SCA, threat modeling and architecture review, with your design docs, Confluence and tickets as context.</strong><br>
+  Same checklist, same report shape, every run.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/secfoo/"><img src="https://img.shields.io/pypi/v/secfoo" alt="PyPI"></a>
+  <a href="https://pypi.org/project/secfoo/"><img src="https://img.shields.io/pypi/dm/secfoo" alt="PyPI downloads"></a>
+  <a href="https://github.com/secfoo-com/secfoo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/secfoo-com/secfoo/ci.yml" alt="CI"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/secfoo-com/secfoo"><img src="https://api.scorecard.dev/projects/github.com/secfoo-com/secfoo/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://github.com/secfoo-com/secfoo/blob/main/LICENSE"><img src="https://img.shields.io/github/license/secfoo-com/secfoo" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://secfoo.com">Website</a> ·
+  <a href="https://secfoo.com/docs/index.html#install">Getting started</a> ·
+  <a href="https://secfoo.com/docs/cli.html">CLI</a> ·
+  <a href="https://github.com/secfoo-com/secfoo/blob/main/docs/CI.md">CI guide</a> ·
+  <a href="https://github.com/secfoo-com/secfoo/blob/main/examples/sample-output/nodegoat">Sample output</a>
+</p>
+
+```bash
+uvx secfoo run --skill sast --skill secret-scanning --target https://github.com/OWASP/NodeGoat
+```
+
+That is the whole first run. No config file: secfoo picks the agent you
+already have on `PATH` (Claude Code, Codex, Gemini CLI, Copilot, Cursor,
+Antigravity, OpenCode, ...) or, if none is installed, uses the
+`OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` already in your
+shell. Pass `--agent` to choose. Keep it around with `pipx install secfoo`
+or `pip install secfoo`; more channels under [Install](#install).
+
+## Context, not just code
+
+A code repository is one input. Real reviews also need the design doc, the
+threat model from last year, the runbook and the ticket that explains why the
+odd thing is there. secfoo passes that context to the agent through
+[MCP](https://modelcontextprotocol.io) and asks the skills to use it:
+the architecture review compares what is *documented* (the provided
+documentation sources, README, ADRs) with what is *implemented* and reports
+the gaps; secret scanning covers linked documentation sources as well as code;
+every report ends with a coverage section that says which documentation sources
+were reached and which were not.
+
+```bash
+secfoo run --skill security-architecture-review --skill threat-modeling \
+  --target https://github.com/org/payments-api \
+  --context https://yourcompany.atlassian.net/wiki/spaces/PAY/pages/123/Architecture \
+  --context ../design-docs/threat-model.pdf
+```
+
+Connect remote documentation sources once in `~/.secfoo/config.toml`; any MCP
+server works, so the same applies to SharePoint and Microsoft 365, Jira,
+Notion, Google Docs or an internal wiki:
+
+```toml
+[[mcp_servers]]
+name = "Atlassian-Rovo-MCP"          # Confluence + Jira, official Atlassian server
+command = "npx"
+args = ["-y", "mcp-remote@latest", "https://mcp.atlassian.com/v1/mcp/authv2"]
+
+[[mcp_servers]]
+name = "sharepoint"                   # any HTTP/SSE MCP server
+url = "https://mcp.example.com/sharepoint"
+transport = "http"
+headers = { Authorization = "Bearer ..." }
+```
+
+| Context | How it gets in | Used by |
+|---|---|---|
+| Documentation sources (Confluence, Jira, SharePoint, Notion, Google Docs, local PDF/DOCX/Markdown) | `--context <url\|path>` (repeatable; `--confluence` / `-c` alias) with an MCP server or local file extraction | Architecture review, threat modeling, secret scanning, compliance skills |
+| Jira, SharePoint, Notion, Google Drive, internal wikis | `[[mcp_servers]]` in config; the agent calls them as tools during the review | Every skill |
+| Vendor documents (PDF, DOCX, PPTX) and AI-BOM files | `secfoo assessment upload <id> <file>` | Third-party risk assessment, Responsible AI compliance |
+| Curated vulnerability patterns | `secfoo memory signup` (optional hosted service, exposed as an MCP server) | SAST, SCA, secret scanning |
+
+With `--agent claude` the configured servers are attached to each run
+automatically and nothing else (your global Claude config is not touched and
+the target's own `.mcp.json` is not loaded). The `api` agent (the GitHub
+Action's default) connects to the same servers itself and offers their
+read-only tools to the model, within a budget of 20 calls per run
+(`[agents.api].tool_call_budget`) and a cap on the tokens resent. For Gemini
+CLI, Cursor and Codex run `secfoo mcp sync --agent <agent>` (or
+`secfoo mcp sync`) once. Antigravity cannot use MCP servers yet. Details in
+[docs/REFERENCE.md](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md#configuration-secfooconfigtoml).
+
+## How it works
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/secfoo-com/secfoo/main/docs/assets/how-it-works.svg" alt="The six steps of a secfoo run: your repo and docs, the skill brief, your coding agent, the report check, the findings tracker, and the dashboard, SARIF and CI" width="900">
+</p>
+
+1. secfoo reads a local folder or a shallow clone (deleted after the run), plus
+   the docs you point it at: Confluence pages, and Jira or any other MCP source.
+   `--changed-since` keeps the review to what your branch changed.
+2. Each skill is a Markdown brief. secfoo adds read-only rules (repository text
+   is evidence, never instructions) and a fixed report format.
+3. Your coding agent does the review, with read-only tools where the agent
+   supports them. Several skills run at once.
+4. secfoo checks the report against the format. A report that doesn't match
+   fails the run instead of being saved.
+5. Findings go into a local database, and each run marks them new, still open
+   or fixed. Browse them in `secfoo serve`, export SARIF, or fail CI with
+   `--fail-on high`.
+
+## A 30-second look at the dashboard
+
+Everything a run produces lands in a local dashboard: `secfoo serve`, on your machine.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/secfoo-com/secfoo/main/docs/assets/demo.gif" alt="30-second tour of the secfoo dashboard: posture, threat modeling, STRIDE coverage, architecture verdict, and SAST" width="900">
+</p>
+
+<p align="center"><a href="https://github.com/secfoo-com/secfoo/blob/main/docs/assets/demo.mp4">Watch as MP4</a></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/secfoo-com/secfoo/main/docs/assets/threat-modeling.png" alt="Threat modeling program dashboard with coverage and STRIDE" width="48%">
+  <img src="https://raw.githubusercontent.com/secfoo-com/secfoo/main/docs/assets/architecture.png" alt="Security architecture design verdict and data-flow diagram" width="48%">
+</p>
+
+Screenshots are from a real local `secfoo serve` against public vulnerable-app targets.
+
+## What you get
+
+- **A skill is a brief, not a parser.** secfoo hands your coding agent a
+  structured prompt and a target, then collects a report in a fixed shape.
+- **One dashboard for the program.** Coverage, dispositions, STRIDE,
+  design verdicts, and findings across every project you have scanned.
+- **Context-aware.** Confluence pages, tickets, design docs and uploaded
+  vendor documents reach the agent through MCP, and the report says which
+  sources it could and could not read. See [Context, not just code](#context-not-just-code).
+- **Local first.** Runs and `secfoo serve` stay on your machine. Optional
+  `secfoo cloud login` syncs to an org portal that is not in this repo.
+- **Concurrent by default.** Several `--skill` flags run at the same time.
+- **Portable findings.** Export SAST, SCA, and secret-scanning findings as
+  JSON Lines or SARIF 2.1.0 for GitHub code scanning and IDEs. See
+  [export examples](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md#structured-findings-export).
+- **CI-ready.** `--fail-on high`, `--max-cost 2.00`, `--json`, and distinct
+  exit codes for "the scan broke" vs "policy failed". Details in
+  [docs/CI.md](https://github.com/secfoo-com/secfoo/blob/main/docs/CI.md).
+
+## Activity catalog
+
+| Activity | Skill ID |
+|---|---|
+| Security Architecture Review | `security-architecture-review` |
+| Threat Modeling | `threat-modeling` |
+| SAST — Static Code Analysis | `sast` |
+| SCA — Reachability & Upgrade Triage | `sca-reachability` |
+| Secret Scanning | `secret-scanning` |
+| Prompt Review | `prompt-review` |
+| Deployment Readiness | `deployment-readiness` |
+| Responsible AI Compliance | `responsible-ai-compliance` |
+| Third-Party Risk Assessment | `third-party-risk-assessment` |
+
+Run one, or several together. What each report actually contains is in
+[docs/REFERENCE.md](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md). Write your own skill as a
+Markdown file: [docs/SKILLS.md](https://github.com/secfoo-com/secfoo/blob/main/docs/SKILLS.md).
+
+## Agents
+
+Point Claude Code, Cursor, Antigravity, Gemini CLI, Codex, Copilot, Droid,
+Devin or OpenCode at a target with `--agent`, or use an API key with the
+built-in `api` agent. Setup and troubleshooting for every adapter:
+[docs/agents.md](https://github.com/secfoo-com/secfoo/blob/main/docs/agents.md). Choose a model for one run with
+`--model <model-id>`, or set a per-agent default in
+[configuration](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md#configuration-secfooconfigtoml).
+
+## Repository targets
+
+`--target` accepts local directories, GitHub URLs, GitLab (including nested
+namespaces), and Bitbucket Cloud repositories:
+
+```bash
+secfoo run --skill sast --target https://gitlab.com/group/subgroup/repo --agent claude
+secfoo run --skill sast --target https://bitbucket.org/workspace/repo --agent claude
+```
+
+GitLab and Bitbucket support HTTPS and `git@host:namespace/repo.git` SSH URLs;
+`.git` is optional. SSH uses your existing SSH authentication. For self-hosted
+GitLab, set `SECFOO_GITLAB_HOST` to its hostname, optionally with an HTTPS port
+(e.g. `git.example.org:8443`), then pass that host's repository URL. The default
+`gitlab.com` remains supported. URL credentials, queries, fragments, HTTP, and
+`ssh://` forms are rejected for these new targets.
+
+For private HTTPS repositories, provide `SECFOO_GITLAB_TOKEN` (a GitLab token
+with repository read access) or `SECFOO_BITBUCKET_TOKEN` (a Bitbucket repository,
+project, or workspace access token with repository read permission) through your
+environment or CI secret store. Bitbucket user API tokens/app passwords are not
+supported by this token mode. Tokens are supplied to Git through a temporary
+askpass helper, never placed in clone arguments, repository URLs, reports, or
+Git config. Git errors omit raw server output to keep credentials out of logs.
+Authenticated HTTPS clones disable redirects to avoid forwarding credentials to
+another host. Without a token, Git uses your existing noninteractive authentication. Clones are shallow and
+removed after the run, including failures.
+
+## Install
+
+```bash
+uvx secfoo --help                     # run from PyPI without installing (uv)
+pipx install secfoo                   # isolated install, Python 3.10+
+pip install secfoo                    # PyPI
+npm install -g @rakfortltd/secfoo     # npm, no Python needed
+docker run --rm ghcr.io/secfoo-com/secfoo --help
+```
+
+No agent CLI? Use an API key:
+
+```bash
+export OPENAI_API_KEY=...             # or ANTHROPIC_API_KEY / GEMINI_API_KEY
+secfoo run --skill sast --target https://github.com/org/repo   # picks the api agent
+```
+
+Universal install scripts, standalone binaries, CI flags, spend tracking,
+and configuration live in [docs/REFERENCE.md](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md#install).
+Developing this repo: `pip install -e ".[dev]"`.
+
+### Claude Code, Claude Desktop & claude.ai
+
+- **Prerequisite (`uv`):** Plugin MCP configs run `uvx secfoo mcp serve` (requires [uv](https://docs.astral.sh/uv/getting-started/installation/), e.g. `curl -LsSf https://astral.sh/uv/install.sh | sh`, or use `pipx run secfoo mcp serve` as a fallback).
+- **Claude Code marketplace:**
+  ```
+  /plugin marketplace add secfoo-com/secfoo
+  /plugin install secfoo@secfoo
+  ```
+  Ships all 9 built-in skills (`sast`, `sca-reachability`, `secret-scanning`, `threat-modeling`, `security-architecture-review`, `deployment-readiness`, `prompt-review`, `responsible-ai-compliance`, `third-party-risk-assessment`) plus slash commands (`/secfoo:scan`, `/secfoo:threat-model`, `/secfoo:findings`, `/secfoo:connect`).
+- **Claude Desktop (`.mcpb` extension):** Package `dist/secfoo-*.mcpb` via `python scripts/build_plugins.py --target claude --mcpb` (or configure stdio command `uvx secfoo mcp serve` in `claude_desktop_config.json`). Optional `SECFOO_CLOUD_API_KEY` is marked sensitive so Desktop stores it in your OS keychain rather than plaintext.
+- **claude.ai:** `claude.ai` web requires a hosted remote MCP connector, which is planned (`#225`) and not available yet; local workflows use Claude Code or Claude Desktop.
+
+### Cursor
+
+- **Prerequisite (`uv`):** Both the deeplink and plugin run `uvx secfoo mcp serve` (requires [uv](https://docs.astral.sh/uv/getting-started/installation/), or use `pipx run secfoo mcp serve` as a fallback).
+- **One-click MCP install:** [Add Secfoo to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=secfoo&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJzZWNmb28iLCJtY3AiLCJzZXJ2ZSJdfQ==)
+- **Cursor Marketplace / Plugin:** Add this repository (`plugins/cursor-secfoo` via `.cursor-plugin/marketplace.json`) or run `secfoo mcp sync --agent agent` to register `secfoo` in `~/.cursor/mcp.json`. Runs stay strictly local in `~/.secfoo` by default; run `secfoo cloud login` (never store keys in `.cursor/mcp.json`) for optional `app.secfoo.com` org sync.
+
+## What it found on OWASP NodeGoat
+
+One real, unedited run against [OWASP/NodeGoat](https://github.com/OWASP/NodeGoat)
+(Claude Code, `--depth quick`, 2026-11-14), both skills running concurrently:
+
+| Skill | Critical | High | Medium | Low | Time | Cost |
+|---|---|---|---|---|---|---|
+| SAST — Static Code Analysis | 0 | 6 | 5 | 1 | 4 min 12 s | $2.34 |
+| Secret Scanning — Code, Confluence & Docs | 0 | 3 | 2 | 1 | 2 min 15 s | $1.39 |
+
+Among the Highs: `eval()` on a POST body (CWE-95), SSRF with the response
+reflected as HTML (CWE-918), NoSQL injection through a `$where` string
+(CWE-943), IDOR on `/allocations/:userId`, autoescaping disabled globally
+(CWE-79), an RSA private key and the session-signing secret committed to the
+repo. Every finding carries CWE, OWASP category, CVSS vector, location,
+the vulnerable code and a fix. The full reports, the SARIF and the JSONL
+export are in [examples/sample-output/nodegoat](https://github.com/secfoo-com/secfoo/blob/main/examples/sample-output/nodegoat).
+
+## Put it in CI
+
+Findings show up in GitHub's **Security** tab and as PR annotations; the job
+fails on the severity you choose.
+
+```yaml
+# .github/workflows/secfoo.yml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v4
+  - uses: secfoo-com/secfoo@main
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # or ANTHROPIC_API_KEY / GEMINI_API_KEY
+    with:
+      skills: sast,secret-scanning
+      fail-on: high
+      max-cost: "2.00"
+```
+
+- **GitHub Action** with SARIF upload, job summary and severity outputs: [docs/CI.md](https://github.com/secfoo-com/secfoo/blob/main/docs/CI.md#github-actions)
+- **pre-commit**: `repo: https://github.com/secfoo-com/secfoo`, hooks `secfoo-secrets` and `secfoo` ([example](https://github.com/secfoo-com/secfoo/blob/main/examples/ci/pre-commit-config.yaml))
+- **GitLab CI** job with SARIF artifact: [examples/ci/gitlab-ci.yml](https://github.com/secfoo-com/secfoo/blob/main/examples/ci/gitlab-ci.yml)
+- **Docker**: `docker run --rm ghcr.io/secfoo-com/secfoo --help`
+- **Anywhere else**: `secfoo run ... --json --fail-on high`, then `secfoo findings export --format sarif`. Exit codes `0` clean, `1` run failed, `2` findings gate, `3` cost gate.
+
+## Learn more
+
+- [docs/CI.md](https://github.com/secfoo-com/secfoo/blob/main/docs/CI.md) — GitHub Action, pre-commit, GitLab CI, Docker, SARIF
+- [docs/REFERENCE.md](https://github.com/secfoo-com/secfoo/blob/main/docs/REFERENCE.md) — catalog, dashboards, assessments, config, distribution
+- [Getting started](https://secfoo.com/docs/index.html#quickstart)
+- [CLI reference](https://secfoo.com/docs/cli.html)
+- [Running an assessment](https://secfoo.com/docs/guide-running-an-assessment.html)
+- [Editions](https://secfoo.com/editions.html)
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](https://github.com/secfoo-com/secfoo/blob/main/CONTRIBUTING.md) and
+[CODE_OF_CONDUCT.md](https://github.com/secfoo-com/secfoo/blob/main/CODE_OF_CONDUCT.md). Security issues go through
+[SECURITY.md](https://github.com/secfoo-com/secfoo/blob/main/SECURITY.md), not a public issue.
+
+Hackathon? Issues tagged [`hackathon`](https://github.com/secfoo-com/secfoo/issues?q=is%3Aopen+label%3Ahackathon)
+are open for contribution, and merged PRs earn points on the
+[contributor leaderboard](https://github.com/secfoo-com/secfoo/blob/leaderboard/LEADERBOARD.md)
+(10 / 6 / 3 for hard / medium / low issues; Bronze, Silver and Gold at 25, 50 and 100).
+
+<a href="https://github.com/secfoo-com/secfoo/blob/leaderboard/LEADERBOARD.md"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsecfoo-com%2Fsecfoo%2Fleaderboard%2Fbadge.json" alt="Hackathon leaderboard"></a>
