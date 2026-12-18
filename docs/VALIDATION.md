@@ -13,7 +13,7 @@ node skills/blindagem/scripts/freshness.cjs --fail-on-vencido
 
 `sync-site.cjs --check` confere se landing, README, CITATION e index da raiz continuam coerentes com a versão e as contagens da skill.
 
-`validate-repo.cjs` confere a estrutura pública, o frontmatter da skill, as 69 referências, JSONs da raiz, links relativos da documentação e padrões óbvios de segredo ou caminho local no material próprio.
+`validate-repo.cjs` confere a estrutura pública, o frontmatter da skill, as 78 referências, JSONs da raiz, links relativos da documentação e padrões óbvios de segredo ou caminho local no material próprio.
 
 `check-skill.cjs` confere versão, índice, manifestos SHA-256, contagem dos originais, templates, benchmark, matriz de frescor e testes internos.
 

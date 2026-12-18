@@ -5,7 +5,7 @@ A Blindagem separa instrução, referência, prova e apresentação. Isso permit
 ```text
 skills/blindagem/
 ├── SKILL.md                    # regras-mestras e protocolo USO TOTAL
-├── references/01-69            # método, stack, gates, triagens e prova
+├── references/01-78            # método, stack, gates, triagens e prova
 ├── references/*-originais/     # fontes de terceiro atribuídas e inertes
 ├── templates/                  # gate, ledger, findings, selo e sandbox
 ├── scripts/                    # validadores executáveis e testes
@@ -20,7 +20,8 @@ skills/blindagem/
 3. **Gates técnicas:** SAST, falso positivo, revisão diferencial, supply chain, CVSS, defaults, GitHub Actions e correção provada.
 4. **Revisão e arquitetura:** PR, vibe coding, threat model, CI/CD, segredos, autorização por objeto e SCA.
 5. **Catálogo sob demanda:** roteamento para classes não cobertas, sem carregar 818 skills em bloco.
-6. **Prova:** frescor, ciclo de vida, selo, benchmark e sandbox.
+6. **Ofensiva por classe:** 191 skills em 10 domínios como lente defensiva; operação só com escopo escrito.
+7. **Prova:** frescor, ciclo de vida, selo, benchmark e sandbox.
 
 ## Precedência
 

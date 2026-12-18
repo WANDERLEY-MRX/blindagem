@@ -1,8 +1,8 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v5.0.0 ('Selo e Prova'). Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 8 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills e Top 9 da Snyk item por item (Refs. 59-65), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-13), nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.0.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 12 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk item por item (Refs. 59-65) e Fonte 9 ofensiva completa e inerte (191 skills em 10 dominios, Refs. 70-72), Fonte 10 Claude-BugHunter completa e inerte (87 skills, Refs. 74-75), Fonte 11 Supabase oficial completa e inerte (Ref. 76) e Fonte 12 agentes/skills/MCP em sintese+catalogo (Refs. 77-78), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-17), nunca para pular fonte ou item.",
   "domain": "cybersecurity",
-  "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs",
+  "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0",
   "name": "blindagem",
   "references": [
     {
@@ -701,6 +701,72 @@
         "containers"
       ],
       "when": "executar build/teste/servidor/fuzzer/binario/script do alvo (so com autorizacao escrita + sandbox)"
+    },
+    {
+      "file": "references/70-fonte9-indice-e-status.md",
+      "tags": [
+        "fonte-9",
+        "ofensivo",
+        "indice",
+        "191-skills",
+        "10-dominios",
+        "status"
+      ],
+      "when": "sempre: cada dominio F9-01 a F9-10 marcado APLICADA ou N/A justificado no gate"
+    },
+    {
+      "file": "references/71-fonte9-metodo-ofensivo-autorizado.md",
+      "tags": [
+        "fonte-9",
+        "pentest-autorizado",
+        "escopo",
+        "red-team",
+        "limites"
+      ],
+      "when": "uso da Fonte 9: modo lente defensiva ou modo operacao com escopo escrito"
+    },
+    {
+      "file": "references/72-fonte9-roteamento-por-classe.md",
+      "tags": [
+        "fonte-9",
+        "roteamento",
+        "classe",
+        "superficie",
+        "bug-hunting",
+        "ai-red-teaming"
+      ],
+      "when": "chegar da superficie auditada ao dominio/skill da Fonte 9"
+    },
+    {
+      "file": "references/73-auditoria-completude-fontes.md",
+      "tags": [
+        "completude",
+        "fontes",
+        "auditoria",
+        "original",
+        "exclusoes"
+      ],
+      "when": "conferir o que cada fonte tem na Blindagem versus o original; atualizar fonte"
+    },
+    {
+      "file": "references/74-fonte10-indice-e-status.md",
+      "title": "Fonte 10 indice e status"
+    },
+    {
+      "file": "references/75-fonte10-metodo-bughunter.md",
+      "title": "Fonte 10 metodo"
+    },
+    {
+      "file": "references/76-fonte11-supabase-oficial.md",
+      "title": "Fonte 11 Supabase oficial"
+    },
+    {
+      "file": "references/77-fonte12-agentes-skills-mcp.md",
+      "title": "Fonte 12 agentes skills MCP"
+    },
+    {
+      "file": "references/78-fonte12-catalogo-de-checagens.md",
+      "title": "Fonte 12 catalogo"
     }
   ],
   "subdomain": "application-security",
@@ -720,7 +786,7 @@
     "templates/sandbox/Dockerfile",
     "templates/sandbox/docker-compose.yml"
   ],
-  "version": "5.0.0",
+  "version": "6.0.0",
   "scripts": [
     "scripts/check-skill.cjs",
     "scripts/cloudflare-validate.cjs",

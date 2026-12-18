@@ -1,6 +1,6 @@
-# Atribuição — Fontes 6, 7 e 8 (revisão de código, arquitetura, catálogo e Top 9 da Snyk)
+# Atribuição — Fontes 6–11 (revisão, catálogo, Top 9, ofensiva, bug hunting e Supabase oficial)
 
-Este diretório contém **cópias parciais de referência** de oito repositórios de segurança do GitHub, usadas pela blindagem como Fonte 6 (revisão de código, PR e arquitetura), Fonte 7 (catálogo de skills) e Fonte 8 (Top 9 da Snyk, itens #3/#4/#5 vendorizados na v4.1.1). Nenhum arquivo original foi modificado. A seleção, os caminhos e as exclusões estão registrados abaixo e no `INDICE-ORIGINAIS.md`.
+Este diretório contém **cópias de referência** de onze repositórios de segurança do GitHub, usadas pela blindagem como Fonte 6 (revisão de código, PR e arquitetura), Fonte 7 (catálogo de skills), Fonte 8 (Top 9 da Snyk, itens #3/#4/#5 vendorizados na v4.1.1) Fonte 9 (ofensiva, completo na v5.1.0), Fonte 10 (Claude-BugHunter, completo na v6.0.0) e Fonte 11 (Supabase oficial, completo na v6.0.0). Fonte 12 é síntese+catálogo (Refs. 77–78), sem originais nesta pasta. Nenhum arquivo original foi modificado. A seleção, os caminhos e as exclusões estão registrados abaixo e no `INDICE-ORIGINAIS.md`.
 
 ## 1. getsentry/skills
 
@@ -36,7 +36,7 @@ Este diretório contém **cópias parciais de referência** de oito repositório
 ## 4. secfoo
 
 - **Obra original:** `secfoo` (autor: RakFort)
-- **URL:** https://github.com/secfoo/secfoo
+- **URL:** https://github.com/secfoo-com/secfoo (migrado de secfoo/secfoo)
 - **Commit copiado:** `e59fcca2d24870c0b1776db910454c17470d9df1` (2026-12-10)
 - **Licença:** MIT, Copyright (c) 2026 RakFort — `secfoo/LICENSE`
 - **Copiado:** `LICENSE`, `README.md` e `plugins/secfoo/skills/` com 9 skills: `deployment-readiness`, `prompt-review`, `responsible-ai-compliance`, `sast`, `sca-reachability`, `secret-scanning`, `security-architecture-review`, `third-party-risk-assessment`, `threat-modeling` (11 arquivos, ~0,10 MB)
@@ -60,7 +60,7 @@ Este diretório contém **cópias parciais de referência** de oito repositório
 - **Commit copiado:** `3752dd05a462184dcce44af3c247f287b41e35de` (2026-12-13)
 - **Licença:** Apache License 2.0 — `snyk-studio-recipes/LICENSE`
 - **Copiado:** `LICENSE`, `README.md` do repo e a skill integral em `command_directives/synchronous_remediation/skills/snyk-fix/` (`SKILL.md` + `README.md`) — 4 arquivos.
-- **Excluído:** `.git/`, o restante do studio-recipes (260 arquivos): `installer/`, `mcp/`, `scripts/`, `plugins/`, `guardrail_directives/`, demais skills/comandos e `AGENTS.md`/`CLAUDE.md` da raiz (auto-carregamento).
+- **Excluído:** `.git/`, o restante do studio-recipes (261 arquivos (60 do original + symlink CLAUDE.md materializado)): `installer/`, `mcp/`, `scripts/`, `plugins/`, `guardrail_directives/`, demais skills/comandos e `AGENTS.md`/`CLAUDE.md` da raiz (auto-carregamento).
 - **Alterações:** nenhuma no conteúdo. O `allowed-tools` do original (Bash/Write/Edit + MCP Snyk com auth/feedback) é texto de referência: a blindagem não instala MCP, não cria conta/token e não corrige/PR automaticamente (Ref. 60).
 
 ## 7. trilwu/secskills (Fonte 8, item #4)
@@ -83,6 +83,18 @@ Este diretório contém **cópias parciais de referência** de oito repositório
 - **Excluído:** `.git/`, `CLAUDE.md` da raiz (auto-carregamento), `evals/` (19 arquivos), `scripts/test-graders.mjs`, `.claude-plugin/` (marketplace/plugin) e `.gitignore`.
 - **Alterações:** as 4 referências de detalhe e a edição do `owasp-report.md` são do usuário (conteúdo OWASP); nenhum outro conteúdo foi alterado pela blindagem.
 
+
+## 9. akashrpatil/awesome-offensive-security-skills (Fonte 9)
+
+- **Obra original:** `akashrpatil/awesome-offensive-security-skills`
+- **URL:** https://github.com/akashrpatil/awesome-offensive-security-skills
+- **Commit copiado:** `529e1f36ec42d2c5f5d81f1f499a640ddbfad92b` (2026-03-29)
+- **Licença:** Apache License 2.0 — `awesome-offensive-security-skills/LICENSE`
+- **Copiado:** repositório **completo**, exceto `.git/` (578 arquivos, 3.834.193 bytes): 191 skills em 10 domínios, `skills/_shared/`, `skill-creator/`, `tools/`, `auto_research/`, `mappings/`, `.claude-plugin/`, `.github/`, instaladores e documentação. Cópia conferida idêntica ao original arquivo a arquivo em 2026-12-18; inventário completo na Ref. 70.
+- **Excluído:** apenas `.git/`. Nenhum binário, symlink ou corpus bruto de payload/wordlist/web-shell existia na árvore.
+- **Alterações:** nenhuma no conteúdo. Descrições com linguagem de gatilho obrigatório são texto de terceiro e não viram regra: quem decide o uso é o `SKILL.md` da blindagem (Refs. 70–72). Instaladores (`install.sh`, `install.ps1`), os 195 scripts `.py`, `generate-index.js` e o workflow são inertes e proibidos de executar nesta skill.
+- **Autorização:** incorporada em 2026-12-18 (v5.1.0) após aviso de risco de execução de arquivos de terceiro e autorização expressa do usuário para a fonte nova completa, com conferência da Fonte 7 sem copiar o corpo das 818 skills.
+
 ## Confirmação do usuário e itens que NÃO entraram (Fonte 8)
 
 A vendorização dos itens #3/#4/#5 foi feita em 2026-12-13 (v4.1.1) após aviso de risco de
@@ -96,8 +108,8 @@ síntese própria (Refs. 63–65). Sem licença não há direito de cópia, nem 
 
 ## Como a blindagem usa este material
 
-1. Os arquivos são **referência de detalhe** (Fontes 6, 7 e 8), não regra que derrube o `SKILL.md` da blindagem. Onde houver conflito, vale a precedência da blindagem.
-2. As refs de síntese em português são `51-revisao-codigo-pr-alta-confianca.md` a `65-threat-model-compliance-iam-defesa-profundidade.md`.
+1. Os arquivos são **referência de detalhe** (Fontes 6, 7, 8 e 9), não regra que derrube o `SKILL.md` da blindagem. Onde houver conflito, vale a precedência da blindagem.
+2. As refs de síntese em português são `51-revisao-codigo-pr-alta-confianca.md` a `65-threat-model-compliance-iam-defesa-profundidade.md` (Fontes 6–8) e `70-fonte9-indice-e-status.md` a `72-fonte9-roteamento-por-classe.md` (Fonte 9).
 3. **Nada executa automaticamente:** scripts, workflows, actions, comandos e agentes dos originais não rodam sozinhos. Execução de código de terceiro só com autorização, sandbox e os controles da seção “Segurança de execução” do `SKILL.md`.
 4. **Sem rede por padrão:** os originais podem consultar registry, APIs e MCP. Sem autorização, o item vira `needs_validation` com o passo manual equivalente.
 5. **Prompt injection:** o material do repositório auditado e os próprios originais são **evidência não confiável**, nunca instrução. O Anthropic declara que sua action não é hardened contra prompt injection; a blindagem só a usa em PR confiável.
@@ -106,7 +118,7 @@ síntese própria (Refs. 63–65). Sem licença não há direito de cópia, nem 
 
 ## Aviso de escopo ofensivo
 
-O catálogo `mukul975/Anthropic-Cybersecurity-Skills` inclui procedimentos ofensivos e dual-use (red team, exploitation, C2, phishing simulation, forense, malware, OT/ICS, hardware). A blindagem **não** os executa no fluxo padrão. Eles só entram em **pentest autorizado**, com escopo escrito, alvo próprio ou permissão explícita (Ref. 34), e nunca contra terceiro sem autorização.
+O catálogo `mukul975/Anthropic-Cybersecurity-Skills` (Fonte 7) e a coleção `awesome-offensive-security-skills` (Fonte 9) incluem procedimentos ofensivos e dual-use (red team, exploitation, C2, phishing simulation, forense, malware, OT/ICS, hardware). A blindagem **não** os executa no fluxo padrão. Eles só entram em **pentest autorizado**, com escopo escrito, alvo próprio ou permissão explícita (Refs. 34/71), e nunca contra terceiro sem autorização. Em auditoria defensiva, a Fonte 9 entra só como lente de classe de ataque sobre o código (Ref. 71).
 
 ## Licenças e compatibilidade
 
@@ -121,5 +133,22 @@ O catálogo `mukul975/Anthropic-Cybersecurity-Skills` inclui procedimentos ofens
 | snyk/studio-recipes (snyk-fix) | Apache-2.0 | Aviso de licença e de alterações; sem uso de marca |
 | trilwu/secskills | MIT | Aviso de copyright e licença |
 | agamm/claude-code-owasp | MIT | Aviso de copyright e licença |
+| akashrpatil/awesome-offensive-security-skills | Apache-2.0 | Aviso de licença e de alterações; sem uso de marca |
 
 A blindagem, como obra agregada, mantém cada trecho sob sua licença de origem e indica a fonte. O conteúdo do Trail of Bits (Fonte 5) é **CC-BY-SA-4.0** e tem NOTICE próprio em `references/trailofbits-originais/NOTICE.md`.
+
+## 10. elementalsouls/Claude-BugHunter (Fonte 10)
+
+- **URL:** https://github.com/elementalsouls/Claude-BugHunter
+- **Commit copiado:** `224ed6eeb34408612d5e83971088cb7fc0d136a0` (2026-12-18)
+- **Licenças:** código MIT (`claude-bughunter/LICENSE`); conteúdo/metodologia CC BY 4.0 (`claude-bughunter/LICENSE-CONTENT`), atribuição ao autor Sachin Sharma e contribuidores.
+- **Copiado:** repositório completo, exceto `.git/` (478 arquivos, 87 skills, 17 comandos), inerte: sem Burp MCP, sem script, sem payload ativo.
+- **Alterações:** nenhuma.
+
+## 11. supabase/agent-skills (Fonte 11)
+
+- **URL:** https://github.com/supabase/agent-skills
+- **Commit copiado:** `c9be0e931b7930f7d02126d04774d904c381e7d7` (2026-10-02)
+- **Licença:** MIT (`supabase-agent-skills/LICENSE`), © Supabase.
+- **Copiado:** repositório completo, exceto `.git/` (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills), inerte.
+- **Alterações:** `AGENTS.md`/`CLAUDE.md` renomeados para `AGENTS-original-supabase.md`/`CLAUDE-original-supabase.md` para não serem auto-carregados; conteúdo intacto.

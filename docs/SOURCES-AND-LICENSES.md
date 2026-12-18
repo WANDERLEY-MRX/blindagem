@@ -14,7 +14,11 @@ A Blindagem é uma obra de síntese em português com material de terceiros inco
 | Snyk Studio Recipes | Apache-2.0 | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
 | SecSkills | MIT | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
 | Claude Code OWASP | MIT | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
+| `akashrpatil/awesome-offensive-security-skills` (Fonte 9, completa e inerte) | Apache-2.0 | `skills/blindagem/references/seguranca-github-originais/awesome-offensive-security-skills/LICENSE` |
 
-Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir os originais vendorizados.
+Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir os originais vendorizados. A auditoria de completude de todas as fontes, com faltantes e exclusões justificadas, está em `skills/blindagem/references/73-auditoria-completude-fontes.md`.
 
 O material original da Blindagem é © Wanderley e não recebe uma licença pública adicional nesta página. Não presuma permissão para redistribuir a síntese fora dos termos aplicáveis e das licenças das fontes individuais.
+| Fonte 10 | elementalsouls/Claude-BugHunter | MIT + CC BY 4.0 | completo inerte |
+| Fonte 11 | supabase/agent-skills | MIT | completo inerte |
+| Fonte 12 | NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner | Apache-2.0 | síntese + catálogo |

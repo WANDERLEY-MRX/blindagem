@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.0.0 — 2026-12-18
+- Fontes 10 (Claude-BugHunter completo inerte), 11 (Supabase oficial completo inerte) e 12 (agentes/skills/MCP, síntese+catálogo). USO TOTAL com 12 fontes, 78 referências, gate com 17 seções.
+
+## 5.1.0 — Fonte 9 ofensiva + completude das fontes — 2026-12-18
+
+- Fonte 9 `awesome-offensive-security-skills` incorporada completa e inerte (191 skills em 10 domínios, Refs. 70–72); USO TOTAL passa a 9 fontes e o gate marca cada domínio F9-01 a F9-10.
+- Catálogo mukul975 conferido contra o original sem copiar o corpo das 818 skills (índice idêntico, mapa completo).
+- Auditoria de completude das 9 fontes × originais na Ref. 73 da skill.
+- Landing, README PT/EN, licenças/fontes e dados gerados sincronizados para 9 fontes e 73 referências.
+
 ## 5.0.0 — Selo e Prova — 2026-12-18
 
 - Camada de prova com cânone red/blue team, matriz de frescor, selo, ciclo de vida, benchmark cego e sandbox.

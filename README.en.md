@@ -4,7 +4,7 @@
 
 **An AppSec audit skill for AI agents that returns coverage, evidence, and a formal gate instead of unsupported opinions.**
 
-Blindagem combines eight security sources, 69 numbered references, executable validators, a blind benchmark, a dated freshness matrix, and an audit seal that requires independent review. Audits are read-only by default. Fixes require explicit authorization.
+Blindagem combines nine security sources, 73 numbered references, executable validators, a blind benchmark, a dated freshness matrix, and an audit seal that requires independent review. Audits are read-only by default. Fixes require explicit authorization.
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [Português](README.md) · [Installation](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources and licenses](docs/SOURCES-AND-LICENSES.md)
 

@@ -1,15 +1,15 @@
-# Índice dos originais — Fontes 6, 7 e 8
+# Índice dos originais — Fontes 6, 7, 8 e 9
 
-Cópia parcial de referência de oito repositórios de segurança do GitHub: Fontes 6–7 em 2026-12-10; Fonte 8 (itens #3/#4/#5) em 2026-12-13 (v4.1.1), após confirmação expressa do usuário. A seleção é intencional: entram as skills e os documentos que a blindagem sintetiza; o restante permanece no repositório original.
+Cópia de referência de onze repositórios de segurança do GitHub: Fontes 6–7 em 2026-12-10; Fonte 8 (itens #3/#4/#5) em 2026-12-13 (v4.1.1); Fonte 9 completa em 2026-12-18 (v5.1.0) e Fontes 10/11 completas em 2026-12-18 (v6.0.0), após autorização expressa do usuário. Fonte 12 é síntese+catálogo, sem originais aqui. Nas Fontes 6–8 a seleção é intencional: entram as skills e os documentos que a blindagem sintetiza; o restante permanece no repositório original. A Fonte 9 entrou inteira, exceto `.git/`.
 
 | Item | Valor |
 |---|---|
-| Fontes | getsentry/skills; anthropics/claude-code-security-review; raroque/vibe-security-skill; secfoo; mukul975/Anthropic-Cybersecurity-Skills; snyk/studio-recipes (snyk-fix); trilwu/secskills; agamm/claude-code-owasp |
-| Arquivos copiados | 252 (249 das fontes + este índice, NOTICE e manifesto; manifesto lista 251, todos exceto ele mesmo) |
-| Tamanho aproximado | 2,9 MB |
+| Fontes | getsentry/skills; anthropics/claude-code-security-review; raroque/vibe-security-skill; secfoo; mukul975/Anthropic-Cybersecurity-Skills; snyk/studio-recipes (snyk-fix); trilwu/secskills; agamm/claude-code-owasp; akashrpatil/awesome-offensive-security-skills |
+| Arquivos copiados | 830 (827 das fontes + este índice, NOTICE e manifesto; manifesto lista 829, todos exceto ele mesmo) |
+| Tamanho aproximado | 6,7 MB |
 | Licenças | Apache-2.0, MIT e CC BY-SA 4.0 (material OWASP do getsentry) — ver `NOTICE.md` |
 | Commits | ver tabela abaixo |
-| Excluído | `.git/`, skills não usadas, código de produto, site e o restante do catálogo |
+| Excluído | `.git/` em todas; nas Fontes 6–8, skills não usadas, código de produto, site e o restante do catálogo; na Fonte 9, nada além do `.git/` |
 
 ## Fontes
 
@@ -23,7 +23,8 @@ Cópia parcial de referência de oito repositórios de segurança do GitHub: Fon
 | `snyk-studio-recipes/` | snyk/studio-recipes | `3752dd05a462184dcce44af3c247f287b41e35de` | Apache-2.0 | 4 | 0,05 MB | LICENSE, README do repo e skill snyk-fix integral |
 | `secskills/` | trilwu/secskills | `ca53957bcd8e3b83b5d4d190bb3ad008a4f15c84` | MIT | 111 | 1,22 MB | LICENSE, README e 3 plugins integrais (92 skills) |
 | `claude-code-owasp/` | agamm/claude-code-owasp | `1ae29cb22518560e3625d77f2ae64f61647d9201` | MIT | 11 | 0,13 MB | LICENSE, README e skill owasp-security integral (SKILL.md + 8 referências, incl. 4 `owasp-*-detail.md` e `owasp-report.md` atualizado pelo usuário) |
-| **Total** | — | — | — | **249** (+ índice/NOTICE/manifesto = 252) | **2,9 MB** | — |
+| `awesome-offensive-security-skills/` | akashrpatil/awesome-offensive-security-skills | `529e1f36ec42d2c5f5d81f1f499a640ddbfad92b` | Apache-2.0 | 578 | 3,83 MB | repositório completo exceto `.git/`: 191 skills em 10 domínios + skill-creator/tools/auto_research/mappings/instaladores inertes |
+| **Total** | — | — | — | **827** (+ índice/NOTICE/manifesto = 830) | **6,7 MB** | — |
 
 ## Estrutura
 
@@ -167,6 +168,28 @@ Excluído: CLAUDE.md da raiz, evals/ (19), scripts/test-graders.mjs, .claude-plu
 
 **Não vendorizados (Fonte 8):** #7 Learning Path (repo inacessível), #8 Awesome (sem arquivo LICENSE) e #9 Agentic Framework (sem licença) — só síntese nas Refs. 63–65, mesmo com a ordem "todas originais": sem licença não há direito de cópia.
 
+
+### awesome-offensive-security-skills (Fonte 9, completo)
+```
+awesome-offensive-security-skills/
+├── LICENSE (Apache-2.0), README.md, index.json (191 skills, 10 domínios)
+├── skills/                  # 535 arquivos: 191 skills + _shared/ + 5 README de domínio
+│   ├── bug-hunting/ (89 pastas; +1 relatório em bug-bounty-report-writer-extracted/ = 90 no índice)
+│   ├── penetration-testing/ (40) · ai-red-teaming/ (25) · red-teaming/ (21)
+│   └── incident-response/ (10) · exploit-development/ · forensics-ir/ · malware-analysis/ · osint/ · reconnaissance/ (1 cada)
+├── skill-creator/ (17) · tools/ (4) · auto_research/ (3) + auto_research_mutator.py
+├── mappings/mitre-attack-mapping.json · .claude-plugin/plugin.json · .github/ (4)
+└── install.sh · install.ps1 · generate-index.js · package.json (inertes, proibido executar)
+```
+Excluído: apenas `.git/`. Inventário completo, status por domínio e tabela das 191 skills na Ref. 70; método e escopo na Ref. 71; roteamento na Ref. 72.
+
+
+### claude-bughunter (Fonte 10, completo)
+478 arquivos: 87 skills (58 hunt-*), 17 comandos, engine/docs/tests/scripts inertes. Síntese: Refs. 74–75.
+
+### supabase-agent-skills (Fonte 11, completo)
+61 arquivos (60 do original + symlink CLAUDE.md materializado): 2 skills oficiais Supabase/Postgres. Síntese: Ref. 76.
+
 ## Mapa original → ref de síntese
 
 | Original | Ref da blindagem | Tema |
@@ -190,6 +213,7 @@ Excluído: CLAUDE.md da raiz, evals/ (19), scripts/test-graders.mjs, .claude-plu
 | secskills (3 plugins, 92 skills) | 61 | Pentest autorizado e julgamento ofensivo/defensivo |
 | claude-code-owasp `owasp-security` | 62 | Lente OWASP/ASVS/IA agentiva e linguagens |
 | secfoo `sast` | 43/54 | Pode complementar Semgrep/CodeQL |
+| awesome-offensive-security-skills (191 skills, 10 domínios) | 70–72 | Índice/status item a item, método ofensivo autorizado e roteamento por classe |
 
 ## Regras de leitura
 
@@ -201,5 +225,5 @@ Excluído: CLAUDE.md da raiz, evals/ (19), scripts/test-graders.mjs, .claude-plu
 
 ## Manutenção
 
-- Atualizar uma fonte exige: novo commit pinado, nova cópia seletiva, atualização deste índice/NOTICE, regeneração do `MANIFEST.sha256`, revisão da ref correspondente (51–65) e rodada de `scripts/check-skill.cjs`.
+- Atualizar uma fonte exige: novo commit pinado, nova cópia (seletiva nas Fontes 6–8, completa nas Fontes 9–11), atualização deste índice/NOTICE, regeneração do `MANIFEST.sha256`, revisão da ref correspondente (51–65, 70–78) e rodada de `scripts/check-skill.cjs`.
 - O `MANIFEST.sha256` cobre todos os arquivos desta pasta, exceto ele mesmo.

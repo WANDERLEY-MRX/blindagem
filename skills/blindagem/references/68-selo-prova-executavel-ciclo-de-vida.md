@@ -201,7 +201,7 @@ severidade ou veredito que não exista no relatório técnico/JSONs; o plano de 
 prazo sem dono; a autorização de escopo não substitui a lei nem autoriza terceiro; a redação não
 esconde falha — mascara segredo/dado pessoal e diz que mascarou.
 
-## 6. Como registrar no gate (seção 13)
+## 6. Como registrar no gate (seção 14)
 
 - **Ref. 66:** `APLICADA` com as obras/lentes e a decisão que mudaram; ou `N/A` justificado.
 - **Ref. 67:** âncoras usadas + data da verificação + saída resumida de
