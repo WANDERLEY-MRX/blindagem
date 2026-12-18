@@ -1,46 +1,141 @@
 (() => {
+  'use strict';
   const data = window.BLINDAGEM_DATA || {};
-  const version = data.version ? `v${data.version}` : 'v5.0.0';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const version = data.version ? `v${data.version}` : 'v6.0.0';
 
-  document.querySelectorAll('[data-version]').forEach((node) => {
-    node.textContent = version;
-  });
-  document.querySelectorAll('[data-references]').forEach((node) => {
-    if (data.references) node.textContent = String(data.references);
-  });
-  document.querySelectorAll('[data-sources]').forEach((node) => {
-    if (data.sources) node.textContent = String(data.sources);
-  });
+  document.querySelectorAll('[data-version]').forEach((n) => { n.textContent = version; });
+  document.querySelectorAll('[data-references]').forEach((n) => { if (data.references) n.textContent = String(data.references); });
+  document.querySelectorAll('[data-sources]').forEach((n) => { if (data.sources) n.textContent = String(data.sources); });
 
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+  /* estrelas dinâmicas */
+  const starsNode = document.querySelector('[data-stars]');
+  if (starsNode && data.repository) {
+    fetch(`https://api.github.com/repos/${data.repository}`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((repo) => {
+        if (!repo || typeof repo.stargazers_count !== 'number') return;
+        const s = repo.stargazers_count;
+        starsNode.textContent = s >= 1000 ? `${(s / 1000).toFixed(1).replace('.', ',')}k` : String(s);
+      })
+      .catch(() => {});
+  }
+
+  /* reveal escalonado */
+  const revealItems = [...document.querySelectorAll('.reveal')];
+  if (!reduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
           entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-    revealItems.forEach((item) => observer.observe(item));
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px' });
+    revealItems.forEach((item) => io.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  const command = document.getElementById('install-command');
-  const tabs = [...document.querySelectorAll('.install-tabs [role="tab"]')];
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
-      if (command && tab.dataset.command) command.textContent = tab.dataset.command;
+  /* header: some ao descer, volta ao subir, tema pelo fundo */
+  const header = document.getElementById('site-header');
+  let lastY = window.scrollY;
+  const themed = [...document.querySelectorAll('[data-header-theme]')];
+  function updateHeader() {
+    const y = window.scrollY;
+    if (header) {
+      if (!reduced && y > 420 && y > lastY + 6) header.classList.add('is-hidden');
+      else if (y < lastY - 4 || y <= 420) header.classList.remove('is-hidden');
+      const probe = y + 52;
+      let theme = 'dark';
+      for (const section of themed) {
+        const top = section.offsetTop;
+        if (probe >= top && probe < top + section.offsetHeight) { theme = section.dataset.headerTheme; break; }
+      }
+      header.dataset.theme = theme;
+    }
+    lastY = y;
+  }
+
+  /* CTA final scrub */
+  const cta = document.getElementById('cta-final');
+  function updateCta() {
+    if (!cta || reduced) return;
+    const rect = cta.getBoundingClientRect();
+    const total = cta.offsetHeight - window.innerHeight;
+    const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+    cta.style.setProperty('--cta-p', progress.toFixed(3));
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { updateHeader(); updateCta(); ticking = false; });
+  }, { passive: true });
+  updateHeader(); updateCta();
+
+  /* abas com indicador deslizante (hero + instalação) */
+  function setupTabs(containerSelector, onSelect) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    const indicator = container.querySelector('.tab-indicator');
+    function moveIndicator(tab) {
+      if (!indicator || !tab) return;
+      indicator.style.left = `${tab.offsetLeft}px`;
+      indicator.style.width = `${tab.offsetWidth}px`;
+    }
+    function select(tab, focus) {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      moveIndicator(tab);
+      if (focus) tab.focus();
+      onSelect(tab);
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (event) => {
+        let next = null;
+        if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        if (event.key === 'Home') next = tabs[0];
+        if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { event.preventDefault(); select(next, true); }
+      });
+    });
+    const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+    requestAnimationFrame(() => moveIndicator(initial));
+    window.addEventListener('resize', () => {
+      const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+      moveIndicator(current);
+    });
+  }
+
+  setupTabs('.hero-tabs', (tab) => {
+    document.querySelectorAll('[data-hero-panel]').forEach((panel) => {
+      const active = panel.dataset.heroPanel === tab.dataset.heroTab;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
     });
   });
 
-  const copyButton = document.getElementById('copy-command');
-  if (copyButton && command) {
-    const label = copyButton.querySelector('span');
-    copyButton.addEventListener('click', async () => {
-      const text = command.textContent.trim();
+  const installCommand = document.getElementById('install-command');
+  setupTabs('.install-tabs', (tab) => {
+    if (installCommand && tab.dataset.command) installCommand.textContent = tab.dataset.command;
+  });
+
+  /* copiar comando (hero, instalação, rodapé) */
+  document.querySelectorAll('[data-copy-target]').forEach((button) => {
+    const label = button.querySelector('span');
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copyTarget);
+      if (!target) return;
+      const text = target.textContent.trim();
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -55,23 +150,99 @@
         area.remove();
       }
       if (label) {
+        const original = label.textContent;
         label.textContent = 'Copiado';
-        window.setTimeout(() => { label.textContent = 'Copiar'; }, 1600);
+        window.setTimeout(() => { label.textContent = original; }, 1600);
       }
     });
-  }
+  });
 
-  const starsNode = document.querySelector('[data-stars]');
-  if (starsNode && data.repository) {
-    fetch(`https://api.github.com/repos/${data.repository}`, {
-      headers: { Accept: 'application/vnd.github+json' }
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((repo) => {
-        if (!repo || typeof repo.stargazers_count !== 'number') return;
-        const stars = repo.stargazers_count;
-        starsNode.textContent = stars >= 1000 ? `${(stars / 1000).toFixed(1).replace('.', ',')}k` : String(stars);
-      })
-      .catch(() => {});
+  /* painéis do exemplo: rolagem interna autoplay + pause, para no fim */
+  document.querySelectorAll('[data-scroll-panel]').forEach((panel) => {
+    const inner = panel.querySelector('.compare-inner');
+    const toggle = panel.querySelector('[data-panel-toggle]');
+    if (!inner || !toggle) return;
+    const icon = toggle.querySelector('span');
+    let raf = null;
+    let playing = false;
+    let started = false;
+    function maxOffset() {
+      return Math.max(0, inner.scrollHeight - panel.clientHeight + 24);
+    }
+    function setIcon() { if (icon) icon.textContent = playing ? '❚❚' : '▶'; }
+    function step() {
+      if (!playing) return;
+      const current = parseFloat(inner.dataset.offset || '0');
+      const next = current + 0.55;
+      if (next >= maxOffset()) {
+        inner.dataset.offset = String(maxOffset());
+        inner.style.transform = `translateY(${-maxOffset()}px)`;
+        playing = false;
+        setIcon();
+        toggle.setAttribute('aria-label', 'Repetir rolagem do exemplo');
+        return;
+      }
+      inner.dataset.offset = String(next);
+      inner.style.transform = `translateY(${-next}px)`;
+      raf = requestAnimationFrame(step);
+    }
+    function play() {
+      if (reduced) return;
+      if (parseFloat(inner.dataset.offset || '0') >= maxOffset()) {
+        inner.dataset.offset = '0';
+        inner.style.transform = 'translateY(0)';
+      }
+      playing = true;
+      setIcon();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(step);
+    }
+    function pause() {
+      playing = false;
+      cancelAnimationFrame(raf);
+      setIcon();
+    }
+    toggle.addEventListener('click', () => { playing ? pause() : play(); });
+    if (reduced) { setIcon(); return; }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !started) { started = true; play(); }
+          else if (!entry.isIntersecting && playing) pause();
+        });
+      }, { threshold: 0.35 });
+      io.observe(panel);
+    }
+  });
+
+  /* janela do relatório: animação ao entrar + pause/repetir */
+  const report = document.querySelector('[data-report-window]');
+  const reportToggle = document.querySelector('[data-report-toggle]');
+  if (report && reportToggle) {
+    const icon = reportToggle.querySelector('span');
+    let playing = false;
+    function setReport(state) {
+      playing = state;
+      report.classList.toggle('is-playing', state);
+      if (icon) icon.textContent = state ? '❚❚' : '▶';
+      reportToggle.setAttribute('aria-label', state ? 'Pausar animação do relatório' : 'Repetir animação do relatório');
+    }
+    reportToggle.addEventListener('click', () => {
+      if (playing) setReport(false);
+      else {
+        report.classList.remove('is-playing');
+        void report.offsetWidth;
+        setReport(true);
+      }
+    });
+    if (reduced) setReport(true);
+    else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { setReport(true); io.unobserve(report); }
+        });
+      }, { threshold: 0.3 });
+      io.observe(report);
+    } else setReport(true);
   }
 })();

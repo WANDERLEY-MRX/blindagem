@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blindagem — A skill de segurança para agentes de IA</title>
   <meta name="description" content="Auditoria AppSec para agentes de IA com 14 fontes, 83 referências, gate formal, selo verificável e prova executável.">
-  <meta name="theme-color" content="#000c20">
+  <meta name="theme-color" content="#170c06">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Blindagem — A skill de segurança para agentes de IA">
   <meta property="og:description" content="Cobertura, evidência e um gate que pode reprovar a própria auditoria.">
@@ -18,18 +18,18 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header" aria-label="Navegação principal">
+  <header class="site-header" id="site-header" data-theme="dark" aria-label="Navegação principal">
     <a class="brand" href="#topo" aria-label="Blindagem, início">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" role="img"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg>
       </span>
       <span>Blindagem</span>
     </a>
     <nav class="nav-links" aria-label="Seções">
+      <a href="#fontes">Fontes</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#exemplo">Exemplo</a>
       <a href="#instalar">Instalar</a>
-      <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/CHANGELOG.md">Changelog</a>
     </nav>
     <a class="star-button" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer" aria-label="Ver Blindagem no GitHub">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.6 0 1 .2 1.4.7l2.2 4.5 5 .7c1.2.2 1.7 1.6.8 2.5l-3.6 3.5.9 5c.2 1.2-1 2.1-2.1 1.5L12 18.7 7.4 21c-1.1.6-2.3-.3-2.1-1.5l.9-5L2.6 11c-.9-.9-.4-2.3.8-2.5l5-.7 2.2-4.5c.4-.5.8-.7 1.4-.7Z"/></svg>
@@ -38,150 +38,246 @@
   </header>
 
   <main id="conteudo">
-    <section class="hero" id="topo">
+    <!-- HERO -->
+    <section class="hero" id="topo" data-header-theme="dark">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
-        <a class="hero-pill reveal" href="https://github.com/WANDERLEY-MRX/blindagem/releases" target="_blank" rel="noreferrer">
-          <span class="pill-dot" aria-hidden="true"></span>
-          Blindagem <span data-version>v6.0.0</span> · Selo e Prova
-          <span aria-hidden="true">→</span>
+        <a class="hero-pill reveal" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.0.0" target="_blank" rel="noreferrer">
+          <span class="pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg>
+          </span>
+          <span>Blindagem <span data-version>v6.0.0</span> · 14 fontes, selo e prova</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
         </a>
         <h1 class="reveal">A skill de segurança<br>para agentes de IA</h1>
-        <p class="hero-subtitle reveal">A Blindagem dá ao seu agente método, referências e validadores para auditar código com cobertura declarada, achado provado ou rebaixado e limite escrito.</p>
+        <p class="hero-subtitle reveal">A Blindagem dá ao seu agente método, referências e validadores para auditar código e qualidade com cobertura declarada, achado provado ou rebaixado e limite escrito.</p>
         <div class="hero-actions reveal">
-          <a class="button button-light" href="#instalar">Instalar a skill</a>
-          <a class="button button-ghost" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Ver no GitHub</a>
+          <div class="command-box command-dark">
+            <span class="command-prompt" aria-hidden="true">$</span>
+            <code id="hero-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
+            <button type="button" class="copy-button" data-copy-target="hero-command" aria-label="Copiar comando de instalação">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <a class="button button-light button-arrow" href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="audit-stage reveal" aria-label="Demonstração de uma auditoria Blindagem">
-          <div class="audit-panel">
+        <div class="hero-tabs reveal" role="tablist" aria-label="Frentes da Blindagem">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-auditoria" aria-selected="true" aria-controls="panel-auditoria" data-hero-tab="auditoria">Auditoria</button>
+          <button type="button" role="tab" id="tab-qualidade" aria-selected="false" aria-controls="panel-qualidade" data-hero-tab="qualidade" tabindex="-1">Qualidade de código</button>
+          <button type="button" role="tab" id="tab-livros" aria-selected="false" aria-controls="panel-livros" data-hero-tab="livros" tabindex="-1">Livros</button>
+          <button type="button" role="tab" id="tab-selo" aria-selected="false" aria-controls="panel-selo" data-hero-tab="selo" tabindex="-1">Selo e prova</button>
+        </div>
+
+        <div class="hero-stage reveal">
+          <section class="audit-panel is-active" id="panel-auditoria" role="tabpanel" aria-labelledby="tab-auditoria" data-hero-panel="auditoria">
             <div class="panel-topbar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span>blindagem · auditoria STANDARD</span>
               <span class="panel-status"><i aria-hidden="true"></i> gate em conferência</span>
             </div>
             <div class="audit-heading">
-              <p>Projeto inteiro · 14 fontes · validação adversarial</p>
+              <p>Projeto inteiro · <span data-sources>14</span> fontes · validação adversarial</p>
               <h2>Segurança com prova,<br>não com opinião solta.</h2>
             </div>
             <div class="verdict-grid">
-              <article class="verdict-card verdict-confirmed">
-                <span class="verdict-label">confirmed</span>
+              <article class="verdict-card">
+                <span class="verdict-label label-confirmed">confirmed</span>
                 <strong>Traço completo</strong>
                 <p>Fronteira, input, controle ausente e impacto demonstrado.</p>
                 <code>severity: high</code>
               </article>
-              <article class="verdict-card verdict-validation">
-                <span class="verdict-label">needs_validation</span>
+              <article class="verdict-card">
+                <span class="verdict-label label-validation">needs_validation</span>
                 <strong>Fato que falta</strong>
                 <p>Configuração fora do repo nomeada, sem severidade inventada.</p>
                 <code>severity: —</code>
               </article>
-              <article class="verdict-card verdict-rejected">
-                <span class="verdict-label">rejected</span>
+              <article class="verdict-card hinge">
+                <span class="verdict-label label-rejected">rejected</span>
                 <strong>Refutado</strong>
                 <p>Outra camada impede o ataque. Vira nota de hardening.</p>
                 <code>hardening note</code>
               </article>
-              <article class="verdict-card verdict-gate">
-                <span class="verdict-label">gate USO TOTAL</span>
+              <article class="verdict-card hinge hinge-2">
+                <span class="verdict-label label-gate">gate USO TOTAL</span>
                 <strong>PASS ou INCOMPLETA</strong>
                 <p>Linha em branco, fonte pulada ou validador sem rodar reprova.</p>
                 <code>validate-gate.cjs</code>
               </article>
             </div>
-          </div>
+            <div class="panel-footer" aria-hidden="true">
+              <span><b>83</b> referências</span><span><b>19</b> seções de gate</span><span><b>27</b> âncoras de frescor</span><span><b>0</b> correção sem autorização</span>
+            </div>
+          </section>
+
+          <section class="audit-panel" id="panel-qualidade" role="tabpanel" aria-labelledby="tab-qualidade" data-hero-panel="qualidade" hidden>
+            <div class="panel-topbar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>blindagem · fonte 13 · audit-code-quality</span>
+              <span class="panel-status"><i aria-hidden="true"></i> taxonomia separada</span>
+            </div>
+            <div class="audit-heading">
+              <p>Qualidade que quebra ferramenta de IA</p>
+              <h2>Código que o agente<br>consegue manter.</h2>
+            </div>
+            <div class="verdict-grid">
+              <article class="verdict-card"><span class="verdict-label label-confirmed">CRITICAL</span><strong>God component</strong><p>Arquivo gigante com responsabilidades misturadas.</p><code>&gt; 500 linhas</code></article>
+              <article class="verdict-card"><span class="verdict-label label-validation">HIGH</span><strong>Lógica duplicada</strong><p>A mesma regra em três lugares, divergindo.</p><code>3 cópias</code></article>
+              <article class="verdict-card hinge"><span class="verdict-label label-rejected">OK</span><strong>Nomeação clara</strong><p>Estrutura que se lê sem mapa.</p><code>sem ação</code></article>
+              <article class="verdict-card hinge hinge-2"><span class="verdict-label label-gate">regra</span><strong>Não mistura</strong><p>Qualidade só vira segurança com dano provado.</p><code>fronteira + dano</code></article>
+            </div>
+            <div class="panel-footer" aria-hidden="true">
+              <span><b>8</b> pontos de auditoria</span><span><b>3</b> severidades próprias</span><span><b>0</b> código alterado</span><span><b>1</b> relatório</span>
+            </div>
+          </section>
+
+          <section class="audit-panel" id="panel-livros" role="tabpanel" aria-labelledby="tab-livros" data-hero-panel="livros" hidden>
+            <div class="panel-topbar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>blindagem · fonte 14 · cânone aplicado</span>
+              <span class="panel-status"><i aria-hidden="true"></i> capítulo a capítulo</span>
+            </div>
+            <div class="audit-heading">
+              <p>10 livros virando checagem prática</p>
+              <h2>Clássicos aplicados,<br>não só citados.</h2>
+            </div>
+            <div class="verdict-grid">
+              <article class="verdict-card"><span class="verdict-label label-confirmed">13/13</span><strong>Manual do Hacker</strong><p>Segurança web capítulo a capítulo.</p><code>Pruteanu</code></article>
+              <article class="verdict-card"><span class="verdict-label label-validation">21/21</span><strong>Web App Hacker's Handbook</strong><p>Com complemento atual obrigatório.</p><code>Stuttard · Pinto</code></article>
+              <article class="verdict-card hinge"><span class="verdict-label label-rejected">16/16</span><strong>A Arte da Invisibilidade</strong><p>Privacidade e erro humano.</p><code>Mitnick</code></article>
+              <article class="verdict-card hinge hinge-2"><span class="verdict-label label-gate">UX</span><strong>Krug · Norman · Sprint</strong><p>Confiança, fricção e erro que vira risco.</p><code>lente de confiança</code></article>
+            </div>
+            <div class="panel-footer" aria-hidden="true">
+              <span><b>10</b> livros nomeados</span><span><b>8</b> capítulo a capítulo</span><span><b>2</b> exceção declarada</span><span><b>0</b> texto copiado</span>
+            </div>
+          </section>
+
+          <section class="audit-panel" id="panel-selo" role="tabpanel" aria-labelledby="tab-selo" data-hero-panel="selo" hidden>
+            <div class="panel-topbar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>blindagem · selo e prova executável</span>
+              <span class="panel-status"><i aria-hidden="true"></i> revisão independente</span>
+            </div>
+            <div class="audit-heading">
+              <p>Frescor, ciclo de vida, sandbox e benchmark</p>
+              <h2>Selo só com<br>prova que roda.</h2>
+            </div>
+            <div class="verdict-grid">
+              <article class="verdict-card"><span class="verdict-label label-confirmed">frescor</span><strong>Âncoras datadas</strong><p>Framework velho não passa como atual.</p><code>27 âncoras</code></article>
+              <article class="verdict-card"><span class="verdict-label label-validation">ciclo de vida</span><strong>Achado tem estado</strong><p>Aberto, corrigindo, validando, fechado.</p><code>validate-lifecycle</code></article>
+              <article class="verdict-card hinge"><span class="verdict-label label-rejected">sandbox</span><strong>Execução segura</strong><p>Prova sem tocar dado real.</p><code>receita isolada</code></article>
+              <article class="verdict-card hinge hinge-2"><span class="verdict-label label-gate">benchmark</span><strong>Teste cego</strong><p>A skill mede a si mesma.</p><code>16/16</code></article>
+            </div>
+            <div class="panel-footer" aria-hidden="true">
+              <span><b>23/23</b> testes do gate</span><span><b>83/83</b> refs alcançáveis</span><span><b>27</b> rotas</span><span><b>PASS</b> check-skill</span>
+            </div>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="sources section-shell reveal" aria-labelledby="fontes-title">
-      <p class="section-kicker" id="fontes-title">Construída sobre fontes reais</p>
-      <div class="sources-card">
-        <div class="sources-main">
-          <div class="source-logo" aria-hidden="true">8</div>
-          <div>
-            <h2>Quatorze fontes, uma síntese em português</h2>
-            <p>Cloudflare, Trail of Bits, Sentry, Anthropic, catálogo de 818 skills, Top 9 da Snyk item por item Fonte 9 ofensiva com 191 skills em 10 domínios, Fonte 10 Claude-BugHunter com 87 skills, Fonte 11 Supabase oficial, Fonte 12 de agentes/skills/MCP, Fonte 13 de qualidade de código e Fonte 14 com 10 livros aplicados capítulo a capítulo, com licença e atribuição preservadas.</p>
-          </div>
-          <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer" aria-label="Ver fontes e licenças">↗</a>
-        </div>
+    <!-- FONTES -->
+    <section class="sources" id="fontes" data-header-theme="light" aria-labelledby="fontes-title">
+      <p class="section-kicker reveal" id="fontes-title">Construída sobre fontes reais, com licença e atribuição</p>
+      <div class="sources-card reveal">
+        <a class="sources-main" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">
+          <span class="source-tile tile-main" aria-hidden="true">14</span>
+          <span class="sources-main-text">
+            <strong>Quatorze fontes, uma síntese em português</strong>
+            <span>Cloudflare, Trail of Bits, catálogo de 818 skills, Top 9 da Snyk, ofensiva completa, BugHunter, Supabase oficial, agentes/MCP, qualidade de código e 10 livros aplicados — item por item no gate.</span>
+          </span>
+          <span class="source-arrow" aria-hidden="true">↗</span>
+        </a>
         <div class="sources-grid">
-          <article><strong>Cloudflare</strong><span>Método, ledger e validação adversarial</span></article>
-          <article><strong>Trail of Bits</strong><span>Gates técnicas de verificação</span></article>
-          <article><strong>OWASP 2025</strong><span>Top 10, API Security e ASVS 5.0</span></article>
-          <article><strong>Prova v5</strong><span>Frescor, ciclo de vida, selo e benchmark</span></article>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">CF</span><strong>Cloudflare</strong><span>Método, ledger e validação adversarial</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">TB</span><strong>Trail of Bits</strong><span>Gates técnicas de verificação</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">818</span><strong>Catálogo mukul975</strong><span>818 skills mapeadas, sem copiar os corpos</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">S9</span><strong>Snyk Top 9</strong><span>Item por item, sem pular nenhum</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">OF</span><strong>Fonte ofensiva</strong><span>191 skills em 10 domínios, completa e inerte</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">BH</span><strong>Claude-BugHunter</strong><span>87 skills e padrões de relatórios reais</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">SB</span><strong>Supabase oficial</strong><span>RLS, Auth, Storage e Edge Functions</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">MCP</span><strong>Agentes e MCP</strong><span>Segurança de skills e servidores MCP</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">CQ</span><strong>audit-code-quality</strong><span>Auditoria de código em 8 pontos</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">10</span><strong>10 livros</strong><span>Cânone aplicado capítulo a capítulo</span><i aria-hidden="true">↗</i></a>
         </div>
+        <a class="sources-tab" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Ver fontes e licenças</a>
       </div>
+      <p class="sources-invite reveal">Nada de terceiro executa sozinho: originais incorporados são referência inerte, com commit e hash conferidos.</p>
     </section>
 
-    <section class="features section-shell" id="como-funciona" aria-labelledby="como-title">
+    <!-- RECURSOS -->
+    <section class="features" id="como-funciona" data-header-theme="light" aria-labelledby="como-title">
       <h2 class="section-title reveal" id="como-title">Como seu agente trabalha<br>com a Blindagem</h2>
 
-      <article class="feature-row reveal">
-        <div class="feature-visual visual-ledger" aria-hidden="true">
-          <div class="mini-window">
+      <article class="feature-card reveal">
+        <div class="feature-visual visual-peach" aria-hidden="true">
+          <div class="mini-window tilt-left">
             <div class="mini-head"><span>coverage-ledger.json</span><b>validado</b></div>
-            <div class="ledger-row"><span>auth/session</span><i class="bar bar-92"></i><b>92%</b></div>
-            <div class="ledger-row"><span>api/object-access</span><i class="bar bar-88"></i><b>88%</b></div>
-            <div class="ledger-row"><span>database/rls</span><i class="bar bar-96"></i><b>96%</b></div>
-            <div class="ledger-row"><span>ci/github-actions</span><i class="bar bar-81"></i><b>81%</b></div>
+            <div class="ledger-row"><span>auth/session</span><i class="bar" style="--w:92%"></i><b>92%</b></div>
+            <div class="ledger-row"><span>api/object-access</span><i class="bar" style="--w:88%"></i><b>88%</b></div>
+            <div class="ledger-row"><span>database/rls</span><i class="bar" style="--w:96%"></i><b>96%</b></div>
+            <div class="ledger-row"><span>ci/github-actions</span><i class="bar" style="--w:81%"></i><b>81%</b></div>
             <div class="mini-foot">superfície × fronteira × classe de ataque</div>
           </div>
         </div>
         <div class="feature-copy">
           <p class="feature-number">01</p>
           <h3>Cobertura antes da caça</h3>
-          <p>O agente mapeia arquitetura, fronteiras de confiança e superfícies de entrada. Cada unidade entra no ledger antes de virar achado.</p>
+          <p>O agente mapeia arquitetura, fronteiras de confiança e superfícies de entrada. Cada unidade entra no ledger antes de virar achado — nada fica fora sem declaração.</p>
         </div>
       </article>
 
-      <article class="feature-row feature-reverse reveal">
+      <article class="feature-card feature-reverse reveal">
         <div class="feature-copy">
           <p class="feature-number">02</p>
           <h3>Validação que tenta refutar</h3>
-          <p>Quem valida não é quem achou. Sem principal, input, fronteira e impacto concreto, o candidato não recebe severidade.</p>
+          <p>Quem valida não é quem achou. Sem principal, input, fronteira e impacto concreto, o candidato não recebe severidade: vira fato que falta ou nota de hardening.</p>
         </div>
-        <div class="feature-visual visual-adversarial" aria-hidden="true">
-          <div class="mini-window mini-dark">
+        <div class="feature-visual visual-dark" aria-hidden="true">
+          <span class="plus-mark pm-1">+</span><span class="plus-mark pm-2">+</span><span class="plus-mark pm-3">+</span>
+          <div class="mini-window mini-dark tilt-right">
             <div class="mini-head"><span>adversarial-check</span><b>2ª passada</b></div>
             <div class="check-line"><span class="check-ok">✓</span><p><strong>Fronteira cruzada</strong><small>usuário comum alcança dado de outro tenant</small></p></div>
             <div class="check-line"><span class="check-ok">✓</span><p><strong>Controle ausente</strong><small>query usa ID do input sem checar dono</small></p></div>
             <div class="check-line"><span class="check-warn">!</span><p><strong>Impacto limitado</strong><small>leitura confirmada, escrita não provada</small></p></div>
             <div class="mini-foot">veredito: confirmed · high · CWE-639</div>
           </div>
+          <span class="ellipse-ring" aria-hidden="true"></span>
         </div>
       </article>
 
-      <article class="feature-row reveal">
-        <div class="feature-visual visual-gate" aria-hidden="true">
-          <div class="mini-window">
-            <div class="mini-head"><span>checklist-uso-total.md</span><b>seções 1–13</b></div>
+      <article class="feature-card reveal">
+        <div class="feature-visual visual-peach" aria-hidden="true">
+          <div class="mini-window tilt-left">
+            <div class="mini-head"><span>checklist-uso-total.md</span><b>19 seções</b></div>
             <div class="gate-line"><span>✓</span><p>Fonte 1 · Cloudflare completa</p><b>APLICADA</b></div>
-            <div class="gate-line"><span>✓</span><p>Fonte 5 · gates Trail of Bits</p><b>APLICADA</b></div>
-            <div class="gate-line"><span>✓</span><p>Fonte 8 · Top 9 item por item</p><b>APLICADA</b></div>
-            <div class="gate-line"><span>✓</span><p>Prova · frescor, ciclo de vida e selo</p><b>PASS</b></div>
+            <div class="gate-line"><span>✓</span><p>Fonte 10 · BugHunter completa</p><b>APLICADA</b></div>
+            <div class="gate-line"><span>✓</span><p>Fonte 13 · qualidade de código</p><b>APLICADA</b></div>
+            <div class="gate-line"><span>✓</span><p>Fonte 14 · 10 livros nomeados</p><b>APLICADA</b></div>
             <div class="mini-foot">N/A só com evidência escrita</div>
           </div>
         </div>
         <div class="feature-copy">
           <p class="feature-number">03</p>
           <h3>Gate que pode reprovar</h3>
-          <p>As quatorze fontes e a camada de prova são marcadas item por item. Se algo ficar em branco, o relatório nasce INCOMPLETA.</p>
+          <p>As quatorze fontes e a camada de prova são marcadas item por item. Se algo ficar em branco, o relatório nasce INCOMPLETA — o validador reprova a própria auditoria.</p>
         </div>
       </article>
 
-      <article class="feature-row feature-reverse reveal">
+      <article class="feature-card feature-reverse reveal">
         <div class="feature-copy">
           <p class="feature-number">04</p>
           <h3>Correção só com autorização</h3>
-          <p>Auditoria é somente leitura. Patch entra pequeno, com teste de regressão, re-scan e ciclo de vida até corrigido e validado.</p>
+          <p>Auditoria é somente leitura. Patch entra pequeno, com teste de regressão, re-scan e ciclo de vida até corrigido e validado. Sem sua ordem, nada muda.</p>
         </div>
-        <div class="feature-visual visual-fix" aria-hidden="true">
-          <div class="phone-card">
+        <div class="feature-visual visual-dark" aria-hidden="true">
+          <div class="phone-card tilt-right">
             <div class="phone-notch"></div>
-            <p class="phone-time">v6.0.0</p>
-            <h4>Ciclo de vida</h4>
+            <p class="phone-version" data-version>v6.0.0</p>
+            <h4>Ciclo de vida do achado</h4>
             <div class="life-step done"><span>✓</span><p><strong>Aberto</strong><small>evidência registrada</small></p></div>
             <div class="life-step done"><span>✓</span><p><strong>Em correção</strong><small>patch mínimo aprovado</small></p></div>
             <div class="life-step active"><span>3</span><p><strong>Validando</strong><small>re-scan e regressão</small></p></div>
@@ -191,98 +287,223 @@
       </article>
     </section>
 
-    <section class="example section-shell" id="exemplo" aria-labelledby="exemplo-title">
+    <!-- EXEMPLO -->
+    <section class="example" id="exemplo" data-header-theme="light" aria-labelledby="exemplo-title">
       <h2 class="section-title reveal" id="exemplo-title">Exemplo</h2>
       <p class="section-subtitle reveal">Mesmo pedido. Outro nível de prova.</p>
       <div class="prompt-card reveal">
-        <span>Prompt</span>
+        <span class="prompt-label">Prompt</span>
         <p>Use a skill blindagem e audite este projeto antes de publicar. Não altere código sem minha autorização.</p>
       </div>
+      <div class="connector reveal" aria-hidden="true">
+        <span class="connector-stem"></span>
+        <span class="connector-branch branch-left"></span>
+        <span class="connector-branch branch-right"></span>
+      </div>
+      <div class="comparison-pills reveal" aria-hidden="true">
+        <span class="compare-pill pill-light">Sem a Blindagem</span>
+        <span class="compare-pill pill-dark">Com a Blindagem <span data-version>v6.0.0</span></span>
+      </div>
       <div class="comparison reveal">
-        <article class="compare-card compare-before">
-          <span class="compare-label">Sem a Blindagem</span>
-          <h3>“Parece seguro.”</h3>
-          <ul>
-            <li>Checklist genérico</li>
-            <li>Severidade sem traço</li>
-            <li>Limite escondido</li>
-            <li>Nenhum gate final</li>
-          </ul>
-          <div class="compare-code">security: ok?</div>
+        <article class="compare-panel" data-scroll-panel>
+          <div class="compare-scroll">
+            <div class="compare-inner compare-before">
+              <h3>“Parece seguro.”</h3>
+              <p class="compare-text">Olhei o projeto e está tudo certo. As senhas parecem protegidas, o login funciona e não vi nada estranho.</p>
+              <ul>
+                <li>Checklist genérico, sem cobertura declarada</li>
+                <li>Severidade sem traço de ataque</li>
+                <li>Limite escondido, fato que falta omitido</li>
+                <li>Nenhum gate final, nenhuma prova</li>
+                <li>Correção sugerida sem teste de regressão</li>
+              </ul>
+              <div class="compare-code">security: ok?</div>
+              <p class="compare-text">Confiança sem evidência: você publica sem saber o que foi olhado, o que ficou fora e o que ninguém provou.</p>
+            </div>
+          </div>
+          <button type="button" class="panel-toggle" data-panel-toggle aria-label="Pausar rolagem do exemplo sem a Blindagem"><span aria-hidden="true">❚❚</span></button>
         </article>
-        <article class="compare-card compare-after">
-          <span class="compare-label compare-label-dark">Com a Blindagem <span data-version>v6.0.0</span></span>
-          <h3>Cobertura, evidência e veredito.</h3>
-          <ul>
-            <li>Ledger por superfície e fronteira</li>
-            <li>Confirmed, needs_validation ou rejected</li>
-            <li>Gate USO TOTAL validado</li>
-            <li>Selo só com revisão independente</li>
-          </ul>
-          <div class="compare-code compare-code-dark">gate: PASS · seal: ready</div>
+        <article class="compare-panel compare-panel-dark" data-scroll-panel>
+          <div class="compare-scroll">
+            <div class="compare-inner compare-after">
+              <h3>Cobertura, evidência e veredito.</h3>
+              <p class="compare-text">Ledger por superfície e fronteira, 14 fontes item por item, cada candidato validado por quem não achou.</p>
+              <ul>
+                <li><b>confirmed</b> — traço completo, severity: high</li>
+                <li><b>needs_validation</b> — fato que falta nomeado</li>
+                <li><b>rejected</b> — refutado, vira hardening</li>
+                <li>Gate USO TOTAL validado por script</li>
+                <li>Selo só com revisão independente</li>
+              </ul>
+              <div class="compare-code compare-code-dark">gate: PASS · seal: ready</div>
+              <p class="compare-text">Você sabe o que foi coberto, o que foi provado, o que falta e o que ninguém promete.</p>
+            </div>
+          </div>
+          <button type="button" class="panel-toggle" data-panel-toggle aria-label="Pausar rolagem do exemplo com a Blindagem"><span aria-hidden="true">❚❚</span></button>
         </article>
       </div>
     </section>
 
-    <section class="install section-shell" id="instalar" aria-labelledby="instalar-title">
+    <!-- INSTALAÇÃO -->
+    <section class="install" id="instalar" data-header-theme="light" aria-labelledby="instalar-title">
       <h2 class="section-title reveal" id="instalar-title">Instalar a Blindagem</h2>
       <div class="install-card reveal">
         <div class="install-tabs" role="tablist" aria-label="Método de instalação">
+          <span class="tab-indicator" aria-hidden="true"></span>
           <button type="button" role="tab" aria-selected="true" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem">Skills CLI</button>
-          <button type="button" role="tab" aria-selected="false" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g">Claude Code</button>
-          <button type="button" role="tab" aria-selected="false" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex">Codex</button>
-          <button type="button" role="tab" aria-selected="false" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode -g">OpenCode</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g">Claude Code</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-command="npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex">Codex + OpenCode</button>
         </div>
-        <p>Rode no terminal do projeto para instalar <code>blindagem</code>. Rode de novo para atualizar.</p>
-        <div class="command-box">
+        <p class="install-phrase">Rode no terminal do projeto para instalar <code class="code-chip">blindagem</code>. Rode de novo para atualizar.</p>
+        <div class="command-box command-dark command-full">
+          <span class="command-prompt" aria-hidden="true">$</span>
           <code id="install-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
-          <button type="button" id="copy-command" aria-label="Copiar comando de instalação">
+          <button type="button" class="copy-button" id="copy-command" data-copy-target="install-command" aria-label="Copiar comando de instalação">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
             <span>Copiar</span>
           </button>
         </div>
-        <div class="agents-row" aria-label="Agentes compatíveis">
-          <span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenCode</span><span>Agent Skills</span>
+      </div>
+      <div class="agents-strip reveal" aria-label="Agentes compatíveis">
+        <span><i aria-hidden="true">CC</i>Claude Code</span>
+        <span><i aria-hidden="true">Cx</i>Codex</span>
+        <span><i aria-hidden="true">Cu</i>Cursor</span>
+        <span><i aria-hidden="true">OC</i>OpenCode</span>
+        <span><i aria-hidden="true">AS</i>Agent Skills</span>
+      </div>
+      <p class="install-note reveal">Requer Node.js para a Skills CLI. Antes de instalar, leia o <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/skills/blindagem/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a> e os scripts.</p>
+    </section>
+
+    <!-- PAINEL ESCURO -->
+    <section class="dark-panel-section" data-header-theme="light" aria-labelledby="painel-title">
+      <div class="dark-panel reveal">
+        <p class="dark-eyebrow"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg></span> Blindagem <span data-version>v6.0.0</span></p>
+        <h2 id="painel-title">Prova antes<br>de publicar</h2>
+        <p class="dark-subtitle"><span data-references>83</span> referências, <span data-sources>14</span> fontes e validadores executáveis no mesmo repositório. Quando a skill muda, README, landing e release mudam junto — o CI reprova se sair do sincronismo.</p>
+        <div class="dark-actions">
+          <a class="button button-light button-arrow" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Abrir o repositório <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.0.0" target="_blank" rel="noreferrer">Release v6.0.0</a>
         </div>
-        <p class="install-note">Requer Node.js para a Skills CLI. Antes de instalar, leia o <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/skills/blindagem/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a> e os scripts.</p>
+        <div class="report-window" data-report-window>
+          <div class="report-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>relatório-final.md</b><span class="report-gate">gate: PASS</span></div>
+          <div class="report-body">
+            <div class="report-lines" aria-hidden="true">
+              <p class="report-line"><span class="rl-tag tag-ok">confirmed</span> IDOR em /api/pedidos — traço completo</p>
+              <p class="report-line"><span class="rl-tag tag-warn">needs_validation</span> RLS depende de config fora do repo</p>
+              <p class="report-line"><span class="rl-tag tag-no">rejected</span> XSS barrado pela camada de escape</p>
+              <p class="report-line"><span class="rl-tag tag-ok">qualidade</span> god component listado, taxonomia separada</p>
+              <p class="report-line"><span class="rl-tag tag-gate">gate</span> 19/19 seções · validate-gate.cjs PASS</p>
+              <p class="report-line"><span class="rl-tag tag-gate">selo</span> revisão independente registrada</p>
+            </div>
+            <div class="report-score" aria-hidden="true">
+              <small>Gate USO TOTAL</small>
+              <strong>PASS</strong>
+              <span>14 fontes · 83 refs</span>
+            </div>
+          </div>
+          <div class="report-terminal" aria-hidden="true"><span>$</span> node scripts/check-skill.cjs<br><b>PASS</b> skill consistente e testada</div>
+          <button type="button" class="panel-toggle panel-toggle-dark" data-report-toggle aria-label="Pausar animação do relatório"><span aria-hidden="true">❚❚</span></button>
+        </div>
       </div>
     </section>
 
-    <section class="final-panel section-shell reveal" aria-labelledby="final-title">
-      <div class="final-copy">
-        <p class="final-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg></span> Blindagem</p>
-        <h2 id="final-title">Prova antes<br>de publicar</h2>
-        <p><span data-references>83</span> referências, <span data-sources>14</span> fontes e validadores executáveis no mesmo repositório. Quando a skill muda, README, landing e release mudam junto.</p>
-        <div class="final-actions">
-          <a class="button button-light" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Abrir o repositório</a>
-          <a class="button button-ghost" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/USAGE.md" target="_blank" rel="noreferrer">Ler o guia</a>
-        </div>
+    <!-- FAQ -->
+    <section class="faq" id="faq" data-header-theme="light" aria-labelledby="faq-title">
+      <h2 class="section-title reveal" id="faq-title">Perguntas frequentes</h2>
+      <div class="faq-grid reveal">
+        <article><h3>O que é a Blindagem?</h3><p>Uma skill de auditoria de segurança e de código para agentes de IA: método, 14 fontes, 83 referências, gate formal e validadores que rodam de verdade.</p></article>
+        <article><h3>É grátis?</h3><p>O repositório é público. As fontes incorporadas mantêm as licenças originais (MIT, Apache-2.0, CC BY-SA e outras), preservadas nos NOTICEs. O material original é de Wanderley.</p></article>
+        <article><h3>Como uso depois de instalar?</h3><p>Peça ao agente: “use a skill blindagem e audite este projeto antes de publicar”. Ele segue o protocolo USO TOTAL e entrega cobertura, vereditos e limite declarado.</p></article>
+        <article><h3>Ela corrige o código sozinha?</h3><p>Não. Auditoria é somente leitura. Correção só entra com sua autorização explícita, em patch pequeno, com regressão e re-scan.</p></article>
+        <article><h3>Quais são as fontes?</h3><p>Cloudflare, Trail of Bits, catálogo de 818 skills, Top 9 da Snyk, ofensiva completa, BugHunter, Supabase oficial, agentes/MCP, audit-code-quality e 10 livros aplicados.</p></article>
+        <article><h3>Funciona em quais agentes?</h3><p>Claude Code, Codex, Cursor, OpenCode e qualquer agente compatível com Agent Skills. A instalação é pela Skills CLI.</p></article>
+        <article><h3>Qual é o limite honesto?</h3><p>Nenhuma auditoria promete segurança absoluta. A Blindagem promete processo, evidência e limite escrito — o que não foi provado aparece como fato que falta.</p></article>
+        <article><h3>Como atualizo?</h3><p>Rode o comando de instalação de novo. Skill, README, landing e release andam coerentes, com CI reprovando incoerência.</p></article>
       </div>
-      <div class="final-window" aria-hidden="true">
-        <div class="final-window-head"><span></span><span></span><span></span><b>relatório-final.md</b></div>
-        <div class="final-grid">
-          <div class="final-score"><small>Gate</small><strong>PASS</strong><span>13/13 seções</span></div>
-          <div class="final-list">
-            <p><span>confirmed</span><b>com evidência</b></p>
-            <p><span>needs_validation</span><b>fato nomeado</b></p>
-            <p><span>rejected</span><b>motivo registrado</b></p>
-            <p><span>selo</span><b>revisão independente</b></p>
+    </section>
+
+    <!-- APOIO / FONTES -->
+    <section class="support" data-header-theme="light" aria-labelledby="apoio-title">
+      <h2 class="section-title reveal" id="apoio-title">Feita de fontes reais</h2>
+      <p class="section-subtitle reveal">Cada fonte entra com licença, commit e hash conferidos. <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Ver fontes e licenças</a></p>
+      <a class="button button-dark button-arrow reveal" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Dar uma estrela no GitHub <span aria-hidden="true">→</span></a>
+      <div class="pill-cloud reveal" aria-label="Fontes da Blindagem">
+        <span class="source-pill"><i aria-hidden="true">CF</i>Cloudflare</span>
+        <span class="source-pill"><i aria-hidden="true">TB</i>Trail of Bits</span>
+        <span class="source-pill"><i aria-hidden="true">818</i>mukul975</span>
+        <span class="source-pill"><i aria-hidden="true">S9</i>Snyk Top 9</span>
+        <span class="source-pill"><i aria-hidden="true">OF</i>awesome-offensive</span>
+        <span class="source-pill"><i aria-hidden="true">BH</i>Claude-BugHunter</span>
+        <span class="source-pill"><i aria-hidden="true">SB</i>Supabase</span>
+        <span class="source-pill"><i aria-hidden="true">MCP</i>agentes/MCP</span>
+        <span class="source-pill"><i aria-hidden="true">CQ</i>audit-code-quality</span>
+        <span class="source-pill"><i aria-hidden="true">10</i>10 livros</span>
+        <span class="source-pill"><i aria-hidden="true">OW</i>OWASP 2025</span>
+        <span class="source-pill"><i aria-hidden="true">AS</i>ASVS 5.0</span>
+      </div>
+      <div class="support-cards reveal">
+        <article>
+          <span class="source-tile" aria-hidden="true">GH</span>
+          <div>
+            <h3>Repositório público <code class="code-chip">v6.0.0</code></h3>
+            <p>Skill, landing, CI e release no mesmo lugar. ZIP com SHA-256 em cada versão.</p>
           </div>
-        </div>
-        <div class="final-terminal"><span>$</span> node scripts/check-skill.cjs<br><b>PASS</b> skill consistente e testada</div>
+        </article>
+        <article>
+          <span class="source-tile" aria-hidden="true">CI</span>
+          <div>
+            <h3>Coerência automática <code class="code-chip">sync-site</code></h3>
+            <p>Mudou a skill, README, site e release mudam junto. Se sair do sincronismo, o CI reprova.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta" id="cta-final" data-header-theme="orange" aria-label="Prova antes de publicar">
+      <div class="final-cta-sticky">
+        <div class="final-blob" aria-hidden="true"></div>
+        <h2 class="final-cta-title">Prova antes<br>de publicar</h2>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p><strong>Blindagem</strong> <span data-version>v6.0.0</span> · feita por Wanderley</p>
-    <nav aria-label="Links do rodapé">
-      <a href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md" target="_blank" rel="noreferrer">Instalação</a>
-      <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Fontes e licenças</a>
-      <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Segurança</a>
-    </nav>
-    <p class="footer-limit">Nenhuma auditoria promete segurança absoluta. A Blindagem promete processo, evidência e limite declarado.</p>
+  <footer class="site-footer" data-header-theme="dark">
+    <div class="footer-top">
+      <div class="footer-install">
+        <h2>Instale e audite<br>antes de publicar</h2>
+        <p>Rode no terminal do projeto. Rode de novo para atualizar.</p>
+        <div class="command-box command-light">
+          <span class="command-prompt" aria-hidden="true">$</span>
+          <code id="footer-command">npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code>
+          <button type="button" class="copy-button copy-button-dark" data-copy-target="footer-command" aria-label="Copiar comando de instalação">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            <span>Copiar</span>
+          </button>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <div>
+          <h3>Produto</h3>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#exemplo">Exemplo</a>
+          <a href="#instalar">Instalar</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </div>
+        <div>
+          <h3>Repositório</h3>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.0.0" target="_blank" rel="noreferrer">Release v6.0.0</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Fontes e licenças</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Segurança</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p><strong>Blindagem</strong> <span data-version>v6.0.0</span> · feita por Wanderley</p>
+      <p>Nenhuma auditoria promete segurança absoluta. Processo, evidência e limite declarado.</p>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">BLINDAGEM</div>
   </footer>
 </body>
 </html>
