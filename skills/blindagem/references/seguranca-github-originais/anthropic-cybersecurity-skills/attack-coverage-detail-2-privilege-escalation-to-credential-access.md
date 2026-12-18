@@ -1,6 +1,6 @@
 # ATT&CK Coverage Detail — Privilege Escalation to Credential Access
 
-Technique-to-skill rows verbatim from `mukul975/Anthropic-Cybersecurity-Skills` (Apache-2.0, commit `87435c9b130524649ac81fbc06a886d074600ba5`, vendored 2026-12-10). Counts, limits and routing rules are in the main document, `~/workspace/custom-skills/blindagem/references/seguranca-github-originais/anthropic-cybersecurity-skills/ATTACK_COVERAGE.md`; open this file only to look up which catalog skills mention a specific technique. Rows ending in `+N more` are truncated in the original — the full list is not in this vendored copy.
+Technique-to-skill rows verbatim from `mukul975/Anthropic-Cybersecurity-Skills` (Apache-2.0, commit `87435c9b130524649ac81fbc06a886d074600ba5`, vendored 2026-12-10). Counts, limits and routing rules are in the main document, `ATTACK_COVERAGE.md` (nesta mesma pasta); open this file only to look up which catalog skills mention a specific technique. Rows ending in `+N more` are truncated in the original — the full list is not in this vendored copy.
 
 ---
 

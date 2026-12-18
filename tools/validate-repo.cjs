@@ -58,12 +58,15 @@ for (const rel of ownRoots) {
     }
   } else ownFiles.push(...walk(dir));
 }
-// Material próprio da skill, fora dos originais vendorizados.
+// Material próprio da skill e originais vendorizados, varridos separadamente:
+// vendorizado também é público, então caminho local e segredo real reprovam lá
+// também. A diferença é a allowlist de exemplos/fixtures documentada abaixo.
 const skillRoot = path.join(root, 'skills/blindagem');
+const vendoredFiles = [];
 for (const file of walk(skillRoot)) {
   const rel = path.relative(root, file).split(path.sep).join('/');
-  if (rel.includes('/cloudflare-originais/') || rel.includes('/trailofbits-originais/') || rel.includes('/seguranca-github-originais/')) continue;
-  ownFiles.push(file);
+  if (rel.includes('/cloudflare-originais/') || rel.includes('/trailofbits-originais/') || rel.includes('/seguranca-github-originais/')) vendoredFiles.push(file);
+  else ownFiles.push(file);
 }
 
 const forbidden = [
@@ -80,6 +83,33 @@ for (const file of [...new Set(ownFiles)]) {
   const rel = path.relative(root, file).split(path.sep).join('/');
   for (const [pattern, label] of forbidden) {
     if (pattern.test(text)) errors.push(`${label} em ${rel}`);
+  }
+}
+
+// Vendorizados: mesma varredura, linha a linha. Allowlist só para exemplo,
+// fixture ou padrão de detecção legítimo de terceiro: linha que se declara
+// exemplo/teste/redigida, arquivo de teste, ou o exemplo oficial da AWS.
+// Caminho local do nosso ambiente nunca entra na allowlist.
+const vendoredAllow = /example|exemplo|fixture|redacted|placeholder|dummy|sample|fake|AKIAIOSFODNN7EXAMPLE/i;
+// Padrão de detecção de terceiro (regex/tabela de scanner), PEM truncada com
+// reticências e chave sintética sequencial não são segredo vazado.
+const detectionPattern = /SEV_|r"-----BEGIN|\|.*-----BEGIN|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\.\.\.|AKIA1234567890/;
+// Documento de verificação LocalStack do BugHunter usa credencial sintética
+// do emulador local (segredo "abcd1234..."), publicada pelo próprio upstream.
+const syntheticDocs = ['claude-bughunter/docs/verification/phase2j-cloud-localstack.md'];
+for (const file of vendoredFiles) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
+  const rel = path.relative(root, file).split(path.sep).join('/');
+  const isTest = /(^|\/)(tests?|__tests__|fixtures?|examples?)(\/|$)/.test(rel) || /test_[^/]*$|[^/]*\.test\.[^/]*$/.test(rel);
+  for (const [pattern, label] of forbidden) {
+    for (const line of text.split('\n')) {
+      if (!pattern.test(line)) continue;
+      const localPath = label.startsWith('caminho local');
+      if (!localPath && (isTest || vendoredAllow.test(line) || detectionPattern.test(line) || syntheticDocs.some((doc) => rel.endsWith(doc)))) continue;
+      errors.push(`${label} em vendorizado ${rel}`);
+      break;
+    }
   }
 }
 

@@ -418,3 +418,6 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .feature-visual,.compare-panel{contain:layout paint}
 .final-blob,.final-cta-title{will-change:transform}
 .tab-indicator{will-change:left,width}
+
+/* Larguras das barras do ledger (sem style inline, CSP estrita) */
+.bar.w81{--w:81%}.bar.w88{--w:88%}.bar.w92{--w:92%}.bar.w96{--w:96%}

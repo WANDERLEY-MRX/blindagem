@@ -4,7 +4,7 @@
 
 | Versão | Suporte |
 |---|---|
-| 5.0.x | Sim |
+| 6.1.x | Sim |
 | Anteriores | Não |
 
 ## Reportar uma falha

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Blindagem: auditoria de segurança para o seu agente de IA</title>
   <meta name="description" content="Seu agente audita o projeto antes de publicar e mostra o que provou, o que refutou e o que ainda falta confirmar. 15 fontes, 85 referências, gate de 20 seções.">
   <meta name="theme-color" content="#010409">
@@ -218,10 +220,10 @@
         <div class="feature-visual visual-navy" aria-hidden="true">
           <div class="mini-window tilt-left">
             <div class="mini-head"><span>coverage-ledger.json</span><b>validado</b></div>
-            <div class="ledger-row"><span>auth/session</span><i class="bar" style="--w:92%"></i><b>92%</b></div>
-            <div class="ledger-row"><span>api/object-access</span><i class="bar" style="--w:88%"></i><b>88%</b></div>
-            <div class="ledger-row"><span>database/rls</span><i class="bar" style="--w:96%"></i><b>96%</b></div>
-            <div class="ledger-row"><span>ci/github-actions</span><i class="bar" style="--w:81%"></i><b>81%</b></div>
+            <div class="ledger-row"><span>auth/session</span><i class="bar w92"></i><b>92%</b></div>
+            <div class="ledger-row"><span>api/object-access</span><i class="bar w88"></i><b>88%</b></div>
+            <div class="ledger-row"><span>database/rls</span><i class="bar w96"></i><b>96%</b></div>
+            <div class="ledger-row"><span>ci/github-actions</span><i class="bar w81"></i><b>81%</b></div>
             <div class="mini-foot">superfície × fronteira × classe de ataque</div>
           </div>
         </div>
