@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check skill, README and landing coherence
+        run: node tools/sync-site.cjs --check
+
+      - name: Validate repository structure
+        run: node tools/validate-repo.cjs
+
+      - name: Validate skill integrity and tests
+        run: node skills/blindagem/scripts/check-skill.cjs
+
+      - name: Check framework freshness
+        run: node skills/blindagem/scripts/freshness.cjs --fail-on-vencido

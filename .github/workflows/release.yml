@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release, por exemplo v6.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate skill and repository
+        run: |
+          node tools/sync-site.cjs --check
+          node tools/validate-repo.cjs
+          node skills/blindagem/scripts/check-skill.cjs
+
+      - name: Package skill
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          SKILL_VERSION="$(node -p "require('./index.json').version")"
+          if [ "$VERSION" != "$SKILL_VERSION" ]; then
+            echo "Tag $TAG não bate com a versão da skill $SKILL_VERSION" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          (cd skills && zip -qr "../dist/blindagem-v${VERSION}.zip" blindagem)
+          (cd dist && sha256sum "blindagem-v${VERSION}.zip" > "blindagem-v${VERSION}.zip.sha256")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+          VERSION: ${{ steps.package.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTES="Blindagem v${VERSION} — skill AppSec para agentes de IA.
+
+          Instale com:
+          \`\`\`bash
+          npx skills add WANDERLEY-MRX/blindagem --skill blindagem
+          \`\`\`
+
+          Landing: https://wanderley-mrx.github.io/blindagem/
+          Changelog: https://github.com/WANDERLEY-MRX/blindagem/blob/main/CHANGELOG.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --clobber
+          else
+            gh release create "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --title "Blindagem v${VERSION}" --notes "$NOTES"
+          fi
