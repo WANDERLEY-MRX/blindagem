@@ -58,6 +58,22 @@
     lastY = y;
   }
 
+  /* painel do hero: levanta em perspectiva conforme o scroll (scrub) */
+  const heroStage = document.querySelector('.hero-stage');
+  const heroPanels = [...document.querySelectorAll('[data-hero-panel]')];
+  function updateHeroTilt() {
+    if (!heroStage || reduced) return;
+    const maxAngle = window.innerWidth >= 1024 ? 36 : window.innerWidth >= 721 ? 28 : 18;
+    const range = window.innerHeight * 0.6;
+    const activePanel = heroPanels.find((panel) => !panel.hidden);
+    const drop = activePanel ? activePanel.offsetHeight * (1 - Math.cos(maxAngle * Math.PI / 180)) : 0;
+    const start = heroStage.getBoundingClientRect().top + window.scrollY - window.innerHeight + drop;
+    const progress = range > 0 ? Math.min(1, Math.max(0, (window.scrollY - start) / range)) : 1;
+    const angle = maxAngle * (1 - progress);
+    heroStage.style.setProperty('--hero-tilt', `${angle.toFixed(2)}deg`);
+    heroPanels.forEach((panel) => panel.classList.toggle('is-tilting', angle > 0.05));
+  }
+
   /* CTA final scrub */
   const cta = document.getElementById('cta-final');
   function updateCta() {
@@ -72,9 +88,10 @@
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { updateHeader(); updateCta(); ticking = false; });
+    requestAnimationFrame(() => { updateHeader(); updateHeroTilt(); updateCta(); ticking = false; });
   }, { passive: true });
-  updateHeader(); updateCta();
+  window.addEventListener('resize', updateHeroTilt, { passive: true });
+  updateHeader(); updateHeroTilt(); updateCta();
 
   /* abas com indicador deslizante (hero + instalação) */
   function setupTabs(containerSelector, onSelect) {
