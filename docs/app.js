@@ -84,11 +84,12 @@
     if (header) {
       if (!reduced && y > 420 && y > lastY + 6) header.classList.add('is-hidden');
       else if (y < lastY - 4 || y <= 420) header.classList.remove('is-hidden');
-      const probe = y + 52;
+      const probe = 52;
       let theme = 'dark';
       for (const section of themed) {
-        const top = section.offsetTop;
-        if (probe >= top && probe < top + section.offsetHeight) { theme = section.dataset.headerTheme; break; }
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probe) theme = section.dataset.headerTheme;
+        if (rect.top <= probe && rect.bottom > probe) break;
       }
       header.dataset.theme = theme;
     }
@@ -232,10 +233,20 @@
       }
       if (label) {
         const original = label.textContent;
+        const copyIcon = button.querySelector('.copy-icon');
+        const checkIcon = button.querySelector('.check-icon');
         label.textContent = 'Copiado';
         button.classList.add('is-copied');
+        if (copyIcon) copyIcon.setAttribute('hidden', '');
+        if (checkIcon) checkIcon.removeAttribute('hidden');
         button.setAttribute('aria-label', 'Comando copiado');
-        window.setTimeout(() => { label.textContent = original; button.classList.remove('is-copied'); button.setAttribute('aria-label', 'Copiar comando de instalação'); }, 2000);
+        window.setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('is-copied');
+          if (copyIcon) copyIcon.removeAttribute('hidden');
+          if (checkIcon) checkIcon.setAttribute('hidden', '');
+          button.setAttribute('aria-label', 'Copiar comando de instalação');
+        }, 2000);
       }
     });
   });
