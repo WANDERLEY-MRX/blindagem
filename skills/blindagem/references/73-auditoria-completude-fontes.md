@@ -1,4 +1,4 @@
-# Referência 73 — Auditoria de completude das fontes 1–12 × originais
+# Referência 73 — Auditoria de completude das fontes 1–14 × originais
 
 > Conferência feita em 2026-12-18, a pedido do usuário ("analisar todas as fontes e ver se não falta nada comparado ao original"), somente leitura: **nenhum código de terceiro foi executado**. Método: contagem de arquivos, comparação de hashes contra os manifestos e, onde há upstream público, comparação com o commit pinado. Esta ref é o registro repetível: ao atualizar qualquer fonte, refaça a linha dela aqui, no NOTICE/índice da pasta e no manifesto, e rode `node scripts/check-skill.cjs`.
 
@@ -16,7 +16,7 @@
 | 8 Top 9 Snyk | artigo + 6 repos conferidos | ver Ref. 59 | ver Ref. 59 | 4 + 111 + 11 vendorizados + síntese Refs. 59–65 | **9/9 itens tratados**; #7/#8/#9 só síntese (licença/acesso) |
 | 9 Ofensiva | `akashrpatil/awesome-offensive-security-skills` (Apache-2.0) | `529e1f36ec42d2c5f5d81f1f499a640ddbfad92b` | 578 | 578 em `seguranca-github-originais/awesome-offensive-security-skills/` | **Completo** (só `.git/` fora) |
 
-Hashes: `trailofbits-originais/MANIFEST.sha256` lista 1.663 arquivos (todos exceto ele mesmo); `seguranca-github-originais/MANIFEST.sha256` lista 829 (Fontes 6–9, todos exceto ele mesmo). `scripts/check-skill.cjs` confere os dois manifestos arquivo a arquivo a cada rodada.
+Hashes: `trailofbits-originais/MANIFEST.sha256` lista 1.663 arquivos (todos exceto ele mesmo); `seguranca-github-originais/MANIFEST.sha256` lista 1.371 (Fontes 6–13, todos exceto ele mesmo). `scripts/check-skill.cjs` confere os dois manifestos arquivo a arquivo a cada rodada.
 
 ## Fonte a fonte
 
@@ -61,7 +61,7 @@ Status item a item na Ref. 59; resumo: #1/#2/#6 Trail of Bits já estavam na Fon
 
 578 arquivos, cópia conferida idêntica ao original arquivo a arquivo em 2026-12-18, só `.git/` fora. Inventário, divergências menores do upstream (nome anterior do repo no `index.json`, skill de relatório contada em bug-hunting) e tabela das 191 skills na Ref. 70; método/escopo na Ref. 71; roteamento na Ref. 72. Alcançada: item 9 da lista ordenada + seção 10 do gate (domínios F9-01 a F9-10 um a um).
 
-### Camada de prova (Refs. 66–69) com 12 fontes
+### Camada de prova (Refs. 66–69) com 14 fontes
 
 Continua coerente: cânone (66) e frescor (67) escolhem lentes e prazos, não criam achado; selo/ciclo de vida/benchmark (68) e sandbox (69) valem para qualquer fonte, inclusive técnica da Fonte 9 no modo operação. O gate renumerou a prova para a seção 14 sem mudar o conteúdo exigido; `validate-gate.cjs` e a fixture do selo foram atualizados e testados.
 
@@ -80,7 +80,7 @@ Continua coerente: cânone (66) e frescor (67) escolhem lentes e prazos, não cr
 | 11 Supabase oficial | `supabase/agent-skills` (MIT) | `c9be0e931b7930f7d02126d04774d904c381e7d7` | 60 | 60 | **Completo inerte**, 2 renomeações declaradas (`AGENTS/CLAUDE-original-supabase.md`) |
 | 12 Agentes/skills/MCP | NVIDIA/SkillSpector (645), Cisco skill-scanner (815), Cisco mcp-scanner (495), Apache-2.0 | pinados na Ref. 77 | 1.955 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**: scanner executável não entra como ferramenta ativa; sem chave, sem dependência, sem envio a provedor |
 
-Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..26). Camada de prova Refs. 66–69 segue coerente, agora na seção 17 do gate.
+Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..26). Camada de prova Refs. 66–69 segue coerente, agora na seção 19 do gate (Fonte 13 na seção 14, Fonte 14 na seção 15).
 
 ### Conferência × upstream atual (2026-12-18, somente leitura)
 
@@ -89,3 +89,26 @@ Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 
 - **CRLF nas Fontes 5/6:** conteúdo idêntico ao upstream após normalizar CRLF→LF (1.651 arquivos na Fonte 5; 112 na Fonte 6); hash bruto difere do upstream nesses arquivos. Fontes 8–11 estão em LF e conferem no hash bruto.
 - **Fonte 6/8 conferem:** getsentry 45/45, anthropics 42/42, raroque 15/15, secfoo 11/11 (repo migrou para `secfoo-com/secfoo`), Snyk 4/4, SecSkills 111/111, OWASP 6 exatos + 1 editado pelo mantenedor + 4 refs próprias.
 - **Fonte 9:** licença da raiz Apache-2.0, com 1 skill MIT (`bug-bounty-report-writer`) e 31 sem licença no frontmatter (índice as marca Apache-2.0); 191 caminhos mas 189 nomes únicos (2 duplicados); subcontagens do README divergem da árvore literal em vários pontos — registrado, sem correção silenciosa.
+
+### Fonte 13 — auditoria de qualidade de código (completa)
+
+`vulk-corp/audit-code-quality` (MIT © Vulk), commit `222811765d87062dc230aa36db46a55aacb87477` (2026-05-19): 3 arquivos no original (`SKILL.md`, `README.md`, `LICENSE`), 3 na Blindagem em `seguranca-github-originais/audit-code-quality/`, cópia idêntica conferida por hash, só `.git/` fora, nenhuma exclusão nem renomeação. Idêntica byte a byte à skill separada já instalada (`custom-skills/audit-code-quality/`, enviada pelo usuário em 2026-11-23): nada mudou, nada falta. As skills irmãs da coleção production-audit citadas no README (audit-secrets, audit-access, audit-costs, audit-monitoring, audit-legal) não foram incorporadas — fora do pedido, temas já cobertos pelas Fontes 1–12. Síntese nas Refs. 79–80; alcançada: item 13 da lista ordenada + seção 14 do gate (F13-01 a F13-08).
+
+### Fonte 14 — cânone de 10 livros aplicados (síntese, sem cópia)
+
+Livro não é vendorizado: direito autoral impede cópia, e o pedido foi conceitos/regras como fonte. Estrutura conferida em fonte pública legítima (editora/sumário público/biblioteca/página do autor) em 2026-12-18; detalhe e contagem por livro na Ref. 81, checagens capítulo a capítulo nas Refs. 82–83.
+
+| Livro | Estrutura pública conferida | Cobertura | Exceção declarada |
+|---|---|---|---|
+| Manual do Hacker (Pruteanu) | Sumário oficial Novatec | 13 de 13 capítulos | — |
+| A Revolução da IA na Cibersegurança (Diógenes Augusto Junior) | Sinopse/metadados Literare 2026 | 12 de 12 temas | Capítulos NÃO CONFIRMADOS em fonte pública |
+| Black Hat Python 2ª ed. (Seitz e Arnold) | Sumário público No Starch/distribuidor | 11 de 11 capítulos | — |
+| Hacking: A Arte da Exploração (Erickson) | Sumário público 2ª ed. | 8 de 8 capítulos | Frescor 2008 declarado |
+| A Arte da Invisibilidade (Mitnick com Vamosi) | Sumário público biblioteca/Open Library | Introdução + 16 de 16 capítulos | — |
+| WAHH 2ª ed. (Stuttard e Pinto) | Sumário público Wiley/biblioteca | 21 de 21 capítulos | Frescor 2011; sucessora PortSwigger Academy |
+| Não Me Faça Pensar (Krug) | Sumário oficial Pearson 3ª ed. | 13 de 13 capítulos | Sumário brasileiro não confirmado na editora |
+| O Design do Dia a Dia (Norman) | Sumário público do autor, ed. revisada | 7 de 7 capítulos | Sumário brasileiro não confirmado na editora |
+| Sprint (Knapp com Zeratsky e Kowitz) | Sumário público do original | 7 de 7 partes | Sumário brasileiro não confirmado na editora |
+| Pentest em Aplicações Web (Daniel Moreno) | Página Novatec: 3 seções e temas | 3 de 3 seções | Capítulos NÃO CONFIRMADOS em fonte pública |
+
+Total: 10 de 10 livros; nenhuma exceção além das declaradas acima. Completar F14-02/F14-10 capítulo a capítulo exige sumário oficial da editora ou exemplar físico — não foi inventado.

@@ -13,7 +13,7 @@
 
 **Uma skill de auditoria de segurança para agentes de IA que não entrega opinião solta: entrega cobertura, evidência e um gate que pode reprovar a própria auditoria.**
 
-A Blindagem junta 12 fontes de AppSec, 78 referências numeradas, validadores executáveis, benchmark cego, matriz de frescor e um selo que só pode ser afirmado depois de revisão independente. O padrão é simples: auditoria somente leitura; correção só com autorização explícita.
+A Blindagem junta 14 fontes de AppSec, 83 referências numeradas, validadores executáveis, benchmark cego, matriz de frescor e um selo que só pode ser afirmado depois de revisão independente. O padrão é simples: auditoria somente leitura; correção só com autorização explícita.
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md)
 
@@ -49,7 +49,7 @@ Revise este PR com a blindagem em perfil DIFF.
 Faça um threat model deste fluxo de pagamento e marque o que falta provar.
 ```
 
-A skill escolhe o perfil pelo tamanho do pedido. Sem recorte, vale **STANDARD**: o projeto inteiro passa pelas 12 fontes.
+A skill escolhe o perfil pelo tamanho do pedido. Sem recorte, vale **STANDARD**: o projeto inteiro passa pelas 14 fontes.
 
 | Perfil | Quando usar | Veredito permitido |
 |---|---|---|
@@ -62,7 +62,7 @@ A skill escolhe o perfil pelo tamanho do pedido. Sem recorte, vale **STANDARD**:
 - **Cobertura por ledger:** cada superfície, fronteira e classe de ataque entra no mapa antes da caça.
 - **Validação adversarial:** quem valida tenta refutar o achado. Sem traço completo, ele não vira `confirmed`.
 - **Severidade com disciplina:** só achado confirmado recebe severidade. `needs_validation` nomeia o fato que falta.
-- **Gate formal:** as 12 fontes, as triagens e a camada de prova são marcadas item por item. Linha em branco reprova.
+- **Gate formal:** as 14 fontes, as triagens e a camada de prova são marcadas item por item. Linha em branco reprova.
 - **Prova executável:** validadores de gate, ciclo de vida, selo, frescor e recuperação rodam de verdade.
 - **Selo sem teatro:** selo exige revisão independente, evidências com SHA-256 e zero `critical`/`high` confirmado em aberto.
 - **Frescor datado:** 27 âncoras de frameworks e normas com versão, fonte primária e prazo de revisão.
@@ -81,7 +81,7 @@ As âncoras principais são OWASP Top 10:2025, OWASP API Security 2023, OWASP AS
 Pedido
   -> perfil DIFF, STANDARD ou DEEP
   -> reconhecimento e ledger de cobertura
-  -> caça pelas 12 fontes
+  -> caça pelas 14 fontes
   -> validação adversarial
   -> findings + coverage ledger validados
   -> gate USO TOTAL
@@ -112,7 +112,7 @@ blindagem/
 ├── skills/
 │   └── blindagem/          # a skill completa
 │       ├── SKILL.md
-│       ├── references/     # 78 referências + originais atribuídos
+│       ├── references/     # 83 referências + originais atribuídos
 │       ├── scripts/        # validadores e testes
 │       ├── templates/      # gate, findings, ledger, selo e sandbox
 │       ├── benchmark/      # alvos sintéticos e harness
@@ -123,7 +123,7 @@ blindagem/
 
 ## Fontes
 
-A Blindagem é uma síntese em português construída sobre fontes públicas e material fornecido pelo mantenedor. Entre elas estão Cloudflare `security-audit-skill`, Trail of Bits Skills, Sentry Skills, Anthropic `claude-code-security-review`, o catálogo de 818 skills de `mukul975`, os itens conferidos do Top 9 da Snyk e a coleção ofensiva `awesome-offensive-security-skills` (191 skills em 10 domínios, completa e inerte). A auditoria de completude fonte a fonte está na Ref. 73 da skill.
+A Blindagem é uma síntese em português construída sobre fontes públicas e material fornecido pelo mantenedor. Entre elas estão Cloudflare `security-audit-skill`, Trail of Bits Skills, Sentry Skills, Anthropic `claude-code-security-review`, o catálogo de 818 skills de `mukul975`, os itens conferidos do Top 9 da Snyk e a coleção ofensiva `awesome-offensive-security-skills` (191 skills em 10 domínios, completa e inerte), Claude-BugHunter, Supabase oficial, agentes/skills/MCP, auditoria de qualidade de código (`vulk-corp/audit-code-quality`, 8 pontos) e o cânone de 10 livros aplicados livro a livro (Manual do Hacker, A Revolução da IA na Cibersegurança, Black Hat Python, Hacking: A Arte da Exploração, A Arte da Invisibilidade, The Web Application Hacker's Handbook, Não Me Faça Pensar, O Design do Dia a Dia, Sprint e Pentest em Aplicações Web). A auditoria de completude fonte a fonte está na Ref. 73 da skill.
 
 Cada trecho de terceiro mantém a licença de origem. A tabela completa está em [docs/SOURCES-AND-LICENSES.md](docs/SOURCES-AND-LICENSES.md) e nos arquivos `NOTICE.md` dentro das referências.
 

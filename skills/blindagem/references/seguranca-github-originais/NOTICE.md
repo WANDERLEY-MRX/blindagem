@@ -134,6 +134,7 @@ O catálogo `mukul975/Anthropic-Cybersecurity-Skills` (Fonte 7) e a coleção `a
 | trilwu/secskills | MIT | Aviso de copyright e licença |
 | agamm/claude-code-owasp | MIT | Aviso de copyright e licença |
 | akashrpatil/awesome-offensive-security-skills | Apache-2.0 | Aviso de licença e de alterações; sem uso de marca |
+| vulk-corp/audit-code-quality | MIT | Aviso de copyright e licença |
 
 A blindagem, como obra agregada, mantém cada trecho sob sua licença de origem e indica a fonte. O conteúdo do Trail of Bits (Fonte 5) é **CC-BY-SA-4.0** e tem NOTICE próprio em `references/trailofbits-originais/NOTICE.md`.
 
@@ -152,3 +153,11 @@ A blindagem, como obra agregada, mantém cada trecho sob sua licença de origem 
 - **Licença:** MIT (`supabase-agent-skills/LICENSE`), © Supabase.
 - **Copiado:** repositório completo, exceto `.git/` (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills), inerte.
 - **Alterações:** `AGENTS.md`/`CLAUDE.md` renomeados para `AGENTS-original-supabase.md`/`CLAUDE-original-supabase.md` para não serem auto-carregados; conteúdo intacto.
+
+## 13. vulk-corp/audit-code-quality (Fonte 13)
+
+- **URL:** https://github.com/vulk-corp/audit-code-quality
+- **Commit copiado:** `222811765d87062dc230aa36db46a55aacb87477` (2026-05-19)
+- **Licença:** MIT (`audit-code-quality/LICENSE`), © 2026 Vulk.
+- **Copiado:** repositório completo, exceto `.git/` (3 arquivos, 1 skill), inerte; idêntico à skill separada já instalada.
+- **Alterações:** nenhuma. Síntese nas Refs. 79–80.

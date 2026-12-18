@@ -1,7 +1,7 @@
 # Changelog
 
 ## 6.0.0 — 2026-12-18
-- Fontes 10 (Claude-BugHunter completo inerte), 11 (Supabase oficial completo inerte) e 12 (agentes/skills/MCP, síntese+catálogo). USO TOTAL com 12 fontes, 78 referências, gate com 17 seções.
+- Fontes 10 (Claude-BugHunter completo inerte), 11 (Supabase oficial completo inerte), 12 (agentes/skills/MCP, síntese+catálogo), 13 (auditoria de qualidade de código, completa inerte, 8 pontos) e 14 (cânone de 10 livros aplicados livro a livro, conceito/regra por capítulo). USO TOTAL com 14 fontes, 83 referências, gate com 19 seções.
 
 ## 5.1.0 — Fonte 9 ofensiva + completude das fontes — 2026-12-18
 

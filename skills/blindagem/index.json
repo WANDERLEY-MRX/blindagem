@@ -1,8 +1,8 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v6.0.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 12 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk item por item (Refs. 59-65) e Fonte 9 ofensiva completa e inerte (191 skills em 10 dominios, Refs. 70-72), Fonte 10 Claude-BugHunter completa e inerte (87 skills, Refs. 74-75), Fonte 11 Supabase oficial completa e inerte (Ref. 76) e Fonte 12 agentes/skills/MCP em sintese+catalogo (Refs. 77-78), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-17), nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.0.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 14 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk item por item (Refs. 59-65) e Fonte 9 ofensiva completa e inerte (191 skills em 10 dominios, Refs. 70-72), Fonte 10 Claude-BugHunter completa e inerte (87 skills, Refs. 74-75), Fonte 11 Supabase oficial completa e inerte (Ref. 76) Fonte 12 agentes/skills/MCP em sintese+catalogo (Refs. 77-78) Fonte 13 auditoria de qualidade de codigo completa e inerte (8 pontos, Refs. 79-80) e Fonte 14 canone de 10 livros aplicados livro a livro (F14-01 a F14-10, Refs. 81-83), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-19), nunca para pular fonte ou item.",
   "domain": "cybersecurity",
-  "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0",
+  "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0; Fonte 13 MIT",
   "name": "blindagem",
   "references": [
     {
@@ -767,6 +767,26 @@
     {
       "file": "references/78-fonte12-catalogo-de-checagens.md",
       "title": "Fonte 12 catalogo"
+    },
+    {
+      "file": "references/79-fonte13-indice-e-status.md",
+      "title": "Fonte 13 indice e status"
+    },
+    {
+      "file": "references/80-fonte13-auditoria-qualidade-codigo.md",
+      "title": "Fonte 13 auditoria de qualidade de codigo"
+    },
+    {
+      "file": "references/81-fonte14-livros-indice-e-status.md",
+      "title": "Fonte 14 livros indice e status"
+    },
+    {
+      "file": "references/82-fonte14-livros-seguranca.md",
+      "title": "Fonte 14 livros de seguranca capitulo a capitulo"
+    },
+    {
+      "file": "references/83-fonte14-livros-ux-e-pentest.md",
+      "title": "Fonte 14 livros UX e pentest capitulo a capitulo"
     }
   ],
   "subdomain": "application-security",

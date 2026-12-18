@@ -190,6 +190,9 @@ Excluído: apenas `.git/`. Inventário completo, status por domínio e tabela da
 ### supabase-agent-skills (Fonte 11, completo)
 61 arquivos (60 do original + symlink CLAUDE.md materializado): 2 skills oficiais Supabase/Postgres. Síntese: Ref. 76.
 
+### audit-code-quality (Fonte 13, completo)
+3 arquivos: skill de auditoria de qualidade de código (8 pontos). Síntese: Refs. 79–80.
+
 ## Mapa original → ref de síntese
 
 | Original | Ref da blindagem | Tema |
@@ -214,6 +217,7 @@ Excluído: apenas `.git/`. Inventário completo, status por domínio e tabela da
 | claude-code-owasp `owasp-security` | 62 | Lente OWASP/ASVS/IA agentiva e linguagens |
 | secfoo `sast` | 43/54 | Pode complementar Semgrep/CodeQL |
 | awesome-offensive-security-skills (191 skills, 10 domínios) | 70–72 | Índice/status item a item, método ofensivo autorizado e roteamento por classe |
+| audit-code-quality (8 pontos) | 79–80 | Índice/status e método de auditoria de qualidade de código |
 
 ## Regras de leitura
 
@@ -225,5 +229,5 @@ Excluído: apenas `.git/`. Inventário completo, status por domínio e tabela da
 
 ## Manutenção
 
-- Atualizar uma fonte exige: novo commit pinado, nova cópia (seletiva nas Fontes 6–8, completa nas Fontes 9–11), atualização deste índice/NOTICE, regeneração do `MANIFEST.sha256`, revisão da ref correspondente (51–65, 70–78) e rodada de `scripts/check-skill.cjs`.
+- Atualizar uma fonte exige: novo commit pinado, nova cópia (seletiva nas Fontes 6–8, completa nas Fontes 9–11 e 13), atualização deste índice/NOTICE, regeneração do `MANIFEST.sha256`, revisão da ref correspondente (51–65, 70–80) e rodada de `scripts/check-skill.cjs`.
 - O `MANIFEST.sha256` cobre todos os arquivos desta pasta, exceto ele mesmo.
