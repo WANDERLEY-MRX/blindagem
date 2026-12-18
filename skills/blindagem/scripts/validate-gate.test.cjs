@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+
+/**
+ * validate-gate.test.cjs — Testes do scripts/validate-gate.cjs (blindagem, v5.0.0).
+ *
+ * Uso: node scripts/validate-gate.test.cjs   (ou: node --test scripts/validate-gate.test.cjs)
+ *
+ * Cada caso monta uma pasta de auditoria fictícia em diretório temporário
+ * (fs.mkdtempSync em os.tmpdir()) e roda o validador como processo filho,
+ * conferindo a saída e o código de saída. Nenhum dado real é usado.
+ */
+
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawnSync } = require("child_process");
+
+const VALIDADOR = path.join(__dirname, "validate-gate.cjs");
+
+const CHECKLIST_COMPLETO = [
+  "# Checklist USO TOTAL — fixture fictícia",
+  "",
+  "## 0. Identificação",
+  "- Projeto / repo / commit: fixture-teste @ 0000000",
+  "- **Perfil USO TOTAL declarado: STANDARD**",
+  "",
+  "## 1. Fonte 1",
+  "- [x] Ref. 01 lida e aplicada (ledger, caça por cobertura, validação adversarial)",
+  "- [x] `node validate-findings.cjs findings.json` rodado — saída colada no relatório: PASS",
+  "- [x] Ref. 17 Supabase a fundo — N/A: sem Supabase, nenhum pacote @supabase no package.json nem import no código",
+  "",
+  "## 6. Fonte 5 — Trail of Bits",
+  "- [x] Ref. 43 SAST — rodado: semgrep ausente, limitação registrada no relatório",
+  "",
+  "## 7. Fonte 6 — revisão de código/PR/arquitetura",
+  "- [x] Ref. 56 autorização por objeto — N/A: fixture sem endpoint com dado de usuário",
+  "",
+  "## 8. Fonte 7 — catálogo",
+  "- [x] `index.json` — N/A: nenhuma classe fora das Refs. 01–57",
+  "",
+  "## 9. Fonte 8 — Top 9 da Snyk",
+  "- [x] Item #1 Trail of Bits Code Audit — APLICADA via Fonte 5, seção 6 desta fixture",
+  "- [x] Item #2 Trail of Bits YARA authoring — N/A: sem detecção de malware nesta fixture",
+  "- [x] Item #3 Snyk Fix / correção validada em lote (Ref. 60) — N/A: modo auditoria sem autorização de correção",
+  "- [x] Item #4 SecSkills / pentest autorizado (Ref. 61) — N/A: sem escopo ofensivo autorizado nesta fixture",
+  "- [x] Item #5 Claude Code OWASP / lente OWASP-ASVS (Ref. 62) — APLICADA: categorias varridas nesta fixture",
+  "- [x] Item #6 Trail of Bits Building Secure Contracts — N/A: sem contrato inteligente nesta fixture",
+  "- [x] Item #7 Snyk Learning Path (Ref. 63) — N/A: pedido é auditoria, trilha não emite veredito",
+  "- [x] Item #8 Awesome/SecLists, bug bounty e CTF (Ref. 64) — N/A: sem escopo autorizado nesta fixture",
+  "- [x] Item #9 Agentic Framework / threat model e IAM (Ref. 65) — N/A: sem mudança de arquitetura nesta fixture",
+  "",
+  "## 10. Triagens Refs. 24–40",
+  "- [x] 33 Gestão de vulnerabilidades — TRIAGEM APLICADA: fixture de teste",
+  "",
+  "## 11. Fechamento",
+  "- [x] Todo `needs_validation` tem: fato exato que falta + plano seguro (sem severidade)",
+  "- [x] Nunca afirmar \"completamente seguro / anti qualquer ataque\": registrar risco residual",
+  "",
+  "## 12. Fechamento por perfil",
+  "",
+  "**Veredito do gate (projeto):** COMPLETA",
+  "",
+  "## 13. Prova, frescor e selo (v5.0.0)",
+  "- [x] Ref. 66 cânone lido e aplicado — N/A: fixture sintética sem lente de cânone; perímetro só de teste",
+  "- [x] Ref. 67 estado da arte 2026 e `node scripts/freshness.cjs --date 2026-12-18` rodado — saída: total 27, atual 27, revisar 0, vencido 0",
+  "- [x] Ref. 68 prova e ciclo de vida: `node scripts/validate-lifecycle.cjs` rodado — PASS (achado low aberto, nenhum high/critical)",
+  "- [x] Ref. 69 sandbox — N/A: nenhum código do alvo executado nesta fixture; tudo que dependia de execução está como needs_validation",
+  "- [x] Selo: `node scripts/validate-seal.cjs` — N/A: relatório da fixture não afirma selo/selado",
+  "",
+].join("\n");
+
+const FINDINGS_OK = JSON.stringify(
+  [
+    {
+      verdict: "confirmed",
+      fingerprint: "fixture-confirmado",
+      title: "Exemplo fictício confirmado",
+      severity: { overall_severity: "low" },
+    },
+    {
+      verdict: "needs_validation",
+      fingerprint: "fixture-a-validar",
+      title: "Exemplo fictício a validar",
+      blockers: ["Fato fora do repositório não disponível nesta fixture."],
+    },
+  ],
+  null,
+  2
+);
+
+const LEDGER_OK = JSON.stringify(
+  [
+    {
+      coverage_id: "fixture::unidade-1",
+      surface: "Rota fictícia",
+      status: "covered",
+    },
+  ],
+  null,
+  2
+);
+
+function montarPasta({ checklist = CHECKLIST_COMPLETO, findings = FINDINGS_OK, ledger = LEDGER_OK } = {}) {
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "blindagem-gate-"));
+  if (checklist !== null) fs.writeFileSync(path.join(pasta, "checklist-uso-total.md"), checklist, "utf8");
+  if (findings !== null) fs.writeFileSync(path.join(pasta, "findings.json"), findings, "utf8");
+  if (ledger !== null) fs.writeFileSync(path.join(pasta, "coverage-ledger.json"), ledger, "utf8");
+  return pasta;
+}
+
+function rodarValidador(pasta) {
+  const resultado = spawnSync(process.execPath, [VALIDADOR, pasta], { encoding: "utf8" });
+  return {
+    status: resultado.status,
+    saida: `${resultado.stdout || ""}${resultado.stderr || ""}`,
+  };
+}
+
+test("(a) fixture completa → PASS (exit 0)", () => {
+  const pasta = montarPasta();
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 0, `esperava exit 0, saída: ${r.saida}`);
+  assert.match(r.saida, /PASS/);
+  assert.match(r.saida, /Limite:/);
+});
+
+test("(b) N/A sem justificativa → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(
+    "- [x] Ref. 17 Supabase a fundo — N/A: sem Supabase, nenhum pacote @supabase no package.json nem import no código",
+    "- [x] Ref. 17 Supabase a fundo (ou N/A justificado)"
+  );
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /FAIL/);
+  assert.match(r.saida, /N\/A sem justificativa/);
+});
+
+test("(c) checkbox em branco → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(
+    "- [x] Ref. 01 lida e aplicada (ledger, caça por cobertura, validação adversarial)",
+    "- [ ] Ref. 01 lida e aplicada (ledger, caça por cobertura, validação adversarial)"
+  );
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /FAIL/);
+  assert.match(r.saida, /checkbox não marcado/);
+});
+
+test("(d) needs_validation com severity → FAIL (exit 1)", () => {
+  const findings = JSON.stringify(
+    [
+      {
+        verdict: "needs_validation",
+        fingerprint: "fixture-a-validar-com-severidade",
+        title: "Exemplo fictício a validar",
+        severity: { overall_severity: "high" },
+        blockers: ["Fato fora do repositório não disponível nesta fixture."],
+      },
+    ],
+    null,
+    2
+  );
+  const pasta = montarPasta({ findings });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /FAIL/);
+  assert.match(r.saida, /needs_validation/);
+  assert.match(r.saida, /severity/);
+});
+
+test("(extra) findings.json ausente → FAIL (exit 1)", () => {
+  const pasta = montarPasta({ findings: null });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /Arquivo ausente: findings\.json/);
+});
+
+test("(extra) coverage-ledger.json que não é array → FAIL (exit 1)", () => {
+  const pasta = montarPasta({ ledger: JSON.stringify({ unidades: [] }) });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /coverage-ledger\.json: o topo do arquivo deve ser um array/);
+});
+
+test("(extra) checklist sem a seção da Fonte 7 → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(
+    "## 8. Fonte 7 — catálogo\n- [x] `index.json` — N/A: nenhuma classe fora das Refs. 01–57\n",
+    ""
+  );
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção obrigatória ausente — Fonte 7/);
+});
+
+test("(extra) checklist sem a seção da Fonte 8 → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/## 9\. Fonte 8[\s\S]*?(?=## 10\. Triagens)/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção obrigatória ausente — Fonte 8/);
+});
+
+test("(extra) Fonte 8 com item faltando → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Item #4[^\n]*\n/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /Fonte 8 item #4/);
+});
+
+test("(extra) Fonte 8 com N/A sem justificativa → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(
+    "- [x] Item #3 Snyk Fix / correção validada em lote (Ref. 60) — N/A: modo auditoria sem autorização de correção",
+    "- [x] Item #3 Snyk Fix / correção validada em lote (Ref. 60) — N/A"
+  );
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /N\/A sem justificativa/);
+});
+
+test("(v5.0) checklist sem a seção 13 (prova, frescor e selo) → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/## 13\. Prova, frescor e selo[\s\S]*$/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção obrigatória ausente — Prova, frescor e selo/);
+});
+
+test("(v5.0) seção 13 sem a linha Ref. 66 → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 66[^\n]*\n/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — Ref\. 66/);
+});
+
+test("(v5.0) seção 13 sem a linha Ref. 67 → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 67[^\n]*\n/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — Ref\. 67/);
+});
+
+test("(v5.0) seção 13 sem a linha Ref. 68 → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 68[^\n]*\n/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — Ref\. 68/);
+});
+
+test("(v5.0) seção 13 sem a linha Ref. 69 → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 69[^\n]*\n/, "");
+  const pasta = montarPasta({ checklist });
+  const r = rodarValidador(pasta);
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — Ref\. 69/);
+});
+
+test("(v5.0) seção 13 sem freshness.cjs, validate-lifecycle.cjs ou validate-seal.cjs → FAIL", () => {
+  const semFresh = CHECKLIST_COMPLETO.replace(/`node scripts\/freshness\.cjs[^`]*`/g, "verificação manual de datas");
+  let r = rodarValidador(montarPasta({ checklist: semFresh }));
+  assert.equal(r.status, 1, r.saida);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — frescor executável/);
+  const semLife = CHECKLIST_COMPLETO.replace(/`node scripts\/validate-lifecycle\.cjs`/g, "conferência manual");
+  r = rodarValidador(montarPasta({ checklist: semLife }));
+  assert.equal(r.status, 1, r.saida);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — ciclo de vida executável/);
+  const semValidateSeal = CHECKLIST_COMPLETO.replace(/`node scripts\/validate-seal\.cjs`/g, "conferência manual");
+  r = rodarValidador(montarPasta({ checklist: semValidateSeal }));
+  assert.equal(r.status, 1, r.saida);
+  assert.match(r.saida, /seção 13 sem a linha obrigatória — validador do selo/);
+});

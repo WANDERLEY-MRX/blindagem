@@ -1,0 +1,45 @@
+# Template de execução em sandbox da blindagem (Ref. 69) — NÃO foi executado no ambiente de origem.
+# Uso (após autorização escrita e revisão):
+#   ALVO_RO=/caminho/snapshot-readonly EVIDENCIAS=/caminho/auditoria/evidencias \
+#     docker compose -f templates/sandbox/docker-compose.yml run --rm --no-deps sandbox sh -lc '<comando>'
+# Exige ALVO_RO (snapshot do alvo, montado read-only) e EVIDENCIAS (pasta da auditoria).
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blindagem-sandbox:local
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+      - /scratch:size=128m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    network_mode: none
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: 1.0
+    ulimits:
+      nofile:
+        soft: 1024
+        hard: 1024
+      fsize:
+        soft: 10485760
+        hard: 10485760
+    volumes:
+      - type: bind
+        source: ${ALVO_RO:?defina ALVO_RO com o snapshot somente leitura do alvo}
+        target: /work/alvo
+        read_only: true
+      - type: bind
+        source: ${EVIDENCIAS:?defina EVIDENCIAS com a pasta de evidencias da auditoria}
+        target: /evidencias
+    environment:
+      HOME: /scratch
+      LANG: C.UTF-8
+      TMPDIR: /scratch
+    stdin_open: false
+    tty: false

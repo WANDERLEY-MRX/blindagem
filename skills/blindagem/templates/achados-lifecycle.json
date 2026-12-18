@@ -1,0 +1,43 @@
+[
+  {
+    "fingerprint": "<fingerprint-presente-em-findings.json>",
+    "estado": "aberto",
+    "historico": []
+  },
+  {
+    "fingerprint": "<fingerprint-de-achado-corrigido>",
+    "estado": "corrigido_validado",
+    "historico": [
+      {
+        "data": "<YYYY-MM-DD>",
+        "de": "aberto",
+        "para": "em_correcao",
+        "ator": "<quem-corrigiu>",
+        "nota": "<autorização/plano>"
+      },
+      {
+        "data": "<YYYY-MM-DD>",
+        "de": "em_correcao",
+        "para": "corrigido_validado",
+        "ator": "<quem-validou>",
+        "evidencia": "<teste A×B / re-scan / arquivo de evidência>"
+      }
+    ]
+  },
+  {
+    "fingerprint": "<fingerprint-de-risco-aceito>",
+    "estado": "risco_aceito_formal",
+    "aprovador": "<nome/cargo>",
+    "justificativa": "<motivo formal>",
+    "data_revisao": "<YYYY-MM-DD>",
+    "historico": [
+      {
+        "data": "<YYYY-MM-DD>",
+        "de": "aberto",
+        "para": "risco_aceito_formal",
+        "ator": "<quem-registrou>",
+        "nota": "<referência do aceite>"
+      }
+    ]
+  }
+]

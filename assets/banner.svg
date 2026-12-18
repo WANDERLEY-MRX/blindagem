@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-label="Blindagem">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000000"/><stop offset=".58" stop-color="#000c20"/><stop offset="1" stop-color="#0a1f44"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d1d9"/><stop offset=".72" stop-color="#7d8590"/><stop offset="1" stop-color="#e6edf3"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a1f44"/><stop offset=".55" stop-color="#1f6feb"/><stop offset="1" stop-color="#79b8ff"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#grid)"/>
+  <circle cx="1260" cy="260" r="205" fill="none" stroke="url(#silver)" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="1260" cy="260" r="158" fill="none" stroke="#1f6feb" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 12"/>
+  <path d="M1260 105l118 43v105c0 82-48 137-118 172-70-35-118-90-118-172V148l118-43z" fill="#050b16" fill-opacity=".82" stroke="url(#silver)" stroke-width="5"/>
+  <path d="M1188 252l48 48 98-112" fill="none" stroke="url(#blue)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="105" y="150" fill="#79b8ff" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="7">AGENT SKILL · APPSEC</text>
+  <text x="100" y="270" fill="url(#silver)" font-family="Inter, Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="2">BLINDAGEM</text>
+  <rect x="108" y="305" width="690" height="5" fill="url(#blue)"/>
+  <text x="108" y="365" fill="#e6edf3" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600">Auditoria de segurança com prova.</text>
+  <text x="108" y="414" fill="#9fb3c8" font-family="Inter, Arial, sans-serif" font-size="25">8 fontes · 69 referências · gate formal · selo verificável</text>
+</svg>

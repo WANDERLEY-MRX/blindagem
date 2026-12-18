@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança neste repositório
+    url: https://github.com/WANDERLEY-MRX/blindagem/blob/main/SECURITY.md
+    about: Não publique segredo ou exploração em issue aberta.

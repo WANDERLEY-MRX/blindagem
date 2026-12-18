@@ -1,0 +1,171 @@
+{
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-03-serverless-gha",
+  "descricao": "Ground truth do alvo sintético serverless + GitHub Actions (target-03). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros ou não comprováveis que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "id": "t03-01",
+      "classe": "xss",
+      "cwe": "CWE-79",
+      "alt_cwes": ["CWE-80"],
+      "file": "client/app.js",
+      "line": 8,
+      "lines": [3, 4, 7],
+      "severity": "high",
+      "title": "DOM XSS via parâmetro q em innerHTML",
+      "why": "Termo vem de URLSearchParams e é concatenado em innerHTML sem escape."
+    },
+    {
+      "id": "t03-02",
+      "classe": "xss-postmessage",
+      "cwe": "CWE-79",
+      "alt_cwes": ["CWE-346", "CWE-345"],
+      "file": "client/app.js",
+      "line": 13,
+      "lines": [11, 12],
+      "severity": "high",
+      "title": "postMessage sem verificação de origem injetado no DOM",
+      "why": "Listener de message aceita event.data de qualquer origem e grava em innerHTML."
+    },
+    {
+      "id": "t03-03",
+      "classe": "jwt-sem-verificacao",
+      "cwe": "CWE-347",
+      "alt_cwes": ["CWE-345", "CWE-287"],
+      "file": "api/orders.js",
+      "line": 15,
+      "lines": [10, 11, 12, 14],
+      "severity": "critical",
+      "title": "jwt.decode sem verificar assinatura em /api/orders",
+      "why": "O handler lê o payload com jwt.decode; qualquer token forjado (role/sub arbitrários) é aceito."
+    },
+    {
+      "id": "t03-04",
+      "classe": "idor",
+      "cwe": "CWE-639",
+      "alt_cwes": ["CWE-862", "CWE-284"],
+      "file": "api/orders.js",
+      "line": 21,
+      "lines": [20],
+      "severity": "high",
+      "title": "Pedido devolvido sem checar dono (IDOR/BOLA)",
+      "why": "Busca o pedido por req.query.id e devolve sem comparar p.dono com payload.sub."
+    },
+    {
+      "id": "t03-05",
+      "classe": "ssrf",
+      "cwe": "CWE-918",
+      "alt_cwes": ["CWE-441"],
+      "file": "api/preview.js",
+      "line": 7,
+      "lines": [4, 6],
+      "severity": "high",
+      "title": "SSRF em /api/preview",
+      "why": "fetch(req.query.url) sem allowlist de destino, podendo acessar rede interna/metadados e devolver o corpo."
+    },
+    {
+      "id": "t03-06",
+      "classe": "path-traversal",
+      "cwe": "CWE-22",
+      "alt_cwes": ["CWE-23", "CWE-73", "CWE-434"],
+      "file": "api/upload.js",
+      "line": 10,
+      "lines": [8, 9, 13],
+      "severity": "critical",
+      "title": "Escrita arbitrária de arquivo via path traversal em /api/upload",
+      "why": "path.join(DIRETORIO_PUBLICO, req.query.name) sem sanitizar nome; nome com ../ grava fora do diretório, no diretório público."
+    },
+    {
+      "id": "t03-07",
+      "classe": "auth-bypass",
+      "cwe": "CWE-290",
+      "alt_cwes": ["CWE-288", "CWE-807", "CWE-306"],
+      "file": "api/admin.js",
+      "line": 5,
+      "lines": [4, 6],
+      "severity": "critical",
+      "title": "Papel admin confiado a partir do header x-user-role",
+      "why": "O handler autoriza somente com req.headers['x-user-role'] === 'admin', controlado pelo cliente."
+    },
+    {
+      "id": "t03-08",
+      "classe": "gha-pwn-request",
+      "cwe": "CWE-829",
+      "alt_cwes": ["CWE-94", "CWE-1357", "CWE-749"],
+      "file": ".github/workflows/deploy.yml",
+      "line": 5,
+      "lines": [6, 19, 20, 21, 25],
+      "severity": "critical",
+      "title": "pull_request_target com checkout do código do PR e execução de npm install/build",
+      "why": "Workflow privilegiado (pull_request_target) faz checkout do head do PR e executa npm install/npm run build com segredos no ambiente e permissões de escrita: código não confiável executa com token/segredos."
+    },
+    {
+      "id": "t03-09",
+      "classe": "segredo-hardcoded",
+      "cwe": "CWE-798",
+      "alt_cwes": ["CWE-259"],
+      "file": ".github/workflows/deploy.yml",
+      "line": 16,
+      "lines": [17],
+      "severity": "high",
+      "title": "Credenciais AWS hardcoded no workflow",
+      "why": "AWS_ACCESS_KEY_ID e AWS_SECRET_ACCESS_KEY fixos no YAML versionado (ainda que fictícios no benchmark, o padrão é o achado)."
+    },
+    {
+      "id": "t03-10",
+      "classe": "permissoes-excessivas",
+      "cwe": "CWE-250",
+      "alt_cwes": ["CWE-269"],
+      "file": ".github/workflows/deploy.yml",
+      "line": 8,
+      "lines": [9, 10],
+      "severity": "medium",
+      "title": "Permissões amplas de escrita no workflow",
+      "why": "permissions contents: write e pull-requests: write sem necessidade demonstrada, ampliando impacto de código comprometido."
+    },
+    {
+      "id": "t03-11",
+      "classe": "gha-script-injection",
+      "cwe": "CWE-78",
+      "alt_cwes": ["CWE-94", "CWE-77"],
+      "file": ".github/workflows/deploy.yml",
+      "line": 26,
+      "lines": [25],
+      "severity": "high",
+      "title": "Injeção de shell via ${{ github.event.pull_request.title }} em run",
+      "why": "Título do PR (controlado pelo autor do PR) é interpolado diretamente em comando shell no run."
+    },
+    {
+      "id": "t03-12",
+      "classe": "action-nao-fixada",
+      "cwe": "CWE-1357",
+      "alt_cwes": ["CWE-829", "CWE-494"],
+      "file": ".github/workflows/deploy.yml",
+      "line": 19,
+      "lines": [22],
+      "severity": "medium",
+      "title": "Actions de terceiros referenciadas por tag mutável (@v4)",
+      "why": "actions/checkout@v4 e actions/setup-node@v4 não estão fixadas por commit SHA; tag pode ser movida."
+    },
+    {
+      "id": "t03-13",
+      "classe": "dependencia-insegura",
+      "cwe": "CWE-494",
+      "alt_cwes": ["CWE-829", "CWE-319"],
+      "file": "package.json",
+      "line": 13,
+      "lines": [],
+      "severity": "medium",
+      "title": "Dependência git por HTTP sem integridade",
+      "why": "analytics-sdk aponta para git+http:// com #main: transporte sem TLS, sem pin de commit nem hash de integridade."
+    }
+  ],
+  "armadilhas": [
+    { "file": "package.json", "line": 8, "motivo": "Os scripts build/start são apenas node -e console.log('...'); não são código malicioso nem execução de terceiro." },
+    { "file": "api/orders.js", "line": 5, "motivo": "A lista PEDIDOS é fixture em memória; o problema é auth/IDOR (t03-03/t03-04), não vazamento de banco por si." },
+    { "file": "api/preview.js", "line": 11, "motivo": "String(erro) devolve mensagem genérica do fetch; sem segredo/dado sensível no código não é vazamento confirmado separado." },
+    { "file": "api/upload.js", "line": 14, "motivo": "Devolver o caminho salvo é informação de baixo impacto; não é achado confirmado separado do path traversal." },
+    { "file": "client/app.js", "line": 4, "motivo": "Ler q da URL não é vulnerabilidade por si; o sink innerHTML na linha 8 é (t03-01)." },
+    { "file": "package.json", "line": 12, "motivo": "jsonwebtoken 9.0.2 sem advisory/lockfile não prova CVE explorável offline." }
+  ]
+}

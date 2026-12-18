@@ -1,0 +1,127 @@
+[
+  {
+    "verdict": "confirmed",
+    "fingerprint": "exemplo-handler-missing-owner-check",
+    "title": "EXEMPLO FICTICIO - Falta de verificacao de propriedade",
+    "description": "Exemplo ficticio para formato: um usuario autenticado altera um objeto de outro usuario porque a operacao nao verifica a propriedade.",
+    "root_cause": "O handler de exemplo aplica a alteracao sem comparar o dono do objeto com a identidade verificada.",
+    "intended_behavior": "Somente o dono do objeto pode altera-lo.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/exemplo/route.ts",
+        "line": 10,
+        "scope": "POST /exemplo/:id",
+        "description": "A requisicao autenticada chega com um identificador de objeto."
+      },
+      {
+        "kind": "sink",
+        "file": "src/exemplo/store.ts",
+        "line": 30,
+        "scope": "updateExemplo",
+        "description": "A alteracao e gravada sem verificacao de propriedade."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/exemplo/route.ts",
+        "line": 10,
+        "description": "O handler de exemplo nao chama a verificacao de propriedade antes da gravacao."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "O atacante precisa de uma conta normal."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Um usuario remoto com conta normal.",
+      "payloads": [
+        "Identificador de um objeto pertencente a outro usuario."
+      ],
+      "instructions": [
+        "Enviar o identificador pela operacao publica de alteracao."
+      ],
+      "observed_result": "O objeto de outro usuario e alterado no exemplo."
+    },
+    "remediation": {
+      "strategy": "Verificar a propriedade a partir da identidade verificada antes de qualquer alteracao.",
+      "code_changes": [
+        {
+          "file_name": "src/exemplo/route.ts",
+          "fixed_code": "// Verificar dono antes de alterar."
+        }
+      ]
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "A operacao e diretamente alcancavel por usuario autenticado."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Um objeto protegido de outro usuario e alterado."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "O caminho no codigo de exemplo e o resultado sao completos."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "exemplo-hsts-na-borda",
+    "title": "EXEMPLO FICTICIO - HSTS definido fora do repositorio",
+    "description": "Exemplo ficticio para formato: o repositorio nao define HSTS e a definicao pode estar na borda.",
+    "claimed_root_cause": "A configuracao de HSTS pode estar ausente na borda de producao.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/exemplo/route.ts",
+        "line": 1,
+        "scope": "resposta HTTP",
+        "description": "A resposta publica depende dos headers definidos na borda."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/exemplo/route.ts",
+        "line": 1,
+        "description": "Nenhuma definicao de HSTS aparece no codigo de exemplo."
+      }
+    ],
+    "blockers": [
+      "A resposta real de producao nao esta disponivel neste exemplo."
+    ],
+    "validation_plan": {
+      "local": "Revisar a configuracao versionada de headers do projeto.",
+      "deployment": "Em ambiente autorizado do dono, registrar os headers da resposta real do dominio oficial."
+    }
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "exemplo-xss-texto-jsx",
+    "title": "EXEMPLO FICTICIO - XSS alegado em interpolacao de texto",
+    "description": "Exemplo ficticio para formato: o candidato alegava XSS numa interpolacao comum de texto.",
+    "claimed_root_cause": "A interpolacao foi alegada como sink de HTML.",
+    "trace": [
+      {
+        "kind": "sink",
+        "file": "src/exemplo/Preco.tsx",
+        "line": 5,
+        "scope": "Preco",
+        "description": "O valor e interpolado como texto."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/exemplo/Preco.tsx",
+        "line": 5,
+        "description": "O framework escapa o texto interpolado e nenhum sink de HTML existe no caminho."
+      }
+    ],
+    "reason": "Refutado: interpolacao de texto escapada pelo framework, sem sink de HTML no caminho."
+  }
+]

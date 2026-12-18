@@ -1,0 +1,36 @@
+[
+  {
+    "coverage_id": "src%2Fexemplo%2Froute.ts%23POST%20%2Fexemplo%2F%3Aid::src%2Fauth.ts%23requireOwner::exemplo-api::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "src/exemplo/route.ts#POST /exemplo/:id",
+      "boundary": "src/auth.ts#requireOwner",
+      "subsystem": "exemplo-api",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "Rota de exemplo POST /exemplo/:id",
+    "boundary": "Propriedade do objeto",
+    "subsystem": "exemplo-api",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "src/exemplo/route.ts",
+      "src/auth.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache behavior",
+        "reason": "A rota de exemplo nao e cacheada."
+      }
+    ],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": []
+  }
+]

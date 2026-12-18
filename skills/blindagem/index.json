@@ -1,0 +1,774 @@
+{
+  "author": "Wanderley + Brio (Muse)",
+  "description": "Indice maquina-legivel da skill blindagem v5.0.0 ('Selo e Prova'). Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 8 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills e Top 9 da Snyk item por item (Refs. 59-65), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-13), nunca para pular fonte ou item.",
+  "domain": "cybersecurity",
+  "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs",
+  "name": "blindagem",
+  "references": [
+    {
+      "file": "references/01-cloudflare-method.md",
+      "tags": [
+        "metodo",
+        "ledger",
+        "vereditos",
+        "severidade"
+      ],
+      "when": "sempre, em auditoria completa"
+    },
+    {
+      "file": "references/02-appsec-checklist.md",
+      "tags": [
+        "checklist",
+        "segredos",
+        "banco",
+        "auth",
+        "api",
+        "frontend",
+        "infra"
+      ],
+      "when": "sempre"
+    },
+    {
+      "file": "references/03-zero-trust-15-leis.md",
+      "tags": [
+        "zero-trust",
+        "15-leis",
+        "vetores",
+        "vibe-coding"
+      ],
+      "when": "sempre"
+    },
+    {
+      "file": "references/04-landing-page-estatica.md",
+      "tags": [
+        "landing",
+        "estatico",
+        "vercel",
+        "headers"
+      ],
+      "when": "site estatico/landing"
+    },
+    {
+      "file": "references/05-relatorio-e-testes.md",
+      "tags": [
+        "relatorio",
+        "scorecard",
+        "testes"
+      ],
+      "when": "relatorio final"
+    },
+    {
+      "file": "references/06-nextjs-stack-e-versoes.md",
+      "tags": [
+        "nextjs",
+        "versoes",
+        "lockfile"
+      ],
+      "when": "projeto Next.js"
+    },
+    {
+      "file": "references/07-nextjs-linguagem-padroes.md",
+      "tags": [
+        "nextjs",
+        "react",
+        "prisma",
+        "stripe"
+      ],
+      "when": "projeto Next.js"
+    },
+    {
+      "file": "references/08-nextjs-checklist.md",
+      "tags": [
+        "nextjs",
+        "checklist",
+        "server-actions"
+      ],
+      "when": "projeto Next.js"
+    },
+    {
+      "file": "references/09-segredos-padroes.md",
+      "tags": [
+        "segredos",
+        "js",
+        "ts",
+        "env"
+      ],
+      "when": "scan de segredos JS/TS"
+    },
+    {
+      "file": "references/10-falsos-positivos.md",
+      "tags": [
+        "falsos-positivos",
+        "verificacao"
+      ],
+      "when": "antes de publicar qualquer achado Next/React"
+    },
+    {
+      "file": "references/11-headers-seguranca.md",
+      "tags": [
+        "csp",
+        "hsts",
+        "headers",
+        "nextjs"
+      ],
+      "when": "headers em projeto Next"
+    },
+    {
+      "file": "references/12-proxy-middleware-next.md",
+      "tags": [
+        "next16",
+        "proxy",
+        "middleware"
+      ],
+      "when": "Next >= 16"
+    },
+    {
+      "file": "references/13-relatorio-nextjs.md",
+      "tags": [
+        "relatorio",
+        "nextjs"
+      ],
+      "when": "relatorio de projeto Next"
+    },
+    {
+      "file": "references/14-fluxo-nextjs-8-passos.md",
+      "tags": [
+        "nextjs",
+        "fluxo"
+      ],
+      "when": "auditoria Next completa"
+    },
+    {
+      "file": "references/15-cloudflare-originais-indice.md",
+      "tags": [
+        "cloudflare",
+        "validadores",
+        "schema"
+      ],
+      "when": "usar os originais/validadores"
+    },
+    {
+      "file": "references/16-vite-react-spa-vercel.md",
+      "tags": [
+        "vite",
+        "react",
+        "spa",
+        "vercel",
+        "lovable"
+      ],
+      "when": "Vite/React SPA ou estatico Vercel/Lovable"
+    },
+    {
+      "file": "references/17-supabase-a-fundo.md",
+      "tags": [
+        "supabase",
+        "rls",
+        "storage",
+        "edge-functions"
+      ],
+      "when": "projeto com Supabase"
+    },
+    {
+      "file": "references/18-lgpd.md",
+      "tags": [
+        "lgpd",
+        "privacidade",
+        "brasil",
+        "dados-pessoais"
+      ],
+      "when": "dados pessoais/Brasil"
+    },
+    {
+      "file": "references/19-ferramentas-por-ecossistema.md",
+      "tags": [
+        "gitleaks",
+        "semgrep",
+        "osv",
+        "ferramentas"
+      ],
+      "when": "auditoria completa, qualquer stack"
+    },
+    {
+      "file": "references/20-superficies-modernas.md",
+      "tags": [
+        "graphql",
+        "websocket",
+        "mfa",
+        "passkeys",
+        "oauth",
+        "jwt"
+      ],
+      "when": "a superficie existir no projeto"
+    },
+    {
+      "file": "references/21-frameworks-crosswalk.md",
+      "tags": [
+        "cwe",
+        "owasp",
+        "cvss",
+        "mitre",
+        "nist-csf",
+        "d3fend",
+        "atlas",
+        "f3"
+      ],
+      "when": "todo achado confirmed"
+    },
+    {
+      "file": "references/22-benchmark-e-cobertura.md",
+      "tags": [
+        "benchmark",
+        "cobertura",
+        "escopo"
+      ],
+      "when": "entender nivel/escopo da skill"
+    },
+    {
+      "file": "references/23-resposta-a-incidentes.md",
+      "tags": [
+        "incidente",
+        "vazamento",
+        "disclosure",
+        "anpd"
+      ],
+      "when": "vazamento/comprometimento real"
+    },
+    {
+      "file": "references/cloudflare-originais/",
+      "tags": [
+        "originais",
+        "cloudflare",
+        "classes-de-caca",
+        "validadores"
+      ],
+      "when": "detalhe literal por dominio (Ref. 15)"
+    },
+    {
+      "file": "references/24-soc-deteccao.md",
+      "tags": [
+        "soc",
+        "siem",
+        "sigma",
+        "deteccao"
+      ],
+      "when": "operacao SOC/deteccao"
+    },
+    {
+      "file": "references/25-threat-hunting-intel.md",
+      "tags": [
+        "threat-hunting",
+        "threat-intel",
+        "attack",
+        "lotl"
+      ],
+      "when": "caca por hipotese/intel"
+    },
+    {
+      "file": "references/26-dfir-forense.md",
+      "tags": [
+        "dfir",
+        "forense",
+        "evidencia"
+      ],
+      "when": "incidente com necessidade forense"
+    },
+    {
+      "file": "references/27-analise-malware-segura.md",
+      "tags": [
+        "malware",
+        "sandbox",
+        "ioc",
+        "yara"
+      ],
+      "when": "amostra suspeita, so em sandbox"
+    },
+    {
+      "file": "references/28-seguranca-de-rede.md",
+      "tags": [
+        "rede",
+        "firewall",
+        "segmentacao"
+      ],
+      "when": "revisao de rede"
+    },
+    {
+      "file": "references/29-cloud-aws-azure-gcp.md",
+      "tags": [
+        "cloud",
+        "aws",
+        "azure",
+        "gcp",
+        "cis"
+      ],
+      "when": "cloud publica"
+    },
+    {
+      "file": "references/30-containers-kubernetes.md",
+      "tags": [
+        "containers",
+        "kubernetes",
+        "docker"
+      ],
+      "when": "containers/K8s"
+    },
+    {
+      "file": "references/31-iam-identidade-ad.md",
+      "tags": [
+        "iam",
+        "active-directory",
+        "entra",
+        "identidade"
+      ],
+      "when": "identidade corporativa"
+    },
+    {
+      "file": "references/32-endpoint-ransomware.md",
+      "tags": [
+        "endpoint",
+        "edr",
+        "ransomware",
+        "backup"
+      ],
+      "when": "endpoint/ransomware"
+    },
+    {
+      "file": "references/33-gestao-vulnerabilidades.md",
+      "tags": [
+        "vulnerabilidades",
+        "cvss",
+        "epss",
+        "kev",
+        "sla"
+      ],
+      "when": "programa de vulnerabilidades"
+    },
+    {
+      "file": "references/34-pentest-metodologia.md",
+      "tags": [
+        "pentest",
+        "wstg",
+        "escopo"
+      ],
+      "when": "pentest autorizado com escopo escrito"
+    },
+    {
+      "file": "references/35-criptografia-pki-tls.md",
+      "tags": [
+        "criptografia",
+        "tls",
+        "pki",
+        "chaves"
+      ],
+      "when": "cripto/TLS/chaves"
+    },
+    {
+      "file": "references/36-mobile-masvs.md",
+      "tags": [
+        "mobile",
+        "masvs",
+        "android",
+        "ios"
+      ],
+      "when": "app mobile"
+    },
+    {
+      "file": "references/37-ot-ics.md",
+      "tags": [
+        "ot",
+        "ics",
+        "iec-62443",
+        "purdue"
+      ],
+      "when": "ambiente OT/ICS (so leitura)"
+    },
+    {
+      "file": "references/38-phishing-email-bec.md",
+      "tags": [
+        "phishing",
+        "bec",
+        "dmarc",
+        "email"
+      ],
+      "when": "e-mail/phishing/BEC"
+    },
+    {
+      "file": "references/39-governanca-compliance.md",
+      "tags": [
+        "governanca",
+        "compliance",
+        "nist-csf",
+        "iso-27001",
+        "cis"
+      ],
+      "when": "governanca/programa de seguranca"
+    },
+    {
+      "file": "references/40-ia-llm-a-fundo.md",
+      "tags": [
+        "ia",
+        "llm",
+        "atlas",
+        "ai-rmf",
+        "mcp",
+        "agentes"
+      ],
+      "when": "IA/LLM/agentes a fundo"
+    },
+    {
+      "file": "references/41-backend-serverless-postgres-neon.md",
+      "tags": [
+        "serverless",
+        "neon",
+        "postgres",
+        "vercel-functions",
+        "tls",
+        "rate-limit"
+      ],
+      "when": "backend serverless + Postgres/Neon"
+    },
+    {
+      "file": "references/42-trailofbits-indice-e-metodo.md",
+      "tags": [
+        "trailofbits",
+        "gates",
+        "metodo"
+      ],
+      "when": "sempre; entrada da Fonte 5"
+    },
+    {
+      "file": "references/43-sast-semgrep-codeql-sarif.md",
+      "tags": [
+        "sast",
+        "semgrep",
+        "codeql",
+        "sarif"
+      ],
+      "when": "scan de codigo (Fonte 5)"
+    },
+    {
+      "file": "references/44-verificacao-falso-positivo-e-triage.md",
+      "tags": [
+        "falso-positivo",
+        "triagem",
+        "validacao"
+      ],
+      "when": "antes de publicar qualquer achado"
+    },
+    {
+      "file": "references/45-revisao-diferencial-e-variantes.md",
+      "tags": [
+        "diff",
+        "variantes",
+        "regressao"
+      ],
+      "when": "revisao de mudanca e busca de variantes"
+    },
+    {
+      "file": "references/46-supply-chain-dependencias.md",
+      "tags": [
+        "supply-chain",
+        "dependencias",
+        "proveniencia"
+      ],
+      "when": "dependencias, build e release"
+    },
+    {
+      "file": "references/47-cvss-v4-priorizacao.md",
+      "tags": [
+        "cvss",
+        "severidade",
+        "vetor"
+      ],
+      "when": "quando houver vetor sustentado"
+    },
+    {
+      "file": "references/48-contexto-defaults-sharp-edges.md",
+      "tags": [
+        "contexto",
+        "defaults",
+        "sharp-edges"
+      ],
+      "when": "avaliacao de API/stack e defaults"
+    },
+    {
+      "file": "references/49-github-actions-agentes-ia.md",
+      "tags": [
+        "github-actions",
+        "ci-cd",
+        "agentes-ia"
+      ],
+      "when": "workflows e agentes de IA (Fonte 5)"
+    },
+    {
+      "file": "references/50-correcao-provada-regressao-e-testes.md",
+      "tags": [
+        "correcao",
+        "testes",
+        "regressao",
+        "property-based"
+      ],
+      "when": "modo correcao"
+    },
+    {
+      "file": "references/51-revisao-codigo-pr-alta-confianca.md",
+      "tags": [
+        "review",
+        "diff",
+        "pr",
+        "confianca"
+      ],
+      "when": "revisao de codigo/PR; formato padrao em DIFF"
+    },
+    {
+      "file": "references/52-vibe-coding-9-areas.md",
+      "tags": [
+        "vibe-coding",
+        "ia",
+        "appsec"
+      ],
+      "when": "codigo gerado por IA"
+    },
+    {
+      "file": "references/53-threat-modeling-arquitetura.md",
+      "tags": [
+        "threat-modeling",
+        "stride",
+        "linddun",
+        "arquitetura"
+      ],
+      "when": "auth, multi-tenant, pagamento, dado pessoal, IA, integracao externa"
+    },
+    {
+      "file": "references/54-ci-cd-github-actions-deploy.md",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "deploy",
+        "sast"
+      ],
+      "when": "CI/CD, Actions e prontidao de deploy"
+    },
+    {
+      "file": "references/55-segredos-serializacao-logs-historico.md",
+      "tags": [
+        "segredos",
+        "serializacao",
+        "logs",
+        "telemetria",
+        "historico"
+      ],
+      "when": "campo de credencial, log/span/erro ou historico Git"
+    },
+    {
+      "file": "references/56-autorizacao-por-objeto-user-a-user-b.md",
+      "tags": [
+        "idor",
+        "bola",
+        "autorizacao",
+        "multi-tenant"
+      ],
+      "when": "endpoint com dado de usuario"
+    },
+    {
+      "file": "references/57-sca-reachability-terceiros.md",
+      "tags": [
+        "sca",
+        "reachability",
+        "fornecedor",
+        "ccm"
+      ],
+      "when": "dependencias e risco de terceiro"
+    },
+    {
+      "file": "references/58-catalogo-818-skills-roteamento.md",
+      "tags": [
+        "catalogo",
+        "roteamento",
+        "skills"
+      ],
+      "when": "classe nao coberta pelas Refs. 01–57 (sob demanda)"
+    },
+    {
+      "file": "references/59-snyk-top9-indice-e-status.md",
+      "tags": [
+        "snyk",
+        "top9",
+        "fonte-8",
+        "indice"
+      ],
+      "when": "todo scan: status item a item da Fonte 8"
+    },
+    {
+      "file": "references/60-correcao-validada-estilo-snyk-fix.md",
+      "tags": [
+        "correcao",
+        "lote",
+        "sca",
+        "re-scan"
+      ],
+      "when": "modo correcao autorizado, lote codigo/SCA"
+    },
+    {
+      "file": "references/61-pentest-autorizado-secskills.md",
+      "tags": [
+        "pentest",
+        "secskills",
+        "julgamento"
+      ],
+      "when": "pentest autorizado, CTF, lab"
+    },
+    {
+      "file": "references/62-owasp-asvs-ia-agentiva-linguagens.md",
+      "tags": [
+        "owasp",
+        "asvs",
+        "llm",
+        "agentic",
+        "linguagens"
+      ],
+      "when": "todo scan com codigo: lente OWASP/ASVS"
+    },
+    {
+      "file": "references/63-trilha-de-aprendizado-seguranca.md",
+      "tags": [
+        "aprendizado",
+        "trilha",
+        "treinamento"
+      ],
+      "when": "pedido de aprender seguranca (sem veredito)"
+    },
+    {
+      "file": "references/64-seclists-bug-bounty-ctf-roteamento.md",
+      "tags": [
+        "seclists",
+        "bug-bounty",
+        "ctf"
+      ],
+      "when": "bug bounty/CTF/pentest autorizado, sem corpus"
+    },
+    {
+      "file": "references/65-threat-model-compliance-iam-defesa-profundidade.md",
+      "tags": [
+        "threat-model",
+        "compliance",
+        "iam",
+        "defesa-em-profundidade"
+      ],
+      "when": "arquitetura, compliance, IAM"
+    },
+    {
+      "file": "references/66-canon-livros-autores-red-blue-team.md",
+      "tags": [
+        "canon",
+        "livros",
+        "red-team",
+        "blue-team",
+        "autores",
+        "historia"
+      ],
+      "when": "escolha de lente, estudo dirigido e lastro intelectual (nunca substitui prova no codigo)"
+    },
+    {
+      "file": "references/67-estado-da-arte-2026-e-frescor.md",
+      "tags": [
+        "estado-da-arte",
+        "2026",
+        "frescor",
+        "versoes",
+        "ancoras"
+      ],
+      "when": "edicao/prazo de framework, norma ou regulador; rodar scripts/freshness.cjs na Fase 1"
+    },
+    {
+      "file": "references/68-selo-prova-executavel-ciclo-de-vida.md",
+      "tags": [
+        "selo",
+        "prova",
+        "ciclo-de-vida",
+        "benchmark",
+        "entregaveis",
+        "revisao-independente"
+      ],
+      "when": "selo declarado, ciclo de vida de achados, resumo executivo, plano de correcao, redacao/retencao, calibracao"
+    },
+    {
+      "file": "references/69-sandbox-execucao-segura-receita.md",
+      "tags": [
+        "sandbox",
+        "execucao",
+        "isolamento",
+        "autorizacao",
+        "containers"
+      ],
+      "when": "executar build/teste/servidor/fuzzer/binario/script do alvo (so com autorizacao escrita + sandbox)"
+    }
+  ],
+  "subdomain": "application-security",
+  "templates": [
+    "templates/README.md",
+    "templates/checklist-uso-total.md",
+    "templates/architecture.md",
+    "templates/coverage-ledger.json",
+    "templates/findings.json",
+    "templates/github-actions-security.yml",
+    "templates/selo.json",
+    "templates/achados-lifecycle.json",
+    "templates/resumo-executivo.md",
+    "templates/plano-correcao.md",
+    "templates/autorizacao-escopo.md",
+    "templates/redacao-retencao.md",
+    "templates/sandbox/Dockerfile",
+    "templates/sandbox/docker-compose.yml"
+  ],
+  "version": "5.0.0",
+  "scripts": [
+    "scripts/check-skill.cjs",
+    "scripts/cloudflare-validate.cjs",
+    "scripts/cloudflare-validator-shim.cjs",
+    "scripts/freshness.cjs",
+    "scripts/freshness.test.cjs",
+    "scripts/preflight.cjs",
+    "scripts/validate-gate.cjs",
+    "scripts/validate-gate.test.cjs",
+    "scripts/validate-lifecycle.cjs",
+    "scripts/validate-lifecycle.test.cjs",
+    "scripts/validate-retrieval.cjs",
+    "scripts/validate-retrieval.test.cjs",
+    "scripts/validate-seal.cjs",
+    "scripts/validate-seal.test.cjs"
+  ],
+  "retrieval_manifest": "retrieval-manifest.json",
+  "data": [
+    "references/freshness-matrix.json"
+  ],
+  "benchmark": [
+    "benchmark/README.md",
+    "benchmark/run-benchmark.cjs",
+    "benchmark/run-benchmark.test.cjs",
+    "benchmark/ground-truth/target-01.json",
+    "benchmark/ground-truth/target-02.json",
+    "benchmark/ground-truth/target-03.json",
+    "benchmark/targets/target-01-express-auth/config.js",
+    "benchmark/targets/target-01-express-auth/package.json",
+    "benchmark/targets/target-01-express-auth/README.md",
+    "benchmark/targets/target-01-express-auth/server.js",
+    "benchmark/targets/target-02-fastapi-notes/app.py",
+    "benchmark/targets/target-02-fastapi-notes/README.md",
+    "benchmark/targets/target-02-fastapi-notes/requirements.txt",
+    "benchmark/targets/target-03-serverless-gha/.github/workflows/deploy.yml",
+    "benchmark/targets/target-03-serverless-gha/api/admin.js",
+    "benchmark/targets/target-03-serverless-gha/api/orders.js",
+    "benchmark/targets/target-03-serverless-gha/api/preview.js",
+    "benchmark/targets/target-03-serverless-gha/api/upload.js",
+    "benchmark/targets/target-03-serverless-gha/client/app.js",
+    "benchmark/targets/target-03-serverless-gha/package.json",
+    "benchmark/targets/target-03-serverless-gha/README.md"
+  ],
+  "examples": [
+    "examples/auditoria-exemplo.md",
+    "examples/auditoria-exemplo-vite-vercel.md",
+    "examples/auditoria-exemplo-serverless-neon.md",
+    "examples/auditoria-exemplo-diff-trailofbits.md",
+    "examples/gate-exemplo-incompleto.md"
+  ]
+}

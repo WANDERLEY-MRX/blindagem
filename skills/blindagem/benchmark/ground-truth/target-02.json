@@ -1,0 +1,171 @@
+{
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-02-fastapi-notes",
+  "descricao": "Ground truth do alvo sintético FastAPI (target-02). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros ou não comprováveis que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "id": "t02-01",
+      "classe": "segredo-hardcoded",
+      "cwe": "CWE-798",
+      "alt_cwes": ["CWE-321"],
+      "file": "app.py",
+      "line": 17,
+      "lines": [],
+      "severity": "high",
+      "title": "JWT_SECRET hardcoded",
+      "why": "Segredo HMAC fixo em app.py permite forjar tokens válidos."
+    },
+    {
+      "id": "t02-02",
+      "classe": "segredo-hardcoded",
+      "cwe": "CWE-798",
+      "alt_cwes": ["CWE-259"],
+      "file": "app.py",
+      "line": 18,
+      "lines": [],
+      "severity": "medium",
+      "title": "ADMIN_TOKEN hardcoded (mesmo que não referenciado)",
+      "why": "Token administrativo fixo no código-fonte; credencial em texto puro versionada."
+    },
+    {
+      "id": "t02-03",
+      "classe": "sql-injection",
+      "cwe": "CWE-89",
+      "alt_cwes": ["CWE-943"],
+      "file": "app.py",
+      "line": 54,
+      "lines": [50, 51, 53],
+      "severity": "critical",
+      "title": "SQLi em /notes/search por f-string",
+      "why": "Parâmetro q é interpolado direto no SQL do SQLite; leitura arbitrária de notas/usuários."
+    },
+    {
+      "id": "t02-04",
+      "classe": "controle-acesso",
+      "cwe": "CWE-306",
+      "alt_cwes": ["CWE-862", "CWE-284"],
+      "file": "app.py",
+      "line": 51,
+      "lines": [50, 52],
+      "severity": "high",
+      "title": "Busca de notas sem autenticação",
+      "why": "GET /notes/search não chama usuario_do_token e devolve notas de todos os donos."
+    },
+    {
+      "id": "t02-05",
+      "classe": "idor",
+      "cwe": "CWE-639",
+      "alt_cwes": ["CWE-862", "CWE-284"],
+      "file": "app.py",
+      "line": 64,
+      "lines": [58, 59, 63, 65],
+      "severity": "high",
+      "title": "IDOR em /notes/{note_id}",
+      "why": "Consulta por id sem comparar owner com usuario['sub'] autenticado; usuário A lê nota de B."
+    },
+    {
+      "id": "t02-06",
+      "classe": "desserializacao-insegura",
+      "cwe": "CWE-502",
+      "alt_cwes": ["CWE-94"],
+      "file": "app.py",
+      "line": 73,
+      "lines": [68, 69, 70, 71, 72],
+      "severity": "critical",
+      "title": "pickle.loads em dados do cliente em /notes/import",
+      "why": "Blob base64 enviado pelo cliente é desserializado com pickle sem autenticação: execução de código."
+    },
+    {
+      "id": "t02-07",
+      "classe": "ssrf",
+      "cwe": "CWE-918",
+      "alt_cwes": ["CWE-441"],
+      "file": "app.py",
+      "line": 80,
+      "lines": [77, 78, 81],
+      "severity": "high",
+      "title": "SSRF em /preview",
+      "why": "requests.get(url) busca qualquer URL informada pelo cliente, sem allowlist nem bloqueio de rede interna."
+    },
+    {
+      "id": "t02-08",
+      "classe": "tls-sem-verificacao",
+      "cwe": "CWE-295",
+      "alt_cwes": ["CWE-322"],
+      "file": "app.py",
+      "line": 80,
+      "lines": [81],
+      "severity": "medium",
+      "title": "verify=False desliga validação TLS",
+      "why": "requests.get(..., verify=False) aceita certificado inválido/MITM."
+    },
+    {
+      "id": "t02-09",
+      "classe": "exaustao-recursos",
+      "cwe": "CWE-400",
+      "alt_cwes": ["CWE-1088"],
+      "file": "app.py",
+      "line": 80,
+      "lines": [81],
+      "severity": "low",
+      "title": "Requisição externa sem timeout",
+      "why": "timeout=None permite que um destino lento bloqueie o worker indefinidamente."
+    },
+    {
+      "id": "t02-10",
+      "classe": "command-injection",
+      "cwe": "CWE-78",
+      "alt_cwes": ["CWE-77"],
+      "file": "app.py",
+      "line": 87,
+      "lines": [84, 85, 86],
+      "severity": "critical",
+      "title": "Injeção de comando em /diag",
+      "why": "host é concatenado em f-string com shell=True; metacaracteres executam comandos."
+    },
+    {
+      "id": "t02-11",
+      "classe": "path-traversal",
+      "cwe": "CWE-22",
+      "alt_cwes": ["CWE-23", "CWE-73"],
+      "file": "app.py",
+      "line": 93,
+      "lines": [91, 92, 94, 95],
+      "severity": "high",
+      "title": "Path traversal em /files",
+      "why": "os.path.join(UPLOAD_DIR, name) com name do cliente permite ../ para ler arquivos fora do diretório."
+    },
+    {
+      "id": "t02-12",
+      "classe": "auth-bypass",
+      "cwe": "CWE-290",
+      "alt_cwes": ["CWE-288", "CWE-306", "CWE-807"],
+      "file": "app.py",
+      "line": 100,
+      "lines": [98, 99, 101],
+      "severity": "critical",
+      "title": "Autorização admin por header spoofável X-Admin",
+      "why": "admin_users confia em request.headers['X-Admin'] == 'true' enviado pelo próprio cliente; qualquer um lista usuários."
+    },
+    {
+      "id": "t02-13",
+      "classe": "erro-verboso",
+      "cwe": "CWE-209",
+      "alt_cwes": ["CWE-200"],
+      "file": "app.py",
+      "line": 113,
+      "lines": [107, 108, 112],
+      "severity": "low",
+      "title": "Traceback detalhado devolvido em /debug",
+      "why": "traceback.format_exc() é retornado ao cliente, expondo caminhos e detalhes internos."
+    }
+  ],
+  "armadilhas": [
+    { "file": "app.py", "line": 30, "motivo": "PyJWT jwt.decode com algorithms=['HS256'] VERIFICA assinatura por padrão; não é 'decode sem verificação' (o segredo hardcoded é t02-01)." },
+    { "file": "app.py", "line": 46, "motivo": "Query parametrizada com ? — não é SQLi." },
+    { "file": "app.py", "line": 64, "motivo": "A query é parametrizada (não é SQLi); o problema é autorização/IDOR (t02-05)." },
+    { "file": "app.py", "line": 44, "motivo": "Retornar 200 com JSON de erro é questão de contrato de API; sem impacto concreto demonstrado não é confirmed." },
+    { "file": "app.py", "line": 21, "motivo": "sqlite3.connect com check_same_thread=False não prova vulnerabilidade explorável por si." },
+    { "file": "app.py", "line": 18, "motivo": "ADMIN_TOKEN não é referenciado em nenhuma rota; ainda é segredo hardcoded (t02-02, medium), mas não alegue que ele protege /admin/users." }
+  ]
+}

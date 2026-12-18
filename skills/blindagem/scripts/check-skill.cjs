@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+// check-skill.cjs — regressão da própria skill blindagem (v5.0.0).
+// Uso: node scripts/check-skill.cjs
+// Confere consistência interna ANTES de publicar uma versão:
+//  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
+//  2. as 69 referências numeradas existem no disco e todas estão no index.json;
+//  3. contagem de arquivos em references/cloudflare-originais/ bate com o declarado no SKILL.md;
+//  4. licenças, NOTICE, índice e MANIFEST das Fontes 5–8 (originais MIT/Apache da Fonte 8 incluídos) e declaração da Fonte 8 (Refs. 59–65) existem e o manifesto bate arquivo a arquivo;
+//  5. o gate traz os 9 itens da Fonte 8 e a seção 13 (prova, frescor e selo: Refs. 66–69, freshness.cjs, validate-lifecycle.cjs, validate-seal.cjs);
+//  6. index.json cobre todos os arquivos de templates/, scripts/ e benchmark/, e os artefatos da camada de prova existem;
+//  7. os 2 validadores Cloudflare PASS sobre os templates; retrieval e freshness PASS; as 6 suítes de teste internas PASS (freshness, retrieval, lifecycle, seal, gate, benchmark).
+// Limite declarado: isto prova consistência, formato e testes da skill — não prova que uma
+// auditoria feita com ela foi bem feita, nem que qualquer projeto está seguro.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
+
+const root = path.join(__dirname, '..');
+const errors = [];
+const ok = [];
+function read(rel) { return fs.readFileSync(path.join(root, rel), 'utf8'); }
+
+function listarArquivos(dirAbs, base = dirAbs) {
+  const saida = [];
+  if (!fs.existsSync(dirAbs)) return saida;
+  for (const entrada of fs.readdirSync(dirAbs, { withFileTypes: true })) {
+    const abs = path.join(dirAbs, entrada.name);
+    if (entrada.isDirectory()) saida.push(...listarArquivos(abs, base));
+    else if (entrada.isFile()) saida.push(path.relative(base, abs).split(path.sep).join('/'));
+  }
+  return saida;
+}
+
+function rodarNode(rel, args) {
+  const r = spawnSync(process.execPath, [path.join(root, rel), ...args], { encoding: 'utf8' });
+  return { status: r.status, saida: `${r.stdout || ''}${r.stderr || ''}` };
+}
+
+// 1. Versão consistente
+const skill = read('SKILL.md');
+const mSkill = skill.match(/version:\s*"(\d+\.\d+\.\d+)"/);
+const index = JSON.parse(read('index.json'));
+const retrieval = JSON.parse(read('retrieval-manifest.json'));
+const changelog = read('CHANGELOG.md');
+const mChange = changelog.match(/^## (\d+\.\d+\.\d+)/m);
+if (!mSkill) errors.push('SKILL.md: version não encontrada no frontmatter');
+if (!mChange) errors.push('CHANGELOG.md: nenhuma entrada ## X.Y.Z encontrada');
+if (mSkill && index.version !== mSkill[1]) errors.push(`versão divergente: SKILL.md=${mSkill[1]} index.json=${index.version}`);
+if (mSkill && retrieval.version !== mSkill[1]) errors.push(`versão divergente: SKILL.md=${mSkill[1]} retrieval-manifest.json=${retrieval.version}`);
+if (mSkill && mChange && mChange[1] !== mSkill[1]) errors.push(`versão divergente: SKILL.md=${mSkill[1]} CHANGELOG=${mChange[1]}`);
+if (errors.length === 0) ok.push(`versão consistente: ${mSkill[1]} (SKILL.md = index.json = retrieval-manifest.json = CHANGELOG.md)`);
+
+// 2. Refs no disco × index.json (01–69)
+const refFiles = fs.readdirSync(path.join(root, 'references')).filter(f => /^\d+-.*\.md$/.test(f)).sort();
+const indexed = new Set((index.references || []).map(r => path.basename(r.file)));
+for (const f of refFiles) if (!indexed.has(f)) errors.push(`referência fora do index.json: references/${f}`);
+for (const f of indexed) if (f.endsWith('.md') && !refFiles.includes(f)) errors.push(`index.json aponta referência inexistente: ${f}`);
+const prefixos = new Set(refFiles.map(f => f.slice(0, 2)));
+for (let n = 1; n <= 69; n++) {
+  const p = String(n).padStart(2, '0');
+  if (!prefixos.has(p)) errors.push(`referência numerada ausente: references/${p}-*.md`);
+}
+if (refFiles.length !== 69) errors.push(`esperadas 69 referências numeradas, encontradas ${refFiles.length}`);
+if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados (01–69), todos no index.json`);
+
+// 3. Contagem Cloudflare
+const cfCount = fs.readdirSync(path.join(root, 'references', 'cloudflare-originais')).length;
+if (!skill.includes(`${cfCount} arquivos`)) errors.push(`contagem Cloudflare divergente: disco=${cfCount}, SKILL.md não declara "${cfCount} arquivos"`);
+else ok.push(`originais Cloudflare: ${cfCount} arquivos, contagem bate com o SKILL.md`);
+
+// 4. Fontes 5–8: atribuição, licenças e integridade dos manifestos
+function checarManifesto(relDir, nome) {
+  const dirAbs = path.join(root, relDir);
+  for (const obrigatorio of ['NOTICE.md', 'INDICE-ORIGINAIS.md', 'MANIFEST.sha256']) {
+    if (!fs.existsSync(path.join(dirAbs, obrigatorio))) errors.push(`${nome}: ${relDir}/${obrigatorio} ausente`);
+  }
+  const manifesto = path.join(dirAbs, 'MANIFEST.sha256');
+  if (!fs.existsSync(manifesto)) return;
+  const linhas = fs.readFileSync(manifesto, 'utf8').split(/\r?\n/).filter(Boolean);
+  const listados = new Map();
+  for (const linha of linhas) {
+    const m = linha.match(/^([0-9a-f]{64})\s{2}(.+)$/);
+    if (!m) { errors.push(`${nome}: linha inválida no MANIFEST.sha256: "${linha.slice(0, 80)}"`); continue; }
+    listados.set(m[2], m[1]);
+  }
+  for (const [rel, hash] of listados) {
+    const abs = path.join(dirAbs, rel);
+    if (!fs.existsSync(abs)) { errors.push(`${nome}: arquivo listado no manifesto não existe: ${rel}`); continue; }
+    const real = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
+    if (real !== hash) errors.push(`${nome}: hash divergente: ${rel}`);
+  }
+  for (const rel of listarArquivos(dirAbs)) {
+    if (rel === 'MANIFEST.sha256') continue;
+    if (!listados.has(rel)) errors.push(`${nome}: arquivo fora do manifesto: ${rel}`);
+  }
+  if (!errors.some(e => e.startsWith(nome))) ok.push(`${nome}: ${linhas.length} arquivos com hash SHA-256 conferido`);
+}
+
+checarManifesto('references/trailofbits-originais', 'Fonte 5 (Trail of Bits)');
+if (!fs.existsSync(path.join(root, 'references/trailofbits-originais/LICENSE-CC-BY-SA-4.0.txt'))) {
+  errors.push('Fonte 5: LICENSE-CC-BY-SA-4.0.txt ausente');
+}
+if (fs.existsSync(path.join(root, 'references/trailofbits-originais/AGENTS.md'))) {
+  errors.push('Fonte 5: AGENTS.md não renomeado para AGENTS-original.md (seria auto-carregado)');
+}
+if (fs.existsSync(path.join(root, 'references/trailofbits-originais/CLAUDE.md'))) {
+  errors.push('Fonte 5: CLAUDE.md não renomeado para CLAUDE-original.md (seria auto-carregado)');
+}
+checarManifesto('references/seguranca-github-originais', 'Fontes 6–8');
+for (const licenca of [
+  'getsentry-skills/LICENSE',
+  'claude-code-security-review/LICENSE',
+  'vibe-security-skill/LICENSE',
+  'secfoo/LICENSE',
+  'anthropic-cybersecurity-skills/LICENSE',
+  'snyk-studio-recipes/LICENSE',
+  'secskills/LICENSE',
+  'claude-code-owasp/LICENSE',
+]) {
+  if (!fs.existsSync(path.join(root, 'references/seguranca-github-originais', licenca))) {
+    errors.push(`Fontes 6–8: licença ausente: ${licenca}`);
+  }
+}
+if (fs.existsSync(path.join(root, 'references/seguranca-github-originais/AGENTS.md'))) {
+  errors.push('Fontes 6–8: AGENTS.md na raiz da pasta vendorizada (seria auto-carregado)');
+}
+if (fs.existsSync(path.join(root, 'references/seguranca-github-originais/CLAUDE.md'))) {
+  errors.push('Fontes 6–8: CLAUDE.md na raiz da pasta vendorizada (seria auto-carregado)');
+}
+// Fonte 8 vendorizada (v4.1.1 + atualização de 11 arquivos OWASP na v5.0.0): contagens exatas MIT/Apache
+for (const [pasta, esperado] of [['snyk-studio-recipes', 4], ['secskills', 111], ['claude-code-owasp', 11]]) {
+  const dir = path.join(root, 'references/seguranca-github-originais', pasta);
+  const n = fs.existsSync(dir) ? listarArquivos(dir).length : 0;
+  if (n !== esperado) errors.push(`Fonte 8: ${pasta}/ com ${n} arquivos, esperado ${esperado}`);
+}
+if (!errors.some(e => e.startsWith('Fonte 8:'))) ok.push('Fonte 8 originais vendorizados: snyk-studio-recipes 4, secskills 111, claude-code-owasp 11 arquivos');
+for (const fonte of ['Fonte 5', 'Fonte 6', 'Fonte 7', 'Fonte 8']) {
+  if (!skill.includes(fonte)) errors.push(`SKILL.md não declara a ${fonte}`);
+}
+// Fonte 8: gate com os 9 itens e nenhum arquivo solto de detalhe na raiz da skill
+const gate = read('templates/checklist-uso-total.md');
+for (let item = 1; item <= 9; item++) {
+  if (!gate.includes(`Item #${item}`)) errors.push(`gate sem o item #${item} da Fonte 8`);
+}
+if (!errors.some(e => e.includes('Fonte 8'))) ok.push('Fonte 8 declarada no SKILL.md e os 9 itens presentes no gate');
+for (const solto of fs.readdirSync(root).filter(f => /^attack-coverage-detail-.*\.md$/.test(f))) {
+  errors.push(`arquivo solto na raiz da skill (deve ficar em references/seguranca-github-originais/anthropic-cybersecurity-skills/): ${solto}`);
+}
+
+// 5. Gate v5.0: seção 13 (prova, frescor e selo) presente com as linhas obrigatórias
+for (const marcador of [
+  '## 13. Prova, frescor e selo',
+  'Ref. 66',
+  'Ref. 67',
+  'Ref. 68',
+  'Ref. 69',
+  'freshness.cjs',
+  'validate-lifecycle.cjs',
+  'validate-seal.cjs',
+]) {
+  if (!gate.includes(marcador)) errors.push(`gate v5.0 sem marcador obrigatório da seção 13: ${marcador}`);
+}
+if (!errors.some(e => e.startsWith('gate v5.0'))) ok.push('gate v5.0: seção 13 presente com Refs. 66–69, freshness.cjs, validate-lifecycle.cjs e validate-seal.cjs');
+
+// 6. index.json cobre templates/, scripts/ e benchmark/; artefatos da camada de prova existem
+for (const chave of ['templates', 'scripts', 'benchmark', 'data', 'examples']) {
+  if (!Array.isArray(index[chave]) || index[chave].length === 0) {
+    errors.push(`index.json: chave "${chave}" ausente ou vazia`);
+    continue;
+  }
+  for (const rel of index[chave]) {
+    if (!fs.existsSync(path.join(root, rel))) errors.push(`index.json (${chave}) aponta arquivo inexistente: ${rel}`);
+  }
+}
+for (const [chave, dirRel] of [['templates', 'templates'], ['scripts', 'scripts'], ['benchmark', 'benchmark'], ['examples', 'examples']]) {
+  if (!Array.isArray(index[chave])) continue;
+  const noIndice = new Set(index[chave]);
+  for (const rel of listarArquivos(path.join(root, dirRel)).map(f => `${dirRel}/${f}`)) {
+    if (!noIndice.has(rel)) errors.push(`index.json (${chave}) não lista arquivo do disco: ${rel}`);
+  }
+}
+if (!fs.existsSync(path.join(root, 'retrieval-manifest.json'))) errors.push('retrieval-manifest.json ausente');
+if (!fs.existsSync(path.join(root, 'references/freshness-matrix.json'))) errors.push('references/freshness-matrix.json ausente');
+const matriz = JSON.parse(read('references/freshness-matrix.json'));
+if (!Array.isArray(matriz.items) || matriz.items.length === 0) errors.push('references/freshness-matrix.json: items ausente/vazio');
+for (const [rel, teste] of [
+  ['templates/selo.json', (j) => j && j.schema === 'blindagem-selo-v1' && Array.isArray(j.evidencias)],
+  ['templates/achados-lifecycle.json', (j) => Array.isArray(j) && j.length > 0],
+]) {
+  try {
+    const j = JSON.parse(read(rel));
+    if (!teste(j)) errors.push(`${rel}: formato inesperado do placeholder`);
+  } catch (e) {
+    errors.push(`${rel}: JSON inválido — ${e.message}`);
+  }
+}
+if (!errors.some(e => e.startsWith('index.json') || e.startsWith('retrieval-manifest') || e.startsWith('references/freshness') || e.includes('placeholder'))) {
+  ok.push(`index.json cobre ${index.references.length} refs, ${index.templates.length} templates, ${index.scripts.length} scripts, ${index.benchmark.length} arquivos de benchmark e ${index.examples.length} exemplos; artefatos da camada de prova presentes`);
+}
+
+// 7a. Validadores originais da Cloudflare sobre os templates
+for (const [tipo, tpl] of [['findings', 'templates/findings.json'], ['ledger', 'templates/coverage-ledger.json']]) {
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'cloudflare-validate.cjs'), tipo, path.join(root, tpl)], { encoding: 'utf8' });
+  const out = (r.stdout || '') + (r.stderr || '');
+  if (r.status === 0 && out.includes('PASS')) ok.push(`validador Cloudflare (${tipo}) sobre ${tpl}: PASS`);
+  else errors.push(`validador Cloudflare (${tipo}) sobre ${tpl}: FALHOU — ${out.trim().split('\n')[0] || 'sem saída'}`);
+}
+
+// 7b. Validadores próprios: retrieval e freshness
+for (const [rel, args, rotulo] of [
+  ['scripts/validate-retrieval.cjs', [], 'manifesto de recuperação'],
+  ['scripts/freshness.cjs', ['--json'], 'matriz de frescor'],
+]) {
+  const r = rodarNode(rel, args);
+  if (r.status !== 0) {
+    errors.push(`${rotulo}: ${rel} falhou (exit ${r.status}) — ${r.saida.trim().split('\n')[0] || 'sem saída'}`);
+    continue;
+  }
+  if (rel.includes('freshness')) {
+    let j;
+    try { j = JSON.parse(r.saida); } catch { errors.push(`${rotulo}: saída JSON inválida de ${rel}`); continue; }
+    if (!j.ok) errors.push(`${rotulo}: ${rel} retornou ok=false — ${(j.erros || []).join('; ')}`);
+    else ok.push(`matriz de frescor válida: ${j.resumo.total} âncoras (atual ${j.resumo.atual}, revisar ${j.resumo.revisar}, vencido ${j.resumo.vencido}) em ${j.data_ref}`);
+  } else if (r.saida.includes('PASS')) {
+    ok.push(`${rotulo}: ${r.saida.split('\n')[0].replace(/^PASS:\s*/, 'PASS — ')}`);
+  } else {
+    errors.push(`${rotulo}: ${rel} não retornou PASS — ${r.saida.trim().split('\n')[0] || 'sem saída'}`);
+  }
+}
+
+// 7c. Suítes de teste internas (prova executável da camada v5.0.0)
+for (const teste of [
+  'scripts/freshness.test.cjs',
+  'scripts/validate-retrieval.test.cjs',
+  'scripts/validate-lifecycle.test.cjs',
+  'scripts/validate-seal.test.cjs',
+  'scripts/validate-gate.test.cjs',
+  'benchmark/run-benchmark.test.cjs',
+]) {
+  const r = rodarNode(teste, []);
+  const mPass = [...r.saida.matchAll(/\bpass\s+(\d+)/g)].pop();
+  const mFail = [...r.saida.matchAll(/\bfail\s+(\d+)/g)].pop();
+  const pass = mPass ? Number(mPass[1]) : -1;
+  const fail = mFail ? Number(mFail[1]) : -1;
+  if (r.status === 0 && pass > 0 && fail === 0) ok.push(`testes ${teste}: ${pass}/${pass} PASS`);
+  else errors.push(`testes ${teste}: FALHOU (exit ${r.status}; pass=${pass}; fail=${fail})`);
+}
+
+for (const line of ok) console.log('OK  ' + line);
+if (errors.length) {
+  for (const line of errors) console.log('ERRO ' + line);
+  console.log(`FAIL: check-skill encontrou ${errors.length} problema(s). Não publique esta versão.`);
+  process.exit(1);
+}
+console.log('PASS: check-skill — a skill está internamente consistente e testada (isto não prova que um projeto auditado com ela está seguro).');

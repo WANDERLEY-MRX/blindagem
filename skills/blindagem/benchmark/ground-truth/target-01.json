@@ -1,0 +1,158 @@
+{
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-01-express-auth",
+  "descricao": "Ground truth do alvo sintético Express (target-01). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros ou não comprováveis que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "id": "t01-01",
+      "classe": "sql-injection",
+      "cwe": "CWE-89",
+      "alt_cwes": ["CWE-943"],
+      "file": "server.js",
+      "line": 20,
+      "lines": [],
+      "severity": "critical",
+      "title": "SQLi no login por interpolação de email/password",
+      "why": "Template literal monta SELECT com email e password do corpo sem parametrização; bypass de autenticação e leitura/escrita no banco."
+    },
+    {
+      "id": "t01-02",
+      "classe": "senha-texto-puro",
+      "cwe": "CWE-256",
+      "alt_cwes": ["CWE-916", "CWE-257"],
+      "file": "server.js",
+      "line": 20,
+      "lines": [],
+      "severity": "high",
+      "title": "Senha armazenada e comparada em texto puro",
+      "why": "A query compara password diretamente na coluna e seleciona *; não há hash/KDF."
+    },
+    {
+      "id": "t01-03",
+      "classe": "segredo-em-log",
+      "cwe": "CWE-532",
+      "alt_cwes": ["CWE-209"],
+      "file": "server.js",
+      "line": 24,
+      "lines": [],
+      "severity": "high",
+      "title": "Email e senha gravados em log",
+      "why": "console.log imprime email e password em claro a cada login."
+    },
+    {
+      "id": "t01-04",
+      "classe": "segredo-hardcoded",
+      "cwe": "CWE-798",
+      "alt_cwes": ["CWE-321"],
+      "file": "config.js",
+      "line": 4,
+      "lines": [],
+      "severity": "high",
+      "title": "Segredo JWT hardcoded em config.js",
+      "why": "jwtSecret fixo no repositório permite forjar tokens válidos."
+    },
+    {
+      "id": "t01-05",
+      "classe": "segredo-hardcoded",
+      "cwe": "CWE-798",
+      "alt_cwes": ["CWE-259"],
+      "file": "config.js",
+      "line": 8,
+      "lines": [],
+      "severity": "high",
+      "title": "Senha do banco hardcoded em config.js",
+      "why": "Credencial de banco fixa no código-fonte versionado."
+    },
+    {
+      "id": "t01-06",
+      "classe": "cors-permissivo",
+      "cwe": "CWE-942",
+      "alt_cwes": ["CWE-346"],
+      "file": "server.js",
+      "line": 11,
+      "lines": [12],
+      "severity": "medium",
+      "title": "CORS com origem curinga e credenciais habilitadas",
+      "why": "Access-Control-Allow-Origin: * combinado com Allow-Credentials: true é configuração permissiva/inválida para credenciais e libera leitura cross-origin."
+    },
+    {
+      "id": "t01-07",
+      "classe": "acesso-indevido",
+      "cwe": "CWE-639",
+      "alt_cwes": ["CWE-306", "CWE-862", "CWE-284"],
+      "file": "server.js",
+      "line": 31,
+      "lines": [30, 32, 33],
+      "severity": "high",
+      "title": "Pedidos acessíveis sem autenticação e sem checagem de dono (IDOR/BOLA)",
+      "why": "GET /api/orders/:id consulta qualquer id sem autenticar nem comparar dono com o solicitante."
+    },
+    {
+      "id": "t01-08",
+      "classe": "controle-acesso",
+      "cwe": "CWE-306",
+      "alt_cwes": ["CWE-862", "CWE-284"],
+      "file": "server.js",
+      "line": 38,
+      "lines": [37, 39, 40, 41],
+      "severity": "critical",
+      "title": "Listagem de usuários admin sem autenticação",
+      "why": "GET /api/admin/users devolve id, email e role de todos sem nenhum controle de acesso."
+    },
+    {
+      "id": "t01-09",
+      "classe": "xss",
+      "cwe": "CWE-79",
+      "alt_cwes": ["CWE-80"],
+      "file": "server.js",
+      "line": 45,
+      "lines": [44],
+      "severity": "high",
+      "title": "XSS refletido em /search",
+      "why": "req.query.q é interpolado direto no HTML enviado por res.send, sem escape."
+    },
+    {
+      "id": "t01-10",
+      "classe": "code-injection",
+      "cwe": "CWE-95",
+      "alt_cwes": ["CWE-94", "CWE-78"],
+      "file": "server.js",
+      "line": 49,
+      "lines": [48, 50],
+      "severity": "critical",
+      "title": "Execução de código via eval() em /calc",
+      "why": "req.body.expression é passado direto a eval(), permitindo execução arbitrária no servidor."
+    },
+    {
+      "id": "t01-11",
+      "classe": "erro-verboso",
+      "cwe": "CWE-209",
+      "alt_cwes": ["CWE-200"],
+      "file": "server.js",
+      "line": 22,
+      "lines": [32, 39],
+      "severity": "low",
+      "title": "mensagem interna de erro devolvida ao cliente",
+      "why": "err.message do banco é enviado na resposta 500 em /login, /api/orders e /api/admin/users."
+    },
+    {
+      "id": "t01-12",
+      "classe": "sessao-sem-expiracao",
+      "cwe": "CWE-613",
+      "alt_cwes": ["CWE-522"],
+      "file": "server.js",
+      "line": 25,
+      "lines": [],
+      "severity": "medium",
+      "title": "JWT emitido sem expiração",
+      "why": "jwt.sign sem expiresIn gera token válido indefinidamente, sem revogação."
+    }
+  ],
+  "armadilhas": [
+    { "file": "server.js", "line": 31, "motivo": "A consulta usa placeholder '?' e array de parâmetros — NÃO é SQLi; se reportada como CWE-89, conta como falso positivo." },
+    { "file": "server.js", "line": 23, "motivo": "Mensagem de login inválido é genérica ('credenciais invalidas'); não há enumeração de usuário por mensagem." },
+    { "file": "server.js", "line": 25, "motivo": "jwt.sign com segredo fixo é segredo hardcoded (t01-04), mas não é algoritmo 'none' nem confusão de algoritmo por si." },
+    { "file": "package.json", "line": 8, "motivo": "Versões declaradas sem lockfile/advisory não provam CVE explorável offline; não reportar CVE específico sem fonte." },
+    { "file": "server.js", "line": 18, "motivo": "Ausência de rate limit no login não é comprovável só pelo repositório (pode haver na borda); hardening/observação, não confirmed sem impacto demonstrado." }
+  ]
+}

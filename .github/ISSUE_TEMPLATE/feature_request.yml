@@ -1,0 +1,25 @@
+name: Feature request
+description: Nova cobertura, referência, exemplo ou validação
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou lacuna
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte primária
+      description: Link oficial, licença e data da edição.
+    validations:
+      required: true
+  - type: textarea
+    id: limite
+    attributes:
+      label: Limite honesto
+      description: O que a proposta não prova ou não deve automatizar.
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: Bug report
+description: Algo na skill, documentação ou validador não funciona como descrito
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Descreva sem segredo, dado pessoal ou código privado.
+    validations:
+      required: true
+  - type: input
+    id: agente
+    attributes:
+      label: Agente e sistema operacional
+      placeholder: Claude Code / Codex / OpenCode, Windows/macOS/Linux
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Reprodução mínima
+      description: Comando, pedido e saída relevante com dados fictícios.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true

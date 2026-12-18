@@ -1,0 +1,304 @@
+{
+  "schema": "blindagem-retrieval-v1",
+  "version": "5.0.0",
+  "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
+  "routes": [
+    {
+      "id": "sempre",
+      "quando": [
+        "toda auditoria prática (DIFF, STANDARD ou DEEP)",
+        "qualquer varredura, revisão de código/PR ou pergunta 'está seguro?' sobre código concreto"
+      ],
+      "carregar": [
+        "references/01-cloudflare-method.md",
+        "references/02-appsec-checklist.md",
+        "references/03-zero-trust-15-leis.md",
+        "references/04-landing-page-estatica.md",
+        "references/05-relatorio-e-testes.md",
+        "references/15-cloudflare-originais-indice.md",
+        "references/16-vite-react-spa-vercel.md",
+        "references/17-supabase-a-fundo.md",
+        "references/18-lgpd.md",
+        "references/19-ferramentas-por-ecossistema.md",
+        "references/20-superficies-modernas.md",
+        "references/21-frameworks-crosswalk.md",
+        "references/22-benchmark-e-cobertura.md",
+        "references/23-resposta-a-incidentes.md",
+        "references/66-canon-livros-autores-red-blue-team.md",
+        "references/67-estado-da-arte-2026-e-frescor.md",
+        "references/68-selo-prova-executavel-ciclo-de-vida.md",
+        "references/69-sandbox-execucao-segura-receita.md"
+      ],
+      "gate": "seções 1–5, 10–13 do checklist-uso-total.md; cada ref marcada APLICADA ou N/A justificado"
+    },
+    {
+      "id": "nextjs-react",
+      "quando": ["projeto Next.js/React/TypeScript", "Server Actions, Route Handlers, Auth.js, Prisma, Stripe"],
+      "carregar": [
+        "references/06-nextjs-stack-e-versoes.md",
+        "references/07-nextjs-linguagem-padroes.md",
+        "references/08-nextjs-checklist.md",
+        "references/09-segredos-padroes.md",
+        "references/10-falsos-positivos.md",
+        "references/11-headers-seguranca.md",
+        "references/12-proxy-middleware-next.md",
+        "references/13-relatorio-nextjs.md",
+        "references/14-fluxo-nextjs-8-passos.md"
+      ],
+      "gate": "seção 4 do gate"
+    },
+    {
+      "id": "vite-estatico",
+      "quando": ["Vite", "React SPA", "site estático", "landing page", "Vercel", "Lovable"],
+      "carregar": [
+        "references/16-vite-react-spa-vercel.md",
+        "references/04-landing-page-estatica.md",
+        "references/05-relatorio-e-testes.md"
+      ],
+      "gate": "seção 5 do gate (Refs. 04/16)"
+    },
+    {
+      "id": "supabase",
+      "quando": ["Supabase", "RLS", "Storage", "Edge Functions", "BaaS"],
+      "carregar": [
+        "references/17-supabase-a-fundo.md",
+        "references/56-autorizacao-por-objeto-user-a-user-b.md",
+        "references/02-appsec-checklist.md"
+      ],
+      "gate": "seção 2 §2 e seção 5 do gate"
+    },
+    {
+      "id": "serverless-neon",
+      "quando": ["backend serverless", "Vercel Functions/Edge", "Postgres", "Neon", "serverless + banco"],
+      "carregar": [
+        "references/41-backend-serverless-postgres-neon.md",
+        "references/16-vite-react-spa-vercel.md",
+        "references/17-supabase-a-fundo.md"
+      ],
+      "gate": "seção 5 do gate"
+    },
+    {
+      "id": "triagens-24-40",
+      "quando": [
+        "SOC/detecção",
+        "threat hunting/intel",
+        "DFIR",
+        "malware",
+        "rede",
+        "cloud AWS/Azure/GCP",
+        "containers/Kubernetes",
+        "IAM/AD",
+        "endpoint/ransomware",
+        "gestão de vulnerabilidades",
+        "pentest autorizado",
+        "cripto/PKI/TLS",
+        "mobile MASVS",
+        "OT/ICS",
+        "phishing/BEC",
+        "governança/compliance",
+        "IA/LLM a fundo"
+      ],
+      "carregar": [
+        "references/24-soc-deteccao.md",
+        "references/25-threat-hunting-intel.md",
+        "references/26-dfir-forense.md",
+        "references/27-analise-malware-segura.md",
+        "references/28-seguranca-de-rede.md",
+        "references/29-cloud-aws-azure-gcp.md",
+        "references/30-containers-kubernetes.md",
+        "references/31-iam-identidade-ad.md",
+        "references/32-endpoint-ransomware.md",
+        "references/33-gestao-vulnerabilidades.md",
+        "references/34-pentest-metodologia.md",
+        "references/35-criptografia-pki-tls.md",
+        "references/36-mobile-masvs.md",
+        "references/37-ot-ics.md",
+        "references/38-phishing-email-bec.md",
+        "references/39-governanca-compliance.md",
+        "references/40-ia-llm-a-fundo.md"
+      ],
+      "gate": "seção 10 do gate (cada triagem marcada; nunca pular em bloco)"
+    },
+    {
+      "id": "fonte5-trailofbits",
+      "quando": ["gates técnicas da Fonte 5", "SAST", "falso positivo", "revisão diferencial", "supply chain", "CVSS v4.0", "defaults/sharp edges", "GitHub Actions com IA", "correção provada"],
+      "carregar": [
+        "references/42-trailofbits-indice-e-metodo.md",
+        "references/43-sast-semgrep-codeql-sarif.md",
+        "references/44-verificacao-falso-positivo-e-triage.md",
+        "references/45-revisao-diferencial-e-variantes.md",
+        "references/46-supply-chain-dependencias.md",
+        "references/47-cvss-v4-priorizacao.md",
+        "references/48-contexto-defaults-sharp-edges.md",
+        "references/49-github-actions-agentes-ia.md",
+        "references/50-correcao-provada-regressao-e-testes.md"
+      ],
+      "gate": "seção 6 do gate"
+    },
+    {
+      "id": "fonte6-revisao",
+      "quando": ["revisão de código/PR/arquitetura", "vibe coding", "threat model", "CI/CD", "segredo em serialização/log", "IDOR/BOLA", "SCA com reachability"],
+      "carregar": [
+        "references/51-revisao-codigo-pr-alta-confianca.md",
+        "references/52-vibe-coding-9-areas.md",
+        "references/53-threat-modeling-arquitetura.md",
+        "references/54-ci-cd-github-actions-deploy.md",
+        "references/55-segredos-serializacao-logs-historico.md",
+        "references/56-autorizacao-por-objeto-user-a-user-b.md",
+        "references/57-sca-reachability-terceiros.md"
+      ],
+      "gate": "seção 7 do gate"
+    },
+    {
+      "id": "vibe-coding-ia",
+      "quando": ["código gerado por IA", "vibe coding", "prompt injection", "agentes/MCP", "OWASP LLM/Agentic"],
+      "carregar": [
+        "references/52-vibe-coding-9-areas.md",
+        "references/40-ia-llm-a-fundo.md",
+        "references/62-owasp-asvs-ia-agentiva-linguagens.md"
+      ],
+      "gate": "seções 7 e 9 (itens #5) do gate"
+    },
+    {
+      "id": "fonte7-catalogo",
+      "quando": ["classe não coberta pelas Refs. 01–57 e 59–65", "segundo procedimento útil para a classe"],
+      "carregar": ["references/58-catalogo-818-skills-roteamento.md"],
+      "gate": "seção 8 do gate"
+    },
+    {
+      "id": "fonte8-snyk",
+      "quando": ["todo scan: status item a item dos 9 itens da Fonte 8"],
+      "carregar": [
+        "references/59-snyk-top9-indice-e-status.md",
+        "references/60-correcao-validada-estilo-snyk-fix.md",
+        "references/61-pentest-autorizado-secskills.md",
+        "references/62-owasp-asvs-ia-agentiva-linguagens.md",
+        "references/63-trilha-de-aprendizado-seguranca.md",
+        "references/64-seclists-bug-bounty-ctf-roteamento.md",
+        "references/65-threat-model-compliance-iam-defesa-profundidade.md"
+      ],
+      "gate": "seção 9 do gate (itens #1–#9 um a um)"
+    },
+    {
+      "id": "owasp-asvs-ia",
+      "quando": ["todo scan com código: lente OWASP Top 10:2025/ASVS 5.0.0", "OWASP LLM 2026", "OWASP Agentic 2026", "armadilha por linguagem"],
+      "carregar": [
+        "references/62-owasp-asvs-ia-agentiva-linguagens.md",
+        "references/21-frameworks-crosswalk.md",
+        "references/40-ia-llm-a-fundo.md"
+      ],
+      "gate": "seção 9 item #5; Ref. 21 em todo confirmed"
+    },
+    {
+      "id": "correcao-autorizada",
+      "quando": ["modo correção", "correção em lote", "re-scan", "reversão de patch", "plano de correção"],
+      "carregar": [
+        "references/60-correcao-validada-estilo-snyk-fix.md",
+        "references/50-correcao-provada-regressao-e-testes.md",
+        "references/57-sca-reachability-terceiros.md",
+        "references/68-selo-prova-executavel-ciclo-de-vida.md",
+        "references/69-sandbox-execucao-segura-receita.md",
+        "templates/plano-correcao.md",
+        "templates/achados-lifecycle.json"
+      ],
+      "gate": "seção 9 item #3; seção 13 (ciclo de vida/selo se afirmado)"
+    },
+    {
+      "id": "pentest-autorizado",
+      "quando": ["pentest autorizado", "bug bounty", "CTF", "lab", "red team com escopo escrito"],
+      "carregar": [
+        "references/61-pentest-autorizado-secskills.md",
+        "references/64-seclists-bug-bounty-ctf-roteamento.md",
+        "references/34-pentest-metodologia.md",
+        "references/69-sandbox-execucao-segura-receita.md",
+        "templates/autorizacao-escopo.md"
+      ],
+      "gate": "seções 9 (itens #4/#8) e 13"
+    },
+    {
+      "id": "aprendizado",
+      "quando": ["pedido de aprender/treinar segurança", "trilha de estudo (sem veredito)"],
+      "carregar": [
+        "references/63-trilha-de-aprendizado-seguranca.md",
+        "references/66-canon-livros-autores-red-blue-team.md"
+      ],
+      "gate": "seção 9 item #7; modo aprendizagem não emite scorecard"
+    },
+    {
+      "id": "arquitetura-compliance-iam",
+      "quando": ["threat model", "mudança de arquitetura", "compliance", "IAM/identidade", "risco residual", "defesa em profundidade"],
+      "carregar": [
+        "references/65-threat-model-compliance-iam-defesa-profundidade.md",
+        "references/53-threat-modeling-arquitetura.md",
+        "references/39-governanca-compliance.md",
+        "references/31-iam-identidade-ad.md"
+      ],
+      "gate": "seções 7 e 9 item #9"
+    },
+    {
+      "id": "incidente-lgpd",
+      "quando": ["vazamento/comprometimento real", "incidente com dado pessoal", "comunicação à ANPD", "resumo executivo e redação/retenção"],
+      "carregar": [
+        "references/23-resposta-a-incidentes.md",
+        "references/18-lgpd.md",
+        "references/67-estado-da-arte-2026-e-frescor.md",
+        "templates/resumo-executivo.md",
+        "templates/redacao-retencao.md"
+      ],
+      "gate": "seção 5 (Ref. 23/18) e seção 11"
+    },
+    {
+      "id": "prova-selo-frescor",
+      "quando": ["fechamento de auditoria STANDARD/DEEP", "afirmar selo/selado", "âncoras e prazos regulatórios", "ciclo de vida de achados", "entrega executiva"],
+      "carregar": [
+        "references/66-canon-livros-autores-red-blue-team.md",
+        "references/67-estado-da-arte-2026-e-frescor.md",
+        "references/68-selo-prova-executavel-ciclo-de-vida.md",
+        "references/69-sandbox-execucao-segura-receita.md",
+        "references/freshness-matrix.json",
+        "scripts/freshness.cjs",
+        "scripts/validate-seal.cjs",
+        "scripts/validate-lifecycle.cjs",
+        "templates/selo.json",
+        "templates/achados-lifecycle.json",
+        "templates/resumo-executivo.md",
+        "templates/plano-correcao.md",
+        "templates/redacao-retencao.md"
+      ],
+      "gate": "seção 13 do gate; gate formal + selo só com validate-seal.cjs PASS"
+    },
+    {
+      "id": "execucao-sandbox",
+      "quando": ["executar build/teste/servidor/fuzzer/binário do alvo", "sandbox", "validação que exige execução"],
+      "carregar": [
+        "references/69-sandbox-execucao-segura-receita.md",
+        "templates/autorizacao-escopo.md",
+        "templates/sandbox/Dockerfile",
+        "templates/sandbox/docker-compose.yml"
+      ],
+      "optional": [],
+      "gate": "seção 13 (Ref. 69); sem sandbox completo, needs_validation"
+    },
+    {
+      "id": "benchmark-calibracao",
+      "quando": ["medir a qualidade de uma auditoria", "calibrar a skill", "benchmark cego com alvos sintéticos"],
+      "carregar": [
+        "references/22-benchmark-e-cobertura.md",
+        "references/68-selo-prova-executavel-ciclo-de-vida.md",
+        "benchmark/README.md",
+        "benchmark/run-benchmark.cjs"
+      ],
+      "gate": "protocolo cego: não ler ground-truth antes de registrar a submissão"
+    },
+    {
+      "id": "retrieval-roteamento",
+      "quando": ["descobrir qual referência/script/template carregar", "validar o manifesto de recuperação da skill"],
+      "carregar": [
+        "index.json",
+        "retrieval-manifest.json",
+        "scripts/validate-retrieval.cjs"
+      ],
+      "gate": "validate-retrieval.cjs na release (check-skill.cjs); não substitui o gate da auditoria"
+    }
+  ]
+}

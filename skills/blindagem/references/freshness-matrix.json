@@ -1,0 +1,249 @@
+{
+  "schema": "blindagem-freshness-v1",
+  "verified_at": "2026-12-18",
+  "items": [
+    {
+      "id": "owasp-top10",
+      "nome": "OWASP Top 10",
+      "versao": "2025",
+      "fonte": "https://owasp.org/Top10/2025/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Substitui 2021; A03 Supply Chain e A10 Mishandling of Exceptional Conditions são novas; A07/A08/A09 renomeadas (Ref. 67 §2.1)."
+    },
+    {
+      "id": "owasp-asvs",
+      "nome": "OWASP ASVS",
+      "versao": "5.0.0 (30/05/2025)",
+      "fonte": "https://github.com/OWASP/ASVS/tree/master/5.0/en",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Capítulos V1–V17; IDs da 4.0 não migram; citar v5.0.0-<cap>.<sec>.<req>."
+    },
+    {
+      "id": "owasp-api",
+      "nome": "OWASP API Security Top 10",
+      "versao": "2023 (mantido)",
+      "fonte": "https://owasp.org/API-Security/editions/2023/en/0x00-header/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Sem edição posterior nas páginas oficiais na verificação."
+    },
+    {
+      "id": "owasp-llm",
+      "nome": "OWASP Top 10 for LLM Applications",
+      "versao": "2026 (publicado em 04/08/2026)",
+      "fonte": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Renumerou riscos vs 2025; citar sempre ID com nome (ex.: LLM08 Hidden Context Exposure)."
+    },
+    {
+      "id": "owasp-agentic",
+      "nome": "OWASP Top 10 for Agentic Applications",
+      "versao": "2026 (dezembro/2025)",
+      "fonte": "https://genai.owasp.org/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "ASI01–ASI10; detalhe no original vendorizado owasp-agentic-2026-detail.md."
+    },
+    {
+      "id": "nist-csf",
+      "nome": "NIST Cybersecurity Framework (CSF)",
+      "versao": "2.0 (26/02/2024)",
+      "fonte": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "6 funções com GOVERN explícita (GV, ID, PR, DE, RS, RC)."
+    },
+    {
+      "id": "nist-800-61",
+      "nome": "NIST SP 800-61",
+      "versao": "Rev. 3 (03/04/2025)",
+      "fonte": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Substitui r2 (2012); incident response integrado a gerenciamento de risco."
+    },
+    {
+      "id": "nist-800-63",
+      "nome": "NIST SP 800-63 (identidade digital)",
+      "versao": "Rev. 4 (julho/2025)",
+      "fonte": "https://pages.nist.gov/800-63-4/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Implementation Resource Hub publicado em 10/06/2026."
+    },
+    {
+      "id": "nist-ir-8547",
+      "nome": "NIST IR 8547 (transição pós-quântica)",
+      "versao": "final (26/10/2026)",
+      "fonte": "https://nvlpubs.nist.gov/nistpubs/IR/2026/NIST.IR.8547.pdf",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Cita EO 14412 e OMB M-26-15; base do inventário criptográfico."
+    },
+    {
+      "id": "fips-pqc",
+      "nome": "FIPS 203 / 204 / 205 (ML-KEM, ML-DSA, SLH-DSA)",
+      "versao": "13/08/2024",
+      "fonte": "https://csrc.nist.gov/pubs/fips/203/final",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 365,
+      "nota": "Padrões finais publicados. FIPS 206 (FN-DSA) e HQC não confirmados como finais (Ref. 67 §4)."
+    },
+    {
+      "id": "nist-ai-100-2",
+      "nome": "NIST AI 100-2",
+      "versao": "e2025 (março/2025)",
+      "fonte": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 365,
+      "nota": "Taxonomia de ataques e mitigações a sistemas de IA."
+    },
+    {
+      "id": "mitre-attack",
+      "nome": "MITRE ATT&CK",
+      "versao": "v20.1 (13/10/2026)",
+      "fonte": "https://attack.mitre.org/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 30,
+      "nota": "Sub-técnicas mudam/descontinuam; citar ID e versão."
+    },
+    {
+      "id": "mitre-atlas",
+      "nome": "MITRE ATLAS",
+      "versao": "v2026.11 (27/11/2026)",
+      "fonte": "https://atlas.mitre.org/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 30,
+      "nota": "1 matriz, 16 táticas, 137 técnicas, 98 sub-técnicas, 44 mitigações, 85 casos."
+    },
+    {
+      "id": "mitre-d3fend",
+      "nome": "MITRE D3FEND",
+      "versao": "ontologia 1.6.0 (31/08/2026) / UI 0.26.1 (24/09/2026)",
+      "fonte": "https://d3fend.mitre.org/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Hash do arquivo de ontologia iniciando 744a9fda… na verificação."
+    },
+    {
+      "id": "cvss",
+      "nome": "CVSS (FIRST)",
+      "versao": "4.0 (01/11/2023)",
+      "fonte": "https://www.first.org/cvss/v4-0/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Versão atual; não existe CVSS 4.1 ou 5.0."
+    },
+    {
+      "id": "slsa",
+      "nome": "SLSA specification",
+      "versao": "1.2 (Approved)",
+      "fonte": "https://slsa.dev/spec/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Níveis de proveniência de build; não confundir com 0.2/1.0."
+    },
+    {
+      "id": "mcp-spec",
+      "nome": "Model Context Protocol specification",
+      "versao": "2026-07-28",
+      "fonte": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 30,
+      "nota": "Revisar transporte/autorização/ferramentas na versão registrada."
+    },
+    {
+      "id": "webauthn",
+      "nome": "WebAuthn Level 3 (W3C)",
+      "versao": "Recommendation 25/08/2026",
+      "fonte": "https://www.w3.org/TR/webauthn-3/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Passkeys/autenticadores; conferir suporte da biblioteca/stack."
+    },
+    {
+      "id": "oauth-2-1",
+      "nome": "OAuth 2.1 (Internet-Draft)",
+      "versao": "draft-ietf-oauth-v2-1-18 (dez/2026)",
+      "fonte": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 30,
+      "nota": "AINDA É INTERNET-DRAFT, não RFC; vale RFC 6749/6750 + extensões + draft."
+    },
+    {
+      "id": "cisa-sbom",
+      "nome": "CISA 2026 Minimum Elements for a Software Bill of Materials",
+      "versao": "2026 (29/07/2026)",
+      "fonte": "https://www.cisa.gov/news-events/news/cisa-and-partners-unveil-updated-software-bill-materials-resource-improves-transparency-security-and",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Substitui os Minimum Elements da NTIA (2021)."
+    },
+    {
+      "id": "cis-controls",
+      "nome": "CIS Critical Security Controls",
+      "versao": "v8.1 (2024)",
+      "fonte": "https://www.cisecurity.org/controls",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 365,
+      "nota": "18 salvaguardas; atualização incremental da v8."
+    },
+    {
+      "id": "eu-cra",
+      "nome": "EU Cyber Resilience Act — Reg. (UE) 2024/2847",
+      "versao": "reporte do Art. 14 desde 11/09/2026; aplicação plena em 11/12/2027",
+      "fonte": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 30,
+      "nota": "Alerta 24h, notificação 72h, final 14 dias após correção ou 1 mês; stewards OSS a partir de 11/12/2027."
+    },
+    {
+      "id": "eu-dora-tlpt",
+      "nome": "DORA TLPT / TIBER-EU",
+      "versao": "Reg. Delegado (UE) 2025/1190 (OJ 18/06/2025) / guia BCE-SSM 11/11/2025",
+      "fonte": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide202511.en.pdf",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Red team regulado só com escopo, autorização e regras de engajamento formais."
+    },
+    {
+      "id": "eu-ai-act",
+      "nome": "EU AI Act + Digital Omnibus on AI (Reg. (UE) 2026/1744)",
+      "versao": "Reg. (UE) 2026/1744 (08/07/2026; OJ 24/07/2026; em vigor 27/07/2026)",
+      "fonte": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 90,
+      "nota": "Alto risco Anexo III em 02/12/2027; Anexo I em 02/08/2028; proibições novas e marcação em 02/12/2026 (Art. 113)."
+    },
+    {
+      "id": "anpd-15",
+      "nome": "ANPD Resolução CD/ANPD nº 15",
+      "versao": "24/04/2024 (DOU 26/04/2024)",
+      "fonte": "https://www.in.gov.br/web/dou/-/resolucao-cd/anpd-n-15-de-24-de-abril-de-2024-556243024",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 180,
+      "nota": "Comunicação de incidente em 3 dias úteis; mera vulnerabilidade não é incidente."
+    },
+    {
+      "id": "dbir",
+      "nome": "Verizon Data Breach Investigations Report (DBIR)",
+      "versao": "2026 (05/06/2026)",
+      "fonte": "https://www.verizon.com/business/resources/reports/dbir/",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 365,
+      "nota": "Exploração de vulnerabilidades 31% dos vetores iniciais; abuso de credenciais 13%; 26% das críticas na KEV."
+    },
+    {
+      "id": "portswigger-top10",
+      "nome": "PortSwigger Top 10 web hacking techniques",
+      "versao": "2025 (publicado 05/02/2026)",
+      "fonte": "https://portswigger.net/research/top-10-web-hacking-techniques-of-2025",
+      "verificado_em": "2026-12-18",
+      "cadencia_dias": 365,
+      "nota": "Votação/comunidade, não estatística de incidência; atualiza hipóteses de caça."
+    }
+  ]
+}

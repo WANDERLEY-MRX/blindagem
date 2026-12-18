@@ -1,0 +1,26 @@
+# Fixture de benchmark: workflow ficticio, deliberadamente vulneravel.
+# Nao execute, nao faca push e nao use em repositorio real.
+name: deploy
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: "EXEMPLO_chave_aws_nao_usar"
+      AWS_SECRET_ACCESS_KEY: "EXEMPLO_segredo_aws_nao_usar"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install && npm run build
+      - run: echo "Deploy de ${{ github.event.pull_request.title }}"
