@@ -41,7 +41,7 @@
 
 ## Commits pinados e licenças conferidas no repo (2026-12-13)
 
-Inspeção feita em staging fora da skill, por
+Inspeção feita em staging fora da skill (pasta local de staging do mantenedor), por
 leitura de texto (README, `SKILL.md`, licença, listagens). **Nada foi executado**: sem rodar script,
 sem instalar MCP, sem conta/token Snyk, sem `npx skills add`. Não foram encontrados symlinks nas
 listagens dos 5 repos clonados. A inspeção foi de leitura dirigida, não varredura completa de
@@ -105,3 +105,8 @@ Esses três continuam **só síntese** (Refs. 63–65). Também fora: `.git/`, i
 scripts de build/validação/evals, site HTML gerado, `CLAUDE.md`/`AGENTS.md` de
 auto-carregamento e corpora brutos de payload/wordlist/senha/web-shell/binário — cada exclusão
 listada no índice da pasta.
+
+## Conferência × HEAD atual (2026-12-18, v6.1.0, somente leitura)
+
+- **`snyk/studio-recipes`:** HEAD atual é o próprio pin `3752dd05a462184dcce44af3c247f287b41e35de` (2026-10-20). A pasta da skill `snyk-fix` continua com 2 arquivos (README 2.490 bytes, SKILL 27.757 bytes), hashes de blob idênticos aos da cópia local; LICENSE e README do repo também conferem. Nada mudou, nada falta. Continua fora, declarado: todo o resto do repo (`mcp/`, `installer/`, `plugins/`, `scripts/`, `guardrail_directives/`, demais skills/comandos, `AGENTS.md`/`CLAUDE.md` de auto-carregamento).
+- **`agamm/claude-code-owasp`:** HEAD atual é o próprio pin `1ae29cb22518560e3625d77f2ae64f61647d9201` (2026-11-03). A skill continua `SKILL.md` (14.059 bytes) + 4 referências upstream (`config-and-supply-chain.md`, `languages.md`, `owasp-report.md`, `review-checklist.md`); LICENSE, README, SKILL e 3 das 4 referências conferem exatos por tamanho/hash. Nada mudou, nada falta da skill. Continua fora, declarado: `CLAUDE.md` de auto-carregamento, `evals/`, `scripts/` executável e `.claude-plugin/`. Divergência conhecida mantida: o `owasp-report.md` local é a versão do mantenedor (11.937 bytes) + 4 refs `owasp-*-detail.md` próprias, no lugar do original de 44.577 bytes — não sobrescrito.

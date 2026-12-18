@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.0.0).
+ * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.1.0).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json e
@@ -10,7 +10,7 @@
  * O que ele prova: apenas CONSISTÊNCIA e COMPLETUDE FORMAL dos registros —
  * nenhuma linha de checkbox em branco, todo N/A com justificativa na mesma
  * linha, nenhum needs_validation com severidade, as seções obrigatórias das
- * Fontes 5–14 e a seção 19 (prova, frescor e selo) presentes com as linhas
+ * Fontes 5–15 e a seção 20 (prova, frescor e selo) presentes com as linhas
  * Ref. 66–69 e validate-seal.cjs, cada um dos 9 itens da Fonte 8 e cada um
  * dos 10 domínios da Fonte 9 (F9-01 a F9-10) presentes, e os
  * dois JSONs existindo como arrays válidos. Ele NÃO prova que a caça foi bem
@@ -117,14 +117,16 @@ function validarGate(pasta) {
       ["Fonte 11 — Supabase oficial", /^##\s+\d+\.\s+Fonte 11\b/m],
       ["Fonte 12 — agentes/skills/MCP", /^##\s+\d+\.\s+Fonte 12\b/m],
       ["Fonte 13 — auditoria de qualidade de código", /^##\s+\d+\.\s+Fonte 13\b/m],
+      ["Fonte 14 — cânone de livros", /^##\s+\d+\.\s+Fonte 14\b/m],
+      ["Fonte 15 — Web Security Review", /^##\s+\d+\.\s+Fonte 15\b/m],
       ["Triagens Refs. 24–40", /^##\s+\d+\.\s+Triagens\b/m],
       ["Fechamento", /^##\s+\d+\.\s+Fechamento\b/m],
       ["Fechamento por perfil", /^##\s+\d+\.\s+Fechamento por perfil\b/m],
-      ["Prova, frescor e selo (seção 19)", /^##\s+\d+\.\s+Prova,\s+frescor\s+e\s+selo\b/m],
+      ["Prova, frescor e selo (seção 20)", /^##\s+\d+\.\s+Prova,\s+frescor\s+e\s+selo\b/m],
     ];
     for (const [nome, regex] of secoesObrigatorias) {
       if (!regex.test(checklist)) {
-        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.0).`);
+        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.1).`);
       }
     }
     // Fonte 8 item por item: os 9 itens precisam existir como linhas do gate;
@@ -132,29 +134,29 @@ function validarGate(pasta) {
     for (let item = 1; item <= 9; item++) {
       const reItem = new RegExp(`Item #${item}\\b`);
       if (!reItem.test(checklist)) {
-        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.0).`);
+        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.1).`);
       }
     }
-    // Fonte 9 domínio a domínio (v6.0.0): os 10 códigos F9-01..F9-10 precisam
+    // Fonte 9 domínio a domínio (v6.1.0): os 10 códigos F9-01..F9-10 precisam
     // existir como linhas do gate; checkbox em branco e N/A sem justificativa
     // já reprovam acima.
     for (let dominio = 1; dominio <= 10; dominio++) {
       const codigo = `F9-${String(dominio).padStart(2, "0")}`;
       const reDominio = new RegExp(`${codigo}\\b`);
       if (!reDominio.test(checklist)) {
-        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.0).`);
+        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.1).`);
       }
     }
-    // Fontes 10-14 linha a linha (v6.0.0): F10-01..06, F11-01..04, F12-01..26, F13-01..08, F14-01..10.
-    for (const [prefixo, total, nome] of [["F10", 6, "Fonte 10"], ["F11", 4, "Fonte 11"], ["F12", 26, "Fonte 12"], ["F13", 8, "Fonte 13"], ["F14", 10, "Fonte 14"]]) {
+    // Fontes 10-14 linha a linha (v6.1.0): F10-01..06, F11-01..04, F12-01..26, F13-01..08, F14-01..10.
+    for (const [prefixo, total, nome] of [["F10", 6, "Fonte 10"], ["F11", 4, "Fonte 11"], ["F12", 26, "Fonte 12"], ["F13", 8, "Fonte 13"], ["F14", 10, "Fonte 14"], ["F15", 18, "Fonte 15"]]) {
       for (let n = 1; n <= total; n++) {
         const codigo = `${prefixo}-${String(n).padStart(2, "0")}`;
         if (!new RegExp(`${codigo}\\b`).test(checklist)) {
-          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.0).`);
+          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.1).`);
         }
       }
     }
-    // Seção 18 (prova, frescor e selo, desde a v5.0.0; renumerada na v6.0.0 com a Fonte 13): linhas obrigatórias em checkbox — Ref. 66–69, frescor e
+    // Seção 18 (prova, frescor e selo, desde a v5.0.0; renumerada na v6.1.0 com a Fonte 13): linhas obrigatórias em checkbox — Ref. 66–69, frescor e
     // validadores de ciclo de vida e de selo. Precisa estar em linha de checkbox
     // do próprio gate (não basta citar o termo em prosa).
     const linhasChecklist = checklist.split(/\r?\n/);
@@ -182,7 +184,7 @@ function validarGate(pasta) {
       for (const [nome, regex] of itens13) {
         if (!linhas13.some((l) => regex.test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 19 sem a linha obrigatória — ${nome} (use o template v6.0; a linha precisa ser checkbox).`
+            `checklist-uso-total.md: seção 20 sem a linha obrigatória — ${nome} (use o template v6.1; a linha precisa ser checkbox).`
           );
         }
       }

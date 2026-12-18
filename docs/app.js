@@ -2,7 +2,7 @@
   'use strict';
   const data = window.BLINDAGEM_DATA || {};
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const version = data.version ? `v${data.version}` : 'v6.0.0';
+  const version = data.version ? `v${data.version}` : 'v6.1.0';
 
   document.querySelectorAll('[data-version]').forEach((n) => { n.textContent = version; });
   document.querySelectorAll('[data-references]').forEach((n) => { if (data.references) n.textContent = String(data.references); });
@@ -152,7 +152,8 @@
       if (label) {
         const original = label.textContent;
         label.textContent = 'Copiado';
-        window.setTimeout(() => { label.textContent = original; }, 1600);
+        button.setAttribute('aria-label', 'Comando copiado');
+        window.setTimeout(() => { label.textContent = original; button.setAttribute('aria-label', 'Copiar comando de instalação'); }, 1600);
       }
     });
   });

@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -490,6 +490,24 @@
         "references/81-fonte14-livros-indice-e-status.md",
         "references/82-fonte14-livros-seguranca.md",
         "references/83-fonte14-livros-ux-e-pentest.md"
+      ]
+    },
+    {
+      "id": "fonte15-web-security-review",
+      "quando": [
+        "PHP Laravel",
+        "Python Django FastAPI Flask",
+        "race condition condicao de corrida",
+        "LFI RFI inclusao de arquivo",
+        "session fixation hijacking",
+        "mapa de cobertura pentest web",
+        "codigo gerado por IA nao confiavel",
+        "security-review Luiz Siqueira"
+      ],
+      "gate": "seção 16 (F15-01 a F15-18); linha a linha, APLICADA ou N/A justificado",
+      "carregar": [
+        "references/84-fonte15-indice-e-status.md",
+        "references/85-fonte15-metodo-web-security-review.md"
       ]
     }
   ]

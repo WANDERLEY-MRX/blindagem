@@ -118,10 +118,30 @@ const CHECKLIST_COMPLETO = [
   "- [x] F14-08 APLICADA",
   "- [x] F14-09 APLICADA",
   "- [x] F14-10 APLICADA",
+  "- [x] F15-01 APLICADA",
+  "- [x] F15-02 APLICADA",
+  "- [x] F15-03 APLICADA",
+  "- [x] F15-04 APLICADA",
+  "- [x] F15-05 APLICADA",
+  "- [x] F15-06 APLICADA",
+  "- [x] F15-07 APLICADA",
+  "- [x] F15-08 APLICADA",
+  "- [x] F15-09 APLICADA",
+  "- [x] F15-10 APLICADA",
+  "- [x] F15-11 APLICADA",
+  "- [x] F15-12 APLICADA",
+  "- [x] F15-13 APLICADA",
+  "- [x] F15-14 APLICADA",
+  "- [x] F15-15 APLICADA",
+  "- [x] F15-16 APLICADA",
+  "- [x] F15-17 APLICADA",
+  "- [x] F15-18 APLICADA",
   "## 12. Fonte 11",
   "## 13. Fonte 12",
   "## 14. Fonte 13",
-  "## 15. Triagens Refs. 24–40",
+  "## 15. Fonte 14",
+  "## 16. Fonte 15 — Web Security Review",
+  "## 17. Triagens Refs. 24–40",
   "- [x] 33 Gestão de vulnerabilidades — TRIAGEM APLICADA: fixture de teste",
   "",
   "## 12. Fechamento",
@@ -132,7 +152,7 @@ const CHECKLIST_COMPLETO = [
   "",
   "**Veredito do gate (projeto):** COMPLETA",
   "",
-  "## 19. Prova, frescor e selo (v5.0.0)",
+  "## 20. Prova, frescor e selo (v5.0.0)",
   "- [x] Ref. 66 cânone lido e aplicado — N/A: fixture sintética sem lente de cânone; perímetro só de teste",
   "- [x] Ref. 67 estado da arte 2026 e `node scripts/freshness.cjs --date 2026-12-18` rodado — saída: total 27, atual 27, revisar 0, vencido 0",
   "- [x] Ref. 68 prova e ciclo de vida: `node scripts/validate-lifecycle.cjs` rodado — PASS (achado low aberto, nenhum high/critical)",
@@ -294,59 +314,59 @@ test("(extra) Fonte 8 com N/A sem justificativa → FAIL (exit 1)", () => {
   assert.match(r.saida, /N\/A sem justificativa/);
 });
 
-test("(v5.0) checklist sem a seção 19 (prova, frescor e selo) → FAIL", () => {
-  const checklist = CHECKLIST_COMPLETO.replace(/## 19\. Prova, frescor e selo[\s\S]*$/, "");
+test("(v5.0) checklist sem a seção 20 (prova, frescor e selo) → FAIL", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/## 20\. Prova, frescor e selo[\s\S]*$/, "");
   const pasta = montarPasta({ checklist });
   const r = rodarValidador(pasta);
   assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
   assert.match(r.saida, /seção obrigatória ausente — Prova, frescor e selo/);
 });
 
-test("(v5.0) seção 19 sem a linha Ref. 66 → FAIL", () => {
+test("(v5.0) seção 20 sem a linha Ref. 66 → FAIL", () => {
   const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 66[^\n]*\n/, "");
   const pasta = montarPasta({ checklist });
   const r = rodarValidador(pasta);
   assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — Ref\. 66/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — Ref\. 66/);
 });
 
-test("(v5.0) seção 19 sem a linha Ref. 67 → FAIL", () => {
+test("(v5.0) seção 20 sem a linha Ref. 67 → FAIL", () => {
   const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 67[^\n]*\n/, "");
   const pasta = montarPasta({ checklist });
   const r = rodarValidador(pasta);
   assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — Ref\. 67/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — Ref\. 67/);
 });
 
-test("(v5.0) seção 19 sem a linha Ref. 68 → FAIL", () => {
+test("(v5.0) seção 20 sem a linha Ref. 68 → FAIL", () => {
   const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 68[^\n]*\n/, "");
   const pasta = montarPasta({ checklist });
   const r = rodarValidador(pasta);
   assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — Ref\. 68/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — Ref\. 68/);
 });
 
-test("(v5.0) seção 19 sem a linha Ref. 69 → FAIL", () => {
+test("(v5.0) seção 20 sem a linha Ref. 69 → FAIL", () => {
   const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] Ref\. 69[^\n]*\n/, "");
   const pasta = montarPasta({ checklist });
   const r = rodarValidador(pasta);
   assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — Ref\. 69/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — Ref\. 69/);
 });
 
-test("(v5.0) seção 19 sem freshness.cjs, validate-lifecycle.cjs ou validate-seal.cjs → FAIL", () => {
+test("(v5.0) seção 20 sem freshness.cjs, validate-lifecycle.cjs ou validate-seal.cjs → FAIL", () => {
   const semFresh = CHECKLIST_COMPLETO.replace(/`node scripts\/freshness\.cjs[^`]*`/g, "verificação manual de datas");
   let r = rodarValidador(montarPasta({ checklist: semFresh }));
   assert.equal(r.status, 1, r.saida);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — frescor executável/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — frescor executável/);
   const semLife = CHECKLIST_COMPLETO.replace(/`node scripts\/validate-lifecycle\.cjs`/g, "conferência manual");
   r = rodarValidador(montarPasta({ checklist: semLife }));
   assert.equal(r.status, 1, r.saida);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — ciclo de vida executável/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — ciclo de vida executável/);
   const semValidateSeal = CHECKLIST_COMPLETO.replace(/`node scripts\/validate-seal\.cjs`/g, "conferência manual");
   r = rodarValidador(montarPasta({ checklist: semValidateSeal }));
   assert.equal(r.status, 1, r.saida);
-  assert.match(r.saida, /seção 19 sem a linha obrigatória — validador do selo/);
+  assert.match(r.saida, /seção 20 sem a linha obrigatória — validador do selo/);
 });
 
 test("(v5.1) checklist sem a seção da Fonte 9 → FAIL (exit 1)", () => {
@@ -401,4 +421,23 @@ test("reprova seção da Fonte 10 ausente", () => {
   const r = rodarValidador(montarPasta({ checklist }));
   assert.equal(r.status, 1, r.saida);
   assert.match(r.saida, /Fonte 10/);
+});
+
+test("reprova linha da Fonte 15 ausente (F15-18)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] F15-18.*\n/, "");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1);
+  assert.match(r.saida, /Fonte 15 F15-18/);
+});
+test("reprova Fonte 15 com N/A sem justificativa", () => {
+  const checklist = CHECKLIST_COMPLETO.replace("- [x] F15-11 APLICADA", "- [x] F15-11 N/A");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1);
+  assert.match(r.saida, /N\/A sem justificativa/);
+});
+test("reprova seção da Fonte 15 ausente", () => {
+  const checklist = CHECKLIST_COMPLETO.replace("## 16. Fonte 15 — Web Security Review", "## 16. Outra");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1, r.saida);
+  assert.match(r.saida, /Fonte 15/);
 });

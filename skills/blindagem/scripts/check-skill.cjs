@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// check-skill.cjs — regressão da própria skill blindagem (v6.0.0).
+// check-skill.cjs — regressão da própria skill blindagem (v6.1.0).
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
-//  2. as 83 referências numeradas existem no disco e todas estão no index.json;
+//  2. as 85 referências numeradas existem no disco e todas estão no index.json;
 //  3. contagem de arquivos em references/cloudflare-originais/ bate com o declarado no SKILL.md;
-//  4. licenças, NOTICE, índice e MANIFEST das Fontes 5–13 (originais MIT/Apache das Fontes 8–11 e 13 incluídos) e declaração das Fontes 8–14 (Refs. 59–65, 70–72, 74–83) existem e o manifesto bate arquivo a arquivo;
-//  5. o gate traz os 9 itens da Fonte 8, os 10 domínios da Fonte 9 (F9-01 a F9-10), Fonte 10 (F10-01 a F10-06), Fonte 11 (F11-01 a F11-04), Fonte 12 (F12-01 a F12-26), Fonte 13 (F13-01 a F13-08), Fonte 14 (F14-01 a F14-10) e a seção 19 (prova, frescor e selo: Refs. 66–69, freshness.cjs, validate-lifecycle.cjs, validate-seal.cjs);
+//  4. licenças, NOTICE, índice e MANIFEST das Fontes 5–13 (originais MIT/Apache das Fontes 8–11 e 13 incluídos) e declaração das Fontes 8–15 (Refs. 59–65, 70–72, 74–85) existem e o manifesto bate arquivo a arquivo;
+//  5. o gate traz os 9 itens da Fonte 8, os 10 domínios da Fonte 9 (F9-01 a F9-10), Fonte 10 (F10-01 a F10-06), Fonte 11 (F11-01 a F11-04), Fonte 12 (F12-01 a F12-26), Fonte 13 (F13-01 a F13-08), Fonte 14 (F14-01 a F14-10), Fonte 15 (F15-01 a F15-18) e a seção 20 (prova, frescor e selo: Refs. 66–69, freshness.cjs, validate-lifecycle.cjs, validate-seal.cjs);
 //  6. index.json cobre todos os arquivos de templates/, scripts/ e benchmark/, e os artefatos da camada de prova existem;
 //  7. os 2 validadores Cloudflare PASS sobre os templates; retrieval e freshness PASS; as 6 suítes de teste internas PASS (freshness, retrieval, lifecycle, seal, gate, benchmark).
 // Limite declarado: isto prova consistência, formato e testes da skill — não prova que uma
@@ -51,18 +51,18 @@ if (mSkill && retrieval.version !== mSkill[1]) errors.push(`versão divergente: 
 if (mSkill && mChange && mChange[1] !== mSkill[1]) errors.push(`versão divergente: SKILL.md=${mSkill[1]} CHANGELOG=${mChange[1]}`);
 if (errors.length === 0) ok.push(`versão consistente: ${mSkill[1]} (SKILL.md = index.json = retrieval-manifest.json = CHANGELOG.md)`);
 
-// 2. Refs no disco × index.json (01–83)
+// 2. Refs no disco × index.json (01–85)
 const refFiles = fs.readdirSync(path.join(root, 'references')).filter(f => /^\d+-.*\.md$/.test(f)).sort();
 const indexed = new Set((index.references || []).map(r => path.basename(r.file)));
 for (const f of refFiles) if (!indexed.has(f)) errors.push(`referência fora do index.json: references/${f}`);
 for (const f of indexed) if (f.endsWith('.md') && !refFiles.includes(f)) errors.push(`index.json aponta referência inexistente: ${f}`);
 const prefixos = new Set(refFiles.map(f => f.slice(0, 2)));
-for (let n = 1; n <= 83; n++) {
+for (let n = 1; n <= 85; n++) {
   const p = String(n).padStart(2, '0');
   if (!prefixos.has(p)) errors.push(`referência numerada ausente: references/${p}-*.md`);
 }
-if (refFiles.length !== 83) errors.push(`esperadas 83 referências numeradas, encontradas ${refFiles.length}`);
-if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados (01–83), todos no index.json`);
+if (refFiles.length !== 85) errors.push(`esperadas 85 referências numeradas, encontradas ${refFiles.length}`);
+if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados (01–85), todos no index.json`);
 
 // 3. Contagem Cloudflare
 const cfCount = fs.readdirSync(path.join(root, 'references', 'cloudflare-originais')).length;
@@ -145,7 +145,7 @@ for (let item = 1; item <= 9; item++) {
   if (!gate.includes(`Item #${item}`)) errors.push(`gate sem o item #${item} da Fonte 8`);
 }
 if (!errors.some(e => e.includes('Fonte 8'))) ok.push('Fonte 8 declarada no SKILL.md e os 9 itens presentes no gate');
-// Fonte 9 vendorizada completa (v6.0.0): 578 arquivos, 191 skills, licença Apache-2.0
+// Fonte 9 vendorizada completa (v6.1.0): 578 arquivos, 191 skills, licença Apache-2.0
 const fonte9Dir = path.join(root, 'references/seguranca-github-originais/awesome-offensive-security-skills');
 const fonte9Arquivos = fs.existsSync(fonte9Dir) ? listarArquivos(fonte9Dir) : [];
 if (fonte9Arquivos.length !== 578) errors.push(`Fonte 9: awesome-offensive-security-skills/ com ${fonte9Arquivos.length} arquivos, esperado 578`);
@@ -156,7 +156,7 @@ for (let dominio = 1; dominio <= 10; dominio++) {
   if (!gate.includes(codigo)) errors.push(`gate sem o domínio ${codigo} da Fonte 9`);
 }
 if (!errors.some(e => e.startsWith('Fonte 9:') || e.includes('domínio F9'))) ok.push('Fonte 9 completa vendorizada: 578 arquivos, 191 skills, 10 domínios F9-01 a F9-10 presentes no gate');
-// Fontes 10 e 11 vendorizadas completas (v6.0.0); Fonte 12 é síntese+catálogo
+// Fontes 10 e 11 vendorizadas completas (v6.1.0); Fonte 12 é síntese+catálogo
 for (const [nome, dirRel, esperado, skillsEsperadas] of [
   ['Fonte 10', 'references/seguranca-github-originais/claude-bughunter', 478, 87],
   ['Fonte 11', 'references/seguranca-github-originais/supabase-agent-skills', 61, 2],
@@ -167,26 +167,27 @@ for (const [nome, dirRel, esperado, skillsEsperadas] of [
   const skills = arquivos.filter(f => /^skills\/.+\/SKILL\.md$/.test(f)).length;
   if (skills !== skillsEsperadas) errors.push(`${nome}: ${skills} SKILL.md em skills/, esperado ${skillsEsperadas}`);
 }
-for (const [prefixo, total] of [['F10', 6], ['F11', 4], ['F12', 26], ['F13', 8], ['F14', 10]]) {
+for (const [prefixo, total] of [['F10', 6], ['F11', 4], ['F12', 26], ['F13', 8], ['F14', 10], ['F15', 18]]) {
   for (let n = 1; n <= total; n++) {
     const codigo = `${prefixo}-${String(n).padStart(2, '0')}`;
     if (!gate.includes(codigo)) errors.push(`gate sem a linha ${codigo}`);
   }
 }
-if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (478 arquivos, 87 skills) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14 presentes no gate');
-// Fonte 13 vendorizada completa (v6.0.0): 3 arquivos, 1 skill, licença MIT
+if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (478 arquivos, 87 skills) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14/F15 presentes no gate');
+// Fonte 13 vendorizada completa (v6.1.0): 3 arquivos, 1 skill, licença MIT
 const fonte13Dir = path.join(root, 'references/seguranca-github-originais/audit-code-quality');
 const fonte13Arquivos = fs.existsSync(fonte13Dir) ? listarArquivos(fonte13Dir) : [];
 if (fonte13Arquivos.length !== 3) errors.push(`Fonte 13: audit-code-quality/ com ${fonte13Arquivos.length} arquivos, esperado 3`);
 if (!errors.some(e => e.startsWith('Fonte 13:'))) ok.push('Fonte 13 completa vendorizada: 3 arquivos, 1 skill, 8 pontos F13-01 a F13-08 presentes no gate');
 if (!errors.some(e => e.includes('linha F14'))) ok.push('Fonte 14 cânone de livros: 10 livros F14-01 a F14-10 presentes no gate (Refs. 81–83)');
+if (!errors.some(e => e.includes('linha F15'))) ok.push('Fonte 15 Web Security Review (MIT, síntese própria): 18 linhas F15-01 a F15-18 presentes no gate (Refs. 84–85)');
 for (const solto of fs.readdirSync(root).filter(f => /^attack-coverage-detail-.*\.md$/.test(f))) {
   errors.push(`arquivo solto na raiz da skill (deve ficar em references/seguranca-github-originais/anthropic-cybersecurity-skills/): ${solto}`);
 }
 
-// 5. Gate v6.0: seção 19 (prova, frescor e selo) presente com as linhas obrigatórias
+// 5. Gate v6.1: seção 20 (prova, frescor e selo) presente com as linhas obrigatórias
 for (const marcador of [
-  '## 19. Prova, frescor e selo',
+  '## 20. Prova, frescor e selo',
   'Ref. 66',
   'Ref. 67',
   'Ref. 68',
@@ -195,9 +196,9 @@ for (const marcador of [
   'validate-lifecycle.cjs',
   'validate-seal.cjs',
 ]) {
-  if (!gate.includes(marcador)) errors.push(`gate v6.0 sem marcador obrigatório da seção 19: ${marcador}`);
+  if (!gate.includes(marcador)) errors.push(`gate v6.1 sem marcador obrigatório da seção 20: ${marcador}`);
 }
-if (!errors.some(e => e.startsWith('gate v6.0'))) ok.push('gate v6.0: seção 19 presente com Refs. 66–69, freshness.cjs, validate-lifecycle.cjs e validate-seal.cjs');
+if (!errors.some(e => e.startsWith('gate v6.1'))) ok.push('gate v6.1: seção 20 presente com Refs. 66–69, freshness.cjs, validate-lifecycle.cjs e validate-seal.cjs');
 
 // 6. index.json cobre templates/, scripts/ e benchmark/; artefatos da camada de prova existem
 for (const chave of ['templates', 'scripts', 'benchmark', 'data', 'examples']) {

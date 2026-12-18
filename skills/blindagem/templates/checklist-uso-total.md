@@ -12,7 +12,7 @@ Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escr
 - Data e auditor:
 
 ## 0.1 Gatilhos de subida (obrigatório em perfil DIFF; em STANDARD/DEEP, marcar "já é STANDARD")
-A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–12 deste gate preenchidas **para ela**:
+A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–16 deste gate preenchidas **para ela**:
 - [ ] Autenticação / sessão — SIM / NÃO
 - [ ] Pagamento — SIM / NÃO
 - [ ] Dado pessoal / LGPD — SIM / NÃO
@@ -212,10 +212,31 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] F14-10 Pentest em Aplicações Web — Daniel Moreno (3 de 3 seções; capítulos não confirmados, Ref. 83) — APLICADA / N/A: ____
 - [ ] Livro aplicado = checagens dos capítulos pertinentes ao perímetro passadas (Refs. 82–83); técnica ofensiva só com autorização/escopo escritos; achado de UX só vira achado de segurança com caminho de dano mostrado
 
-## 16. Triagens Refs. 24–40 — marcar cada um como TRIAGEM APLICADA ou N/A justificado (não pular em bloco; nível Triagem: fora de AppSec, `confirmed` exige evidência reforçada registrada)
+## 16. Fonte 15 — Web Security Review, Luiz Siqueira (Refs. 84–85; CADA linha APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F15-01 Premissa código de IA não confiável, modos auditoria/PR/correção e ordem detectar→escanear→revisar→classificar→reportar→corrigir (nunca corrigir antes de reportar) — APLICADA / N/A: ____
+- [ ] F15-02 Stack detectada (PHP/Laravel, Node, Python) e sinais de LLM verificados; scanners disponíveis inventariados sem instalar nada — APLICADA / N/A: ____
+- [ ] F15-03 Scanners do ecossistema (SCA, secrets código+histórico, estático) rodados quando existirem/autorizados; ausências declaradas; .env ignorado e nunca commitado — APLICADA / N/A: ____
+- [ ] F15-04 Injection SQL/comando/template por stack, match confirmado no código (grep é triagem) — APLICADA / N/A: ____
+- [ ] F15-05 XSS e saída para o navegador (HTML com dado externo, escape desligado em template) — APLICADA / N/A: ____
+- [ ] F15-06 Autorização, IDOR, mass assignment e multi-tenant — APLICADA / N/A: ____
+- [ ] F15-07 Upload, path traversal, SSRF, CORS/cookies e open redirect — APLICADA / N/A: ____
+- [ ] F15-08 LFI/RFI e inclusão dinâmica de arquivo/módulo/view — APLICADA / N/A: ____
+- [ ] F15-09 CSRF, clickjacking e headers de segurança por framework — APLICADA / N/A: ____
+- [ ] F15-10 Autenticação, JWT, brute force, session fixation/hijacking, comparação em tempo constante e hash de senha — APLICADA / N/A: ____
+- [ ] F15-11 Race condition ler→decidir→gravar em recurso disputado (lock/transação/atômico/idempotência) — APLICADA / N/A: ____
+- [ ] F15-12 Exposição de dados, erros e logs (stack trace, model inteiro, .env/.git servidos, dado em claro) — APLICADA / N/A: ____
+- [ ] F15-13 Dependências e supply chain (lockfile, typosquatting, dependência trivial, cripto caseira, imagem Docker) — APLICADA / N/A: ____
+- [ ] F15-14 LLM/RAG/agentes: saída validada, prompt injection, agência, vazamento RAG/logs, secret no prompt, SSRF via ferramenta e cadeia de arquitetura — APLICADA / N/A: ____
+- [ ] F15-15 Classificação em 4 níveis como triagem; falso positivo fora; não confirmado como a verificar; veredito pela taxonomia-mestra — APLICADA / N/A: ____
+- [ ] F15-16 Relatório antes de corrigir, cada achado com arquivo:linha, exploração e correção proposta — APLICADA / N/A: ____
+- [ ] F15-17 Correção só com OK, um por vez, causa e não sintoma, teste negativo, secret rotacionado primeiro, nunca desabilitar proteção — APLICADA / N/A: ____
+- [ ] F15-18 Mapa de cobertura de pentest web sem classe sem destino, checklist rápido de fechamento e adaptação ao time registrada — APLICADA / N/A: ____
+- [ ] Nenhum comando da Fonte 15 executado sozinho; scanner só quando já existia e estava autorizado; nada instalado sem perguntar
+
+## 17. Triagens Refs. 24–40 — marcar cada um como TRIAGEM APLICADA ou N/A justificado (não pular em bloco; nível Triagem: fora de AppSec, `confirmed` exige evidência reforçada registrada)
 - [ ] 24 SOC/detecção · [ ] 25 Threat hunting/intel · [ ] 26 DFIR · [ ] 27 Malware segura · [ ] 28 Rede · [ ] 29 Cloud AWS/Azure/GCP · [ ] 30 Containers/Kubernetes · [ ] 31 IAM/AD · [ ] 32 Endpoint/ransomware · [ ] 33 Gestão de vulnerabilidades · [ ] 34 Pentest autorizado · [ ] 35 Cripto/PKI/TLS · [ ] 36 Mobile MASVS · [ ] 37 OT/ICS · [ ] 38 Phishing/e-mail/BEC · [ ] 39 Governança/compliance · [ ] 40 IA/LLM a fundo
 
-## 17. Fechamento (sem isto, não entrega)
+## 18. Fechamento (sem isto, não entrega)
 - [ ] Todo `confirmed` tem: fronteira, traço, resultado concreto, severidade pela taxonomia-mestra, confiança e crosswalk Ref. 21
 - [ ] Todo `needs_validation` tem: fato exato que falta + plano seguro (sem severidade)
 - [ ] Todo `rejected` tem o motivo da refutação
@@ -225,23 +246,23 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Nenhum segredo exposto no relatório; vazamento confirmado = rotação/revogação recomendada
 - [ ] Nunca afirmar "completamente seguro / anti qualquer ataque": registrar risco residual
 
-## 18. Fechamento por perfil (preencher só o bloco do perfil declarado)
+## 19. Fechamento por perfil (preencher só o bloco do perfil declarado)
 
-### 18-DIFF (perfil DIFF)
+### 19-DIFF (perfil DIFF)
 - [ ] Primeira página do relatório traz a frase obrigatória: "Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto."
-- [ ] As 14 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto e Fonte 14 livro a livro) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
+- [ ] As 15 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto, Fonte 14 livro a livro e Fonte 15 linha a linha) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
 - [ ] Os 2 validadores rodados sobre os registros **da mudança** — saída colada no relatório:
 - [ ] Nenhum uso de "COMPLETA", "blindado", "seguro" ou nota/scorecard **do projeto** no relatório (scorecard, se houver, é só da mudança e diz isso)
 - [ ] Superfícies fora do perímetro listadas como **não auditadas** no relatório
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
-### 18-STANDARD / 18-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–18 deste gate preenchidas por completo para o projeto inteiro
+### 19-STANDARD / 18-DEEP (perfis STANDARD e DEEP)
+- [ ] Seções 1–19 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
 
-## 19. Prova, frescor e selo (v5.0.0 — obrigatória em qualquer perfil)
+## 20. Prova, frescor e selo (v5.0.0 — obrigatória em qualquer perfil)
 - [ ] Ref. 66 cânone lido e aplicado às lentes escolhidas — APLICADA (obra/lente → decisão que mudou) ou N/A: registrar a justificativa ligada a evidência do perímetro
 - [ ] Ref. 67 estado da arte 2026 conferido e `node scripts/freshness.cjs` rodado — saída resumida colada no relatório (nenhuma âncora `vencido` sem releitura da fonte primária registrada):
 - [ ] Ref. 68 prova e ciclo de vida: evidências nomeadas com SHA-256; `node scripts/validate-lifecycle.cjs <pasta-da-auditoria>` rodado quando houver `achados-lifecycle.json` — saída colada no relatório:

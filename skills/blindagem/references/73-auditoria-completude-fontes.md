@@ -80,7 +80,7 @@ Continua coerente: cânone (66) e frescor (67) escolhem lentes e prazos, não cr
 | 11 Supabase oficial | `supabase/agent-skills` (MIT) | `c9be0e931b7930f7d02126d04774d904c381e7d7` | 60 | 60 | **Completo inerte**, 2 renomeações declaradas (`AGENTS/CLAUDE-original-supabase.md`) |
 | 12 Agentes/skills/MCP | NVIDIA/SkillSpector (645), Cisco skill-scanner (815), Cisco mcp-scanner (495), Apache-2.0 | pinados na Ref. 77 | 1.955 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**: scanner executável não entra como ferramenta ativa; sem chave, sem dependência, sem envio a provedor |
 
-Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..26). Camada de prova Refs. 66–69 segue coerente, agora na seção 19 do gate (Fonte 13 na seção 14, Fonte 14 na seção 15).
+Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..26). Camada de prova Refs. 66–69 segue coerente, agora na seção 20 do gate (Fonte 13 na seção 14, Fonte 14 na seção 15, Fonte 15 na seção 16).
 
 ### Conferência × upstream atual (2026-12-18, somente leitura)
 
@@ -112,3 +112,16 @@ Livro não é vendorizado: direito autoral impede cópia, e o pedido foi conceit
 | Pentest em Aplicações Web (Daniel Moreno) | Página Novatec: 3 seções e temas | 3 de 3 seções | Capítulos NÃO CONFIRMADOS em fonte pública |
 
 Total: 10 de 10 livros; nenhuma exceção além das declaradas acima. Completar F14-02/F14-10 capítulo a capítulo exige sumário oficial da editora ou exemplar físico — não foi inventado.
+
+### Fonte 15 — Web Security Review, Luiz Siqueira (síntese completa, sem cópia)
+
+Skill `security-review` (MIT © 2026 Luiz Siqueira), pacote `@luizsiqueira/skills` 1.9.0, commit `719a9bb2d6e2c24412aea6e5137d472dadc4e2d8` (2026-08-28), página https://luizsiqueira.com.br/skills/security-review/ lida em 2026-12-18. Original com 2 arquivos de texto (`SKILL.md` 17.243 bytes + `checklist.md` 13.712 bytes), sem scripts nem dependências. O `checklist.md` estava acessível legitimamente no repositório público e foi incorporado item a item na síntese (Ref. 85 §A procedimento + §B as 17 seções do checklist). Entrou como síntese própria completa (Refs. 84–85), sem cópia vendorizada: nenhuma exceção de acesso ou de licença; nada de terceiro executa. Alcançada: item 15 da lista ordenada + seção 16 do gate (F15-01 a F15-18).
+
+### Conferência Snyk Studio Recipes × Claude Code OWASP (2026-12-18, somente leitura)
+
+| Repo | Pin incorporado | HEAD atual | Mudou? | Na Blindagem antes → depois |
+|---|---|---|---|---|
+| `snyk/studio-recipes` (Apache-2.0) | `3752dd05a462184dcce44af3c247f287b41e35de` | o mesmo `3752dd05…` (2026-10-20) | Não | 4 → 4 arquivos (LICENSE, README, skill `snyk-fix` README+SKILL; tamanhos e hashes de blob conferem com o upstream) |
+| `agamm/claude-code-owasp` (MIT) | `1ae29cb22518560e3625d77f2ae64f61647d9201` | o mesmo `1ae29cb2…` (2026-11-03) | Não | 11 → 11 arquivos (LICENSE, README, SKILL + 8 referências) |
+
+Nada faltava da skill nem das referências nos dois casos; nenhum arquivo novo entrou. Exclusões que continuam, com motivo: no Snyk, todo o resto do repositório fora da pasta da skill `snyk-fix` (`mcp/`, `installer/`, `plugins/`, `scripts/`, `guardrail_directives/`, demais skills/comandos e `AGENTS.md`/`CLAUDE.md` de auto-carregamento) — fora do item #3 da Fonte 8 e com superfície executável/MCP que a Blindagem não ativa. No OWASP, `CLAUDE.md` da raiz (auto-carregamento), `evals/` (19 arquivos), `scripts/test-graders.mjs` (executável) e `.claude-plugin/` (marketplace) — nenhum é conteúdo da skill. Divergência conhecida e mantida: o `owasp-report.md` local é a versão atualizada pelo mantenedor (11.937 bytes, com as 4 refs `owasp-*-detail.md` próprias) no lugar do original upstream de 44.577 bytes; os outros 6 arquivos conferem exatos por hash de blob. Não foi sobrescrito nesta conferência.

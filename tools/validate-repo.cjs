@@ -28,7 +28,7 @@ const refsDir = path.join(root, 'skills/blindagem/references');
 if (fs.existsSync(refsDir)) {
   const refs = fs.readdirSync(refsDir).filter((name) => /^\d{2}-.*\.md$/.test(name));
   const numbers = new Set(refs.map((name) => Number(name.slice(0, 2))));
-  for (let i = 1; i <= 73; i += 1) {
+  for (let i = 1; i <= 85; i += 1) {
     if (!numbers.has(i)) errors.push(`referência numerada ausente: ${String(i).padStart(2, '0')}`);
   }
 }
@@ -103,4 +103,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log('PASS: validate-repo — estrutura, frontmatter, 83 referências, JSON, links e higiene pública conferidos.');
+console.log('PASS: validate-repo — estrutura, frontmatter, 85 referências, JSON, links e higiene pública conferidos.');

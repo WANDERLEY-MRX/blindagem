@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.1.0 — 2026-12-18
+- Fonte 15: Web Security Review de Luiz Siqueira (MIT), síntese própria item a item do procedimento e do checklist (Refs. 84–85, gate seção 16 F15-01 a F15-18). USO TOTAL com 15 fontes, 85 referências, gate com 20 seções.
+- Conferência Fonte 8: HEAD de `snyk/studio-recipes` e `agamm/claude-code-owasp` é o pin já incorporado; nada mudou e nada faltava da skill/referências; exclusões declaradas seguem (Ref. 59).
+- Landing, README e site-data sincronizados para 15 fontes/85 refs/v6.1.0, mantendo estilo, elementos e animações.
+
 ## 6.0.0 — 2026-12-18
 - Fontes 10 (Claude-BugHunter completo inerte), 11 (Supabase oficial completo inerte), 12 (agentes/skills/MCP, síntese+catálogo), 13 (auditoria de qualidade de código, completa inerte, 8 pontos) e 14 (cânone de 10 livros aplicados livro a livro, conceito/regra por capítulo). USO TOTAL com 14 fontes, 83 referências, gate com 19 seções.
 
