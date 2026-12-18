@@ -36,7 +36,7 @@ const data = {
   repositoryUrl: 'https://github.com/WANDERLEY-MRX/blindagem',
   landingUrl: 'https://wanderley-mrx.github.io/blindagem/',
   installCommand: 'npx skills add WANDERLEY-MRX/blindagem --skill blindagem',
-  sources: 8,
+  sources: 14,
   references: refs,
   freshnessAnchors: anchors,
   templates: countFiles('skills/blindagem/templates'),

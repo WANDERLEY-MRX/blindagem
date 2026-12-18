@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -29,11 +29,14 @@
         "references/68-selo-prova-executavel-ciclo-de-vida.md",
         "references/69-sandbox-execucao-segura-receita.md"
       ],
-      "gate": "seções 1–5, 10–13 do checklist-uso-total.md; cada ref marcada APLICADA ou N/A justificado"
+      "gate": "seções 1–5, 10–14 do checklist-uso-total.md; cada ref marcada APLICADA ou N/A justificado"
     },
     {
       "id": "nextjs-react",
-      "quando": ["projeto Next.js/React/TypeScript", "Server Actions, Route Handlers, Auth.js, Prisma, Stripe"],
+      "quando": [
+        "projeto Next.js/React/TypeScript",
+        "Server Actions, Route Handlers, Auth.js, Prisma, Stripe"
+      ],
       "carregar": [
         "references/06-nextjs-stack-e-versoes.md",
         "references/07-nextjs-linguagem-padroes.md",
@@ -49,7 +52,14 @@
     },
     {
       "id": "vite-estatico",
-      "quando": ["Vite", "React SPA", "site estático", "landing page", "Vercel", "Lovable"],
+      "quando": [
+        "Vite",
+        "React SPA",
+        "site estático",
+        "landing page",
+        "Vercel",
+        "Lovable"
+      ],
       "carregar": [
         "references/16-vite-react-spa-vercel.md",
         "references/04-landing-page-estatica.md",
@@ -59,7 +69,13 @@
     },
     {
       "id": "supabase",
-      "quando": ["Supabase", "RLS", "Storage", "Edge Functions", "BaaS"],
+      "quando": [
+        "Supabase",
+        "RLS",
+        "Storage",
+        "Edge Functions",
+        "BaaS"
+      ],
       "carregar": [
         "references/17-supabase-a-fundo.md",
         "references/56-autorizacao-por-objeto-user-a-user-b.md",
@@ -69,7 +85,13 @@
     },
     {
       "id": "serverless-neon",
-      "quando": ["backend serverless", "Vercel Functions/Edge", "Postgres", "Neon", "serverless + banco"],
+      "quando": [
+        "backend serverless",
+        "Vercel Functions/Edge",
+        "Postgres",
+        "Neon",
+        "serverless + banco"
+      ],
       "carregar": [
         "references/41-backend-serverless-postgres-neon.md",
         "references/16-vite-react-spa-vercel.md",
@@ -117,11 +139,21 @@
         "references/39-governanca-compliance.md",
         "references/40-ia-llm-a-fundo.md"
       ],
-      "gate": "seção 10 do gate (cada triagem marcada; nunca pular em bloco)"
+      "gate": "seção 11 do gate (cada triagem marcada; nunca pular em bloco)"
     },
     {
       "id": "fonte5-trailofbits",
-      "quando": ["gates técnicas da Fonte 5", "SAST", "falso positivo", "revisão diferencial", "supply chain", "CVSS v4.0", "defaults/sharp edges", "GitHub Actions com IA", "correção provada"],
+      "quando": [
+        "gates técnicas da Fonte 5",
+        "SAST",
+        "falso positivo",
+        "revisão diferencial",
+        "supply chain",
+        "CVSS v4.0",
+        "defaults/sharp edges",
+        "GitHub Actions com IA",
+        "correção provada"
+      ],
       "carregar": [
         "references/42-trailofbits-indice-e-metodo.md",
         "references/43-sast-semgrep-codeql-sarif.md",
@@ -137,7 +169,15 @@
     },
     {
       "id": "fonte6-revisao",
-      "quando": ["revisão de código/PR/arquitetura", "vibe coding", "threat model", "CI/CD", "segredo em serialização/log", "IDOR/BOLA", "SCA com reachability"],
+      "quando": [
+        "revisão de código/PR/arquitetura",
+        "vibe coding",
+        "threat model",
+        "CI/CD",
+        "segredo em serialização/log",
+        "IDOR/BOLA",
+        "SCA com reachability"
+      ],
       "carregar": [
         "references/51-revisao-codigo-pr-alta-confianca.md",
         "references/52-vibe-coding-9-areas.md",
@@ -151,7 +191,13 @@
     },
     {
       "id": "vibe-coding-ia",
-      "quando": ["código gerado por IA", "vibe coding", "prompt injection", "agentes/MCP", "OWASP LLM/Agentic"],
+      "quando": [
+        "código gerado por IA",
+        "vibe coding",
+        "prompt injection",
+        "agentes/MCP",
+        "OWASP LLM/Agentic"
+      ],
       "carregar": [
         "references/52-vibe-coding-9-areas.md",
         "references/40-ia-llm-a-fundo.md",
@@ -161,13 +207,20 @@
     },
     {
       "id": "fonte7-catalogo",
-      "quando": ["classe não coberta pelas Refs. 01–57 e 59–65", "segundo procedimento útil para a classe"],
-      "carregar": ["references/58-catalogo-818-skills-roteamento.md"],
+      "quando": [
+        "classe não coberta pelas Refs. 01–57 e 59–65",
+        "segundo procedimento útil para a classe"
+      ],
+      "carregar": [
+        "references/58-catalogo-818-skills-roteamento.md"
+      ],
       "gate": "seção 8 do gate"
     },
     {
       "id": "fonte8-snyk",
-      "quando": ["todo scan: status item a item dos 9 itens da Fonte 8"],
+      "quando": [
+        "todo scan: status item a item dos 9 itens da Fonte 8"
+      ],
       "carregar": [
         "references/59-snyk-top9-indice-e-status.md",
         "references/60-correcao-validada-estilo-snyk-fix.md",
@@ -181,7 +234,12 @@
     },
     {
       "id": "owasp-asvs-ia",
-      "quando": ["todo scan com código: lente OWASP Top 10:2025/ASVS 5.0.0", "OWASP LLM 2026", "OWASP Agentic 2026", "armadilha por linguagem"],
+      "quando": [
+        "todo scan com código: lente OWASP Top 10:2025/ASVS 5.0.0",
+        "OWASP LLM 2026",
+        "OWASP Agentic 2026",
+        "armadilha por linguagem"
+      ],
       "carregar": [
         "references/62-owasp-asvs-ia-agentiva-linguagens.md",
         "references/21-frameworks-crosswalk.md",
@@ -191,7 +249,13 @@
     },
     {
       "id": "correcao-autorizada",
-      "quando": ["modo correção", "correção em lote", "re-scan", "reversão de patch", "plano de correção"],
+      "quando": [
+        "modo correção",
+        "correção em lote",
+        "re-scan",
+        "reversão de patch",
+        "plano de correção"
+      ],
       "carregar": [
         "references/60-correcao-validada-estilo-snyk-fix.md",
         "references/50-correcao-provada-regressao-e-testes.md",
@@ -201,23 +265,35 @@
         "templates/plano-correcao.md",
         "templates/achados-lifecycle.json"
       ],
-      "gate": "seção 9 item #3; seção 13 (ciclo de vida/selo se afirmado)"
+      "gate": "seção 9 item #3; seção 19 (ciclo de vida/selo se afirmado)"
     },
     {
       "id": "pentest-autorizado",
-      "quando": ["pentest autorizado", "bug bounty", "CTF", "lab", "red team com escopo escrito"],
+      "quando": [
+        "pentest autorizado",
+        "bug bounty",
+        "CTF",
+        "lab",
+        "red team com escopo escrito"
+      ],
       "carregar": [
         "references/61-pentest-autorizado-secskills.md",
         "references/64-seclists-bug-bounty-ctf-roteamento.md",
         "references/34-pentest-metodologia.md",
         "references/69-sandbox-execucao-segura-receita.md",
-        "templates/autorizacao-escopo.md"
+        "templates/autorizacao-escopo.md",
+        "references/70-fonte9-indice-e-status.md",
+        "references/71-fonte9-metodo-ofensivo-autorizado.md",
+        "references/72-fonte9-roteamento-por-classe.md"
       ],
-      "gate": "seções 9 (itens #4/#8) e 13"
+      "gate": "seções 9 (itens #4/#8), 10 (Fonte 9) e 14"
     },
     {
       "id": "aprendizado",
-      "quando": ["pedido de aprender/treinar segurança", "trilha de estudo (sem veredito)"],
+      "quando": [
+        "pedido de aprender/treinar segurança",
+        "trilha de estudo (sem veredito)"
+      ],
       "carregar": [
         "references/63-trilha-de-aprendizado-seguranca.md",
         "references/66-canon-livros-autores-red-blue-team.md"
@@ -226,7 +302,14 @@
     },
     {
       "id": "arquitetura-compliance-iam",
-      "quando": ["threat model", "mudança de arquitetura", "compliance", "IAM/identidade", "risco residual", "defesa em profundidade"],
+      "quando": [
+        "threat model",
+        "mudança de arquitetura",
+        "compliance",
+        "IAM/identidade",
+        "risco residual",
+        "defesa em profundidade"
+      ],
       "carregar": [
         "references/65-threat-model-compliance-iam-defesa-profundidade.md",
         "references/53-threat-modeling-arquitetura.md",
@@ -237,7 +320,12 @@
     },
     {
       "id": "incidente-lgpd",
-      "quando": ["vazamento/comprometimento real", "incidente com dado pessoal", "comunicação à ANPD", "resumo executivo e redação/retenção"],
+      "quando": [
+        "vazamento/comprometimento real",
+        "incidente com dado pessoal",
+        "comunicação à ANPD",
+        "resumo executivo e redação/retenção"
+      ],
       "carregar": [
         "references/23-resposta-a-incidentes.md",
         "references/18-lgpd.md",
@@ -245,11 +333,17 @@
         "templates/resumo-executivo.md",
         "templates/redacao-retencao.md"
       ],
-      "gate": "seção 5 (Ref. 23/18) e seção 11"
+      "gate": "seção 5 (Ref. 23/18) e seção 12"
     },
     {
       "id": "prova-selo-frescor",
-      "quando": ["fechamento de auditoria STANDARD/DEEP", "afirmar selo/selado", "âncoras e prazos regulatórios", "ciclo de vida de achados", "entrega executiva"],
+      "quando": [
+        "fechamento de auditoria STANDARD/DEEP",
+        "afirmar selo/selado",
+        "âncoras e prazos regulatórios",
+        "ciclo de vida de achados",
+        "entrega executiva"
+      ],
       "carregar": [
         "references/66-canon-livros-autores-red-blue-team.md",
         "references/67-estado-da-arte-2026-e-frescor.md",
@@ -265,11 +359,15 @@
         "templates/plano-correcao.md",
         "templates/redacao-retencao.md"
       ],
-      "gate": "seção 13 do gate; gate formal + selo só com validate-seal.cjs PASS"
+      "gate": "seção 19 do gate; gate formal + selo só com validate-seal.cjs PASS"
     },
     {
       "id": "execucao-sandbox",
-      "quando": ["executar build/teste/servidor/fuzzer/binário do alvo", "sandbox", "validação que exige execução"],
+      "quando": [
+        "executar build/teste/servidor/fuzzer/binário do alvo",
+        "sandbox",
+        "validação que exige execução"
+      ],
       "carregar": [
         "references/69-sandbox-execucao-segura-receita.md",
         "templates/autorizacao-escopo.md",
@@ -277,11 +375,15 @@
         "templates/sandbox/docker-compose.yml"
       ],
       "optional": [],
-      "gate": "seção 13 (Ref. 69); sem sandbox completo, needs_validation"
+      "gate": "seção 19 (Ref. 69); sem sandbox completo, needs_validation"
     },
     {
       "id": "benchmark-calibracao",
-      "quando": ["medir a qualidade de uma auditoria", "calibrar a skill", "benchmark cego com alvos sintéticos"],
+      "quando": [
+        "medir a qualidade de uma auditoria",
+        "calibrar a skill",
+        "benchmark cego com alvos sintéticos"
+      ],
       "carregar": [
         "references/22-benchmark-e-cobertura.md",
         "references/68-selo-prova-executavel-ciclo-de-vida.md",
@@ -292,13 +394,103 @@
     },
     {
       "id": "retrieval-roteamento",
-      "quando": ["descobrir qual referência/script/template carregar", "validar o manifesto de recuperação da skill"],
+      "quando": [
+        "descobrir qual referência/script/template carregar",
+        "validar o manifesto de recuperação da skill"
+      ],
       "carregar": [
         "index.json",
         "retrieval-manifest.json",
         "scripts/validate-retrieval.cjs"
       ],
       "gate": "validate-retrieval.cjs na release (check-skill.cjs); não substitui o gate da auditoria"
+    },
+    {
+      "id": "fonte9-ofensiva",
+      "quando": [
+        "classe ofensiva por superficie: web/API, cloud, AD, rede, mobile, LLM/agente, red team, forense",
+        "bug hunting autorizado, pentest autorizado, AI red teaming"
+      ],
+      "carregar": [
+        "references/70-fonte9-indice-e-status.md",
+        "references/71-fonte9-metodo-ofensivo-autorizado.md",
+        "references/72-fonte9-roteamento-por-classe.md",
+        "references/34-pentest-metodologia.md",
+        "references/61-pentest-autorizado-secskills.md",
+        "references/64-seclists-bug-bounty-ctf-roteamento.md",
+        "references/73-auditoria-completude-fontes.md"
+      ],
+      "gate": "seção 10 do gate (dominios F9-01 a F9-10 um a um; operacao so com escopo escrito)"
+    },
+    {
+      "id": "fonte10-bughunter",
+      "quando": [
+        "bug hunting autorizado, classe hunt, relatorio de vulnerabilidade"
+      ],
+      "carregar": [
+        "references/74-fonte10-indice-e-status.md",
+        "references/75-fonte10-metodo-bughunter.md"
+      ],
+      "gate": "seção 11 (F10-01 a F10-06)"
+    },
+    {
+      "id": "fonte11-supabase",
+      "quando": [
+        "Supabase, RLS, Auth, Storage, Edge Functions, Postgres"
+      ],
+      "carregar": [
+        "references/76-fonte11-supabase-oficial.md",
+        "references/17-supabase-a-fundo.md"
+      ],
+      "gate": "seção 12 (F11-01 a F11-04)"
+    },
+    {
+      "id": "fonte12-agentes-mcp",
+      "quando": [
+        "auditar skill de terceiro, servidor MCP, agente de IA, tool poisoning"
+      ],
+      "carregar": [
+        "references/77-fonte12-agentes-skills-mcp.md",
+        "references/78-fonte12-catalogo-de-checagens.md"
+      ],
+      "gate": "seção 13 (F12-01 a F12-26)"
+    },
+    {
+      "id": "fonte13-qualidade-codigo",
+      "quando": [
+        "auditoria de qualidade de codigo",
+        "god component, codigo morto, logica duplicada, arquivo gigante",
+        "projeto feito com IA dificil de manter"
+      ],
+      "carregar": [
+        "references/79-fonte13-indice-e-status.md",
+        "references/80-fonte13-auditoria-qualidade-codigo.md"
+      ],
+      "gate": "seção 14 (F13-01 a F13-08); severidade de qualidade separada da de seguranca"
+    },
+    {
+      "id": "fonte14-livros",
+      "quando": [
+        "canone de livros",
+        "conceito de livro aplicado",
+        "friccao e erro humano",
+        "Manual do Hacker",
+        "Black Hat Python",
+        "Web Application Hacker's Handbook",
+        "Nao Me Faca Pensar",
+        "Design do Dia a Dia",
+        "Sprint",
+        "Mitnick",
+        "Erickson",
+        "Pentest em Aplicacoes Web",
+        "IA na ciberseguranca"
+      ],
+      "gate": "seção 15 (F14-01 a F14-10); livro a livro, APLICADA ou N/A justificado",
+      "carregar": [
+        "references/81-fonte14-livros-indice-e-status.md",
+        "references/82-fonte14-livros-seguranca.md",
+        "references/83-fonte14-livros-ux-e-pentest.md"
+      ]
     }
   ]
 }

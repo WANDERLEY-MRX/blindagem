@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v5.0 (gate obrigatório; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0)
+# Checklist USO TOTAL — blindagem v5.1 (gate obrigatório; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas **da seção do seu perfil** e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
@@ -12,7 +12,7 @@ Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escr
 - Data e auditor:
 
 ## 0.1 Gatilhos de subida (obrigatório em perfil DIFF; em STANDARD/DEEP, marcar "já é STANDARD")
-A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–11 deste gate preenchidas **para ela**:
+A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–12 deste gate preenchidas **para ela**:
 - [ ] Autenticação / sessão — SIM / NÃO
 - [ ] Pagamento — SIM / NÃO
 - [ ] Dado pessoal / LGPD — SIM / NÃO
@@ -115,7 +115,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Originais seletivos em `references/seguranca-github-originais/` consultados; scripts/actions/agentes não executados
 
 ## 8. Fonte 7 — catálogo de 818 skills (Ref. 58)
-- [ ] `index.json` consultado para classe não coberta pelas Refs. 01–57 e 59–65 — APLICADA (registrar skill/classe/o que foi aplicado) ou N/A: nenhuma classe fora das Refs. 01–57 e 59–65 neste perímetro
+- [ ] `index.json` consultado para classe não coberta pelas Refs. 01–57, 59–65 e 70–72 — APLICADA (registrar skill/classe/o que foi aplicado) ou N/A: nenhuma classe fora das Refs. 01–57, 59–65 e 70–72 neste perímetro
 - [ ] Nenhuma importação em bloco; nenhuma skill ofensiva/dual-use usada fora de pentest autorizado (Ref. 34)
 
 ## 9. Fonte 8 — Top 9 da Snyk (Refs. 59–65; CADA item APLICADA ou N/A justificado, em qualquer perfil)
@@ -130,10 +130,92 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Item #9 Agentic Framework / threat model, compliance e IAM (Ref. 65) — APLICADA (fronteiras/ativos e risco residual) ou N/A: sem mudança de arquitetura, identidade ou compliance neste perímetro
 - [ ] Nenhum corpus de payload/wordlist/web-shell incorporado ou colado; nenhum MCP/conta/script de terceiro instalado ou executado
 
-## 10. Triagens Refs. 24–40 — marcar cada um como TRIAGEM APLICADA ou N/A justificado (não pular em bloco; nível Triagem: fora de AppSec, `confirmed` exige evidência reforçada registrada)
+## 10. Fonte 9 — segurança ofensiva (Refs. 70–72; CADA domínio APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F9-01 bug-hunting (90 skills) — APLICADA (skill/classe consultada e hipótese provada/refutada no código) ou N/A: sem superfície web/API neste perímetro
+- [ ] F9-02 penetration-testing (40 skills) — APLICADA (superfície e skill consultada) ou N/A: sem infraestrutura/cloud/rede/AD/mobile/wireless neste perímetro
+- [ ] F9-03 ai-red-teaming (25 skills) — APLICADA (superfície LLM/agente/ML e skill consultada) ou N/A: sem LLM, agente, RAG, MCP ou ML no produto auditado
+- [ ] F9-04 red-teaming (21 skills) — APLICADA (operação autorizada com escopo escrito, técnica e limpeza registradas) ou N/A: sem operação ofensiva autorizada neste perímetro
+- [ ] F9-05 incident-response (10 skills) — APLICADA (incidente/forense/detecção e skill consultada) ou N/A: sem incidente nem forense neste perímetro
+- [ ] F9-06 exploit-development (1 skill) — APLICADA (alvo nativo autorizado) ou N/A: sem binário nativo no escopo autorizado
+- [ ] F9-07 forensics-ir (1 skill) — APLICADA (análise de memória autorizada) ou N/A: sem análise de memória neste perímetro
+- [ ] F9-08 malware-analysis (1 skill) — APLICADA (arquivo suspeito, análise estática primeiro) ou N/A: sem arquivo suspeito neste perímetro
+- [ ] F9-09 osint (1 skill) — APLICADA (reconhecimento autorizado da superfície pública do próprio alvo) ou N/A: sem reconhecimento externo autorizado neste perímetro
+- [ ] F9-10 reconnaissance (1 skill) — APLICADA (reconhecimento autorizado registrado) ou N/A: sem reconhecimento externo autorizado neste perímetro
+- [ ] Modo declarado (Ref. 71): lente defensiva sobre o código ou operação com escopo escrito — registrar qual; nenhum script/instalador/workflow da Fonte 9 executado; nenhum corpus de payload/wordlist/web-shell incorporado ou colado
+
+
+## 11. Fonte 10 — Claude-BugHunter (Refs. 74–75; CADA grupo APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F10-01 Skills hunt-* por classe (58) — APLICADA / N/A: ____
+- [ ] F10-02 Metodologia, triagem, relatório e evidência — APLICADA / N/A: ____
+- [ ] F10-03 Enterprise/identidade/infraestrutura — APLICADA / N/A: ____
+- [ ] F10-04 Red-team, mobile, web3 e OSINT — APLICADA / N/A: ____
+- [ ] F10-05 Comandos e fluxo de engajamento (17) — APLICADA / N/A: ____
+- [ ] F10-06 Padrões de relatórios divulgados e cadeias — APLICADA / N/A: ____
+- [ ] Modo declarado (lente defensiva / operação com escopo escrito): ____; nenhum script/Burp MCP/payload da Fonte 10 executado
+
+## 12. Fonte 11 — Supabase oficial (Ref. 76; CADA linha APLICADA ou N/A justificado)
+- [ ] F11-01 Skill supabase (plataforma/Auth/Storage/Functions) — APLICADA / N/A: ____
+- [ ] F11-02 Postgres: schema, índices e consultas — APLICADA / N/A: ____
+- [ ] F11-03 Postgres: RLS, privilégios e performance de política — APLICADA / N/A: ____
+- [ ] F11-04 Postgres: conexões, pooling, locks e monitoramento — APLICADA / N/A: ____
+
+## 13. Fonte 12 — agentes, skills e MCP (Refs. 77–78; CADA linha APLICADA ou N/A justificado)
+- [ ] F12-01 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-02 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-03 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-04 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-05 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-06 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-07 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-08 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-09 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-10 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-11 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-12 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-13 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-14 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-15 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-16 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-17 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-18 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-19 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-20 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-21 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-22 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-23 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-24 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-25 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] F12-26 Linha do catálogo Ref. 78 — APLICADA / N/A: ____
+- [ ] Nenhum scanner de terceiro executado, nenhuma chave usada, nada enviado a provedor pela Fonte 12
+
+## 14. Fonte 13 — auditoria de qualidade de código (Refs. 79–80; CADA ponto APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F13-01 Tamanho de arquivo (>300 linhas listado; >500 destacado; exceções registradas) — APLICADA / N/A: ____
+- [ ] F13-02 God components (UI + dados + regra no mesmo arquivo) — APLICADA / N/A: ____
+- [ ] F13-03 Lógica duplicada (API/validação/utilitário repetido; divergência entre cópias) — APLICADA / N/A: ____
+- [ ] F13-04 Nomeação e estrutura (consistência, estrutura legível, nome que não mente) — APLICADA / N/A: ____
+- [ ] F13-05 Separação de responsabilidades (UI × acesso a dados × lógica de negócio) — APLICADA / N/A: ____
+- [ ] F13-06 Código morto (comentado, import não usado, nunca chamado, inalcançável — morte provada) — APLICADA / N/A: ____
+- [ ] F13-07 Complexidade de função (>5 ramos, aninhamento 4+, ternário aninhado) — APLICADA / N/A: ____
+- [ ] F13-08 Valores hardcoded (segredo/config/número mágico separados por classe) — APLICADA / N/A: ____
+- [ ] Relatório da Fonte 13 em seção própria, severidade de qualidade CRITICAL/HIGH/OK separada da taxonomia de segurança; cruzamento só vira achado de segurança com fronteira e dano provados; auditoria não modificou código
+
+## 15. Fonte 14 — cânone de livros aplicados (Refs. 81–83; CADA livro APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F14-01 Manual do Hacker — Pruteanu (13 de 13 capítulos, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-02 A Revolução da IA na Cibersegurança — Diógenes Augusto Junior (12 de 12 temas públicos; capítulos não confirmados, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-03 Black Hat Python, 2ª ed. — Seitz e Arnold (11 de 11 capítulos, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-04 Hacking: A Arte da Exploração — Erickson (8 de 8 capítulos, Ref. 82; frescor 2008 declarado) — APLICADA / N/A: ____
+- [ ] F14-05 A Arte da Invisibilidade — Mitnick com Vamosi (introdução + 16 de 16 capítulos, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-06 The Web Application Hacker's Handbook, 2ª ed. — Stuttard e Pinto (21 de 21 capítulos, Ref. 82; frescor 2011 + PortSwigger Academy/OWASP atuais) — APLICADA / N/A: ____
+- [ ] F14-07 Não Me Faça Pensar — Krug (13 de 13 capítulos, Ref. 83; lente de confiança/fricção) — APLICADA / N/A: ____
+- [ ] F14-08 O Design do Dia a Dia — Norman (7 de 7 capítulos, Ref. 83; lente de erro humano) — APLICADA / N/A: ____
+- [ ] F14-09 Sprint — Knapp com Zeratsky e Kowitz (7 de 7 partes, Ref. 83; validação do fluxo seguro com usuários) — APLICADA / N/A: ____
+- [ ] F14-10 Pentest em Aplicações Web — Daniel Moreno (3 de 3 seções; capítulos não confirmados, Ref. 83) — APLICADA / N/A: ____
+- [ ] Livro aplicado = checagens dos capítulos pertinentes ao perímetro passadas (Refs. 82–83); técnica ofensiva só com autorização/escopo escritos; achado de UX só vira achado de segurança com caminho de dano mostrado
+
+## 16. Triagens Refs. 24–40 — marcar cada um como TRIAGEM APLICADA ou N/A justificado (não pular em bloco; nível Triagem: fora de AppSec, `confirmed` exige evidência reforçada registrada)
 - [ ] 24 SOC/detecção · [ ] 25 Threat hunting/intel · [ ] 26 DFIR · [ ] 27 Malware segura · [ ] 28 Rede · [ ] 29 Cloud AWS/Azure/GCP · [ ] 30 Containers/Kubernetes · [ ] 31 IAM/AD · [ ] 32 Endpoint/ransomware · [ ] 33 Gestão de vulnerabilidades · [ ] 34 Pentest autorizado · [ ] 35 Cripto/PKI/TLS · [ ] 36 Mobile MASVS · [ ] 37 OT/ICS · [ ] 38 Phishing/e-mail/BEC · [ ] 39 Governança/compliance · [ ] 40 IA/LLM a fundo
 
-## 11. Fechamento (sem isto, não entrega)
+## 17. Fechamento (sem isto, não entrega)
 - [ ] Todo `confirmed` tem: fronteira, traço, resultado concreto, severidade pela taxonomia-mestra, confiança e crosswalk Ref. 21
 - [ ] Todo `needs_validation` tem: fato exato que falta + plano seguro (sem severidade)
 - [ ] Todo `rejected` tem o motivo da refutação
@@ -143,23 +225,23 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Nenhum segredo exposto no relatório; vazamento confirmado = rotação/revogação recomendada
 - [ ] Nunca afirmar "completamente seguro / anti qualquer ataque": registrar risco residual
 
-## 12. Fechamento por perfil (preencher só o bloco do perfil declarado)
+## 18. Fechamento por perfil (preencher só o bloco do perfil declarado)
 
-### 12-DIFF (perfil DIFF)
+### 18-DIFF (perfil DIFF)
 - [ ] Primeira página do relatório traz a frase obrigatória: "Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto."
-- [ ] As 8 fontes foram passadas (incl. os 9 itens da Fonte 8, um a um) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
+- [ ] As 14 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto e Fonte 14 livro a livro) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
 - [ ] Os 2 validadores rodados sobre os registros **da mudança** — saída colada no relatório:
 - [ ] Nenhum uso de "COMPLETA", "blindado", "seguro" ou nota/scorecard **do projeto** no relatório (scorecard, se houver, é só da mudança e diz isso)
 - [ ] Superfícies fora do perímetro listadas como **não auditadas** no relatório
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
-### 12-STANDARD / 12-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–11 deste gate preenchidas por completo para o projeto inteiro
+### 18-STANDARD / 18-DEEP (perfis STANDARD e DEEP)
+- [ ] Seções 1–18 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
 
-## 13. Prova, frescor e selo (v5.0.0 — obrigatória em qualquer perfil)
+## 19. Prova, frescor e selo (v5.0.0 — obrigatória em qualquer perfil)
 - [ ] Ref. 66 cânone lido e aplicado às lentes escolhidas — APLICADA (obra/lente → decisão que mudou) ou N/A: registrar a justificativa ligada a evidência do perímetro
 - [ ] Ref. 67 estado da arte 2026 conferido e `node scripts/freshness.cjs` rodado — saída resumida colada no relatório (nenhuma âncora `vencido` sem releitura da fonte primária registrada):
 - [ ] Ref. 68 prova e ciclo de vida: evidências nomeadas com SHA-256; `node scripts/validate-lifecycle.cjs <pasta-da-auditoria>` rodado quando houver `achados-lifecycle.json` — saída colada no relatório:
