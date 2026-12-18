@@ -1,3 +1,6 @@
+/* Google Sans Flex + Google Sans Code (OFL 1.1, ver assets/fonts/OFL-*.txt), subset latin */
+@font-face{font-family:"Google Sans Flex";src:url("assets/fonts/google-sans-flex.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Google Sans Code";src:url("assets/fonts/google-sans-code.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
   --bg:#0d1117; --bg-deep:#010409; --ink:#e6edf3; --muted:#9198a1;
   --blue:#2f81f7; --blue-2:#1f6feb; --blue-soft:#79b8ff; --navy:#000c20; --navy-2:#0a1f44;
@@ -6,19 +9,19 @@
   --accent-text:#79b8ff; --tint-blue:rgba(47,129,247,.16); --tint-gray:rgba(145,152,161,.16);
   --shadow-card:0 12px 24px -16px rgba(1,4,9,.7);
   --shadow-deep:0 32px 64px -32px rgba(1,4,9,.85),0 12px 24px -16px rgba(1,4,9,.7);
-  --font:"SF Pro Rounded","Nunito","Quicksand",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font:"Google Sans Flex",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Google Sans Code",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--font);font-optical-sizing:auto;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--blue-2);color:#fff}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 .skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:var(--blue-2);color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600;transition:top .25s}
 .skip-link:focus{top:16px}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.05;font-weight:700}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .section-title{font-size:clamp(36px,3.1vw,58px);text-align:center;line-height:1.08}
 .section-subtitle{text-align:center;color:var(--muted);font-size:20px;margin-top:16px}
 .section-subtitle a{color:var(--accent-text);font-weight:600}
@@ -298,7 +301,7 @@ h1,h2,h3{letter-spacing:-.03em;line-height:1.05;font-weight:700}
 .faq-grid{width:min(1330px,100%);margin:52px auto 0;background:var(--card);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-card);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
 .faq-grid article{padding:38px 42px}
 .faq-grid article:nth-child(odd){border-right:1px solid var(--border)}
-.faq-grid article:nth-child(-n+6){border-bottom:1px solid var(--border)}
+.faq-grid article:nth-child(-n+4){border-bottom:1px solid var(--border)}
 .faq-grid h3{font-size:21px;font-weight:600;line-height:1.25}
 .faq-grid p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--muted)}
 

@@ -19,18 +19,18 @@ colors:
   white: "#ffffff"
 typography:
   display:
-    fontFamily: "SF Pro Rounded, Nunito, Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Google Sans Flex, ui-sans-serif, system-ui, sans-serif"
     fontSize: "92px"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "SF Pro Rounded, Nunito, Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Google Sans Flex, ui-sans-serif, system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.55
   mono:
-    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontFamily: "Google Sans Code, ui-monospace, Menlo, Consolas, monospace"
     fontSize: "14.5px"
 rounded:
   xs: "8px"
@@ -93,7 +93,7 @@ Cards raio 24–28px, botões e comandos 14px, pílulas 999px, header flutuante 
 
 ## Components
 
-Caixa de comando escura com `$`, comando mono e copiar embutido; abas segmentadas com indicador deslizante (hero e instalação); grade de fontes com hairlines e aba sobreposta; 4 cards de recurso alternados com mockups inclinados; exemplo com conector em Y e painéis de rolagem interna com play/pause; FAQ aberto em grade 2×4; CTA final scrubbed pela rolagem com blob azul e título saindo do blur; rodapé preto com wordmark gigante em cor sólida com máscara de fade.
+Caixa de comando escura com `$`, comando mono e copiar embutido; abas segmentadas com indicador deslizante (hero e instalação); grade de fontes com hairlines e aba sobreposta; 4 cards de recurso alternados com mockups inclinados; exemplo com conector em Y e painéis de rolagem interna com play/pause; FAQ aberto em grade 2×3; CTA final scrubbed pela rolagem com blob azul e título saindo do blur; rodapé preto com wordmark gigante em cor sólida com máscara de fade.
 
 ## Do's and Don'ts
 
