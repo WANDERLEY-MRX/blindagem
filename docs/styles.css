@@ -259,6 +259,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .install-tabs button{min-height:44px;position:relative;z-index:1;border:0;background:transparent;color:var(--muted);font-size:16px;font-weight:600;padding:11px 26px;border-radius:999px;white-space:nowrap;transition:color .25s}
 .install-tabs button[aria-selected="true"]{color:var(--on-light)}
 .install-tabs button:hover{color:var(--light)}
+.install-tabs button[aria-selected="true"]:hover{color:var(--on-light)}
 .install-tabs .tab-indicator{background:var(--light);box-shadow:0 8px 20px -12px rgba(1,4,9,.45)}
 .install-phrase{margin:30px 0 22px;font-size:19px;color:var(--muted)}
 .command-full{width:100%}
