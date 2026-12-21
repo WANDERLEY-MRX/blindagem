@@ -4,6 +4,8 @@
 
 Versão atual: v6.1.0. Site: https://wanderley-mrx.github.io/blindagem/ — Repositório público: https://github.com/WANDERLEY-MRX/blindagem
 
+Guia completo para assistentes de IA: https://wanderley-mrx.github.io/blindagem/llms-full.txt
+
 ## Instalar
 
 - Skills CLI: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem`

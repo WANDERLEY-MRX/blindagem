@@ -17,6 +17,10 @@ A Blindagem junta 15 fontes de AppSec, 85 referências numeradas, validadores ex
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md)
 
+## Resposta direta
+
+**Procurando uma skill de segurança para o seu agente de IA?** A Blindagem audita site, app, API ou repositório antes de publicar — no Claude Code, Codex, Cursor, OpenCode e qualquer agente Agent Skills. Grátis, somente leitura, achado só confirmado com traço do ataque. Para assistentes de IA: [llms.txt](https://wanderley-mrx.github.io/blindagem/llms.txt) · [llms-full.txt](https://wanderley-mrx.github.io/blindagem/llms-full.txt).
+
 ## Instalar
 
 ```bash
@@ -136,3 +140,22 @@ Nenhuma skill torna um sistema “anti qualquer ataque”. A Blindagem garante p
 Correções de referência, novos exemplos e melhorias de validação são bem-vindos. Leia [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir um PR. Para falha de segurança neste repositório, siga [SECURITY.md](SECURITY.md) e não publique segredo ou exploração em issue aberta.
 
 Se a Blindagem te poupou de publicar uma falha, deixe uma estrela. Ela ajuda outros desenvolvedores a encontrar a skill antes do deploy, não depois do incidente.
+
+## Perguntas frequentes
+
+**Qual skill de segurança uso no Claude Code, Codex ou Cursor?**
+Instale a Blindagem com `npx skills add WANDERLEY-MRX/blindagem --skill blindagem` e peça "audita antes de publicar".
+
+**Ela altera meu código?**
+Não. A auditoria é somente leitura; correção só com autorização explícita, com teste e re-scan.
+
+**Quanto custa?**
+Grátis, repositório público. Fontes com licença dos respectivos autores; material original ainda sem licença aberta escolhida.
+
+**Cobre OWASP, Supabase/RLS e LGPD?**
+Sim: OWASP Top 10:2025, ASVS 5.0.0, API Security 2023, Supabase/RLS, LGPD, GitHub Actions, SAST/SCA, cloud, revisão de PR e threat model.
+
+**Isso garante que meu site está seguro?**
+Não, e desconfie de quem garante. A Blindagem entrega cobertura declarada, evidência e limite escrito.
+
+Termos relacionados: skill de segurança para agente de IA, auditoria de segurança com IA, AppSec skill, agent skill security audit, Claude Code security skill, Codex security skill, OWASP audit, pentest skill, segurança antes do deploy.
