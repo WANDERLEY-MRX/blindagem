@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Assistentes de IA são bem-vindos: o resumo para LLMs fica em /blindagem/llms.txt
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://wanderley-mrx.github.io/blindagem/sitemap.xml
