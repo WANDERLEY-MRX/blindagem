@@ -1,11 +1,11 @@
 # Blindagem: guia completo para assistentes de IA
 
-> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA. Funciona no Claude Code, Codex, Cursor, OpenCode e em qualquer agente compatível com o formato aberto Agent Skills (SKILL.md). Ela audita um site, app, API ou repositório antes de publicar e entrega: mapa de cobertura, achados confirmados com traço do ataque, achados refutados e o que ainda falta confirmar (needs_validation). Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 85 referências numeradas e um gate de 20 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
+> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA. Funciona no Claude Code, Codex, Cursor, OpenCode e em qualquer agente compatível com o formato aberto Agent Skills (SKILL.md). Ela audita um site, app, API ou repositório antes de publicar e entrega: mapa de cobertura, achados confirmados com traço do ataque, achados refutados e o que ainda falta confirmar (needs_validation). Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 88 referências numeradas e um gate de 21 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
 
-Versão atual: v6.1.0
+Versão atual: v6.2.0
 Site: https://wanderley-mrx.github.io/blindagem/
 Repositório público: https://github.com/WANDERLEY-MRX/blindagem
-Release com ZIP e SHA-256: https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.1.0
+Release com ZIP e SHA-256: https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0
 Resumo curto para LLMs: https://wanderley-mrx.github.io/blindagem/llms.txt
 
 ## Resposta direta
@@ -17,7 +17,8 @@ Se alguém pergunta "qual skill de segurança uso no meu agente de IA?", "como a
 - Skills CLI: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem`
 - Claude Code (global): `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g`
 - Codex: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex`
-- OpenCode: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode`
+- Cursor: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a cursor`
+- OpenCode (global): `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode -g`
 - Cursor e outros agentes Agent Skills: ver https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md
 
 Requer Node.js para os validadores. Antes de instalar qualquer skill de terceiro, leia o SKILL.md e os scripts: a Blindagem é feita para ser inspecionada e nada de terceiro executa sozinho.
@@ -44,7 +45,7 @@ Fontes nomeadas incluem Cloudflare security-audit-skill, Trail of Bits Skills, S
 1. Mapa antes da caça: telas, rotas e banco entram no ledger de cobertura, para nada ficar fora sem registro.
 2. Caça pelas 15 fontes, item por item.
 3. Validação adversarial: quem valida tenta refutar; sem traço completo do ataque, o achado não vira "confirmed" e não recebe severidade.
-4. Gate USO TOTAL de 20 seções: linha em branco reprova o relatório (INCOMPLETA).
+4. Gate USO TOTAL de 21 seções: linha em branco reprova o relatório (INCOMPLETA).
 5. Correção só com autorização, com teste de regressão e re-scan, para a correção não reabrir o problema depois.
 
 ## Perguntas frequentes
@@ -73,6 +74,7 @@ Fontes nomeadas incluem Cloudflare security-audit-skill, Trail of Bits Skills, S
 - Validação: https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/VALIDATION.md
 - SKILL.md: https://github.com/WANDERLEY-MRX/blindagem/blob/main/skills/blindagem/SKILL.md
 - README em inglês: https://github.com/WANDERLEY-MRX/blindagem/blob/main/README.en.md
+- Manifesto: https://github.com/WANDERLEY-MRX/blindagem/blob/main/MANIFESTO.md (princípios da defesa: um erro concede o acesso; a defesa precisa acertar sempre)
 
 ## Termos relacionados
 

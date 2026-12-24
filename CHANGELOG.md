@@ -2,6 +2,14 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.2.0 (2026-12-24)
+
+- A regra vem antes do achado: cada achado nasce de uma regra escrita, e o que não quebra regra nenhuma não vira alarme no seu relatório.
+- Prova executável quando dá para executar: em vez de só descrever o ataque, a auditoria mostra a prova rodando, e você confere com os próprios olhos.
+- Os princípios da defesa escritos em um lugar só, no [manifesto](MANIFESTO.md): por que um erro concede o acesso e por que a defesa precisa acertar sempre.
+- Benchmark maior, com 5 alvos sintéticos: a skill mede os próprios acertos e erros em mais casos, e o limite dela fica mais fácil de enxergar.
+- Cobertura conferível: 15 fontes, 88 referências, gate de 21 seções. Item em branco reprova a auditoria, então "completa" quer dizer cada parte marcada.
+
 ## 6.1.0 (2026-12-18)
 
 - Sua stack entra na mira pelo nome: a revisão web de Luiz Siqueira vira caça às falhas típicas de PHP/Laravel, Node, Python e LLM/RAG, com checklist no gate.

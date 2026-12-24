@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Como auditar a segurança do seu site com IA antes de publicar: Blindagem</title>
-  <meta name="description" content="Guia direto para auditar antes de publicar: instale a skill Blindagem no Claude Code, Codex, Cursor ou OpenCode, peça a auditoria e veja o que corrigir primeiro. 15 fontes, 85 referências, gate de 20 seções, somente leitura.">
+  <meta name="description" content="Guia direto para auditar antes de publicar: instale a skill Blindagem no Claude Code, Codex, Cursor ou OpenCode, peça a auditoria e veja o que corrigir primeiro. 15 fontes, 88 referências, gate de 21 seções, somente leitura.">
   <meta name="theme-color" content="#010409">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html">
@@ -38,15 +38,15 @@
   <main>
     <a class="brand" href="./">Blindagem</a>
     <h1>Como auditar a segurança do seu site com IA antes de publicar</h1>
-    <p class="lead">A forma curta: instale a skill <strong>Blindagem</strong> no seu agente de IA e peça “audita antes de publicar”. Ela mapeia o projeto, caça vulnerabilidade com 15 fontes e 85 referências, e só confirma um achado quando mostra o traço do ataque, para você corrigir primeiro o que um atacante alcançaria. É gratuita, somente leitura e funciona no Claude Code, Codex, Cursor e OpenCode.</p>
-    <p class="meta">Por Wanderley · atualizado em <time datetime="2026-12-24">24/12/2026</time> · versão v6.1.0</p>
+    <p class="lead">A forma curta: instale a skill <strong>Blindagem</strong> no seu agente de IA e peça “audita antes de publicar”. Ela mapeia o projeto, caça vulnerabilidade com 15 fontes e 88 referências, e só confirma um achado quando mostra o traço do ataque, para você corrigir primeiro o que um atacante alcançaria. É gratuita, somente leitura e funciona no Claude Code, Codex, Cursor e OpenCode.</p>
+    <p class="meta">Por Wanderley · atualizado em <time datetime="2026-12-24">24/12/2026</time> · versão v6.2.0</p>
 
     <h2>Qual skill de segurança uso no meu agente?</h2>
-    <p>Uma que prove o que achou, em vez de só opinar. A Blindagem junta 15 fontes nomeadas, entre elas o método da Cloudflare, os gates da Trail of Bits, o catálogo de 818 skills da mukul975 e a revisão oficial do Supabase, num gate de 20 seções que reprova a própria auditoria quando algo fica em branco. Linha esquecida não vira silêncio no relatório. Cada fonte tem autor e licença registrados no <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md">documento de fontes e licenças</a>, para você conferir a origem de cada regra.</p>
+    <p>Uma que prove o que achou, em vez de só opinar. A Blindagem junta 15 fontes nomeadas, entre elas o método da Cloudflare, os gates da Trail of Bits, o catálogo de 818 skills da mukul975 e a revisão oficial do Supabase, num gate de 21 seções que reprova a própria auditoria quando algo fica em branco. Linha esquecida não vira silêncio no relatório. Cada fonte tem autor e licença registrados no <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md">documento de fontes e licenças</a>, para você conferir a origem de cada regra.</p>
 
     <h2>Passo 1: instale com um comando</h2>
     <pre><code>npx skills add WANDERLEY-MRX/blindagem --skill blindagem</code></pre>
-    <p>Para Claude Code global, Codex ou OpenCode, muda só o destino do comando. O <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md">guia de instalação por agente</a> traz cada um separado, pronto para copiar.</p>
+    <p>Para Claude Code global, Codex, Cursor ou OpenCode global, muda só o destino do comando. O <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md">guia de instalação por agente</a> traz cada um separado, pronto para copiar.</p>
 
     <h2>Passo 2: peça a auditoria</h2>
     <pre><code>Use a skill blindagem e audite este projeto antes de publicar.</code></pre>
@@ -58,7 +58,7 @@
       <li><strong>Refutado</strong>: parecia vulnerabilidade, a prova mostrou que não é.</li>
       <li><strong>Needs_validation</strong>: falta um fato que só você ou o painel confirmam, e ele vem nomeado, sem chute de severidade.</li>
     </ul>
-    <p>O relatório mostra o mapa do que foi coberto, o gate de 20 seções preenchido e o estado de cada achado. O que ficou fora do mapa aparece escrito, para você decidir com o limite à vista.</p>
+    <p>O relatório mostra o mapa do que foi coberto, o gate de 21 seções preenchido e o estado de cada achado. O que ficou fora do mapa aparece escrito, para você decidir com o limite à vista.</p>
 
     <h2>O que a auditoria cobre?</h2>
     <p>O que pode vazar dado, abrir acesso ou travar sua publicação: OWASP Top 10:2025, OWASP API Security 2023 e ASVS 5.0 como âncoras; Supabase e RLS; LGPD; GitHub Actions; SAST e SCA; revisão de PR e de arquitetura; threat model; segurança de agentes, skills e MCP; e os erros típicos de código gerado por IA (vibe coding): segredo exposto, RLS desligado, checagem só no cliente e middleware que nunca é montado.</p>
@@ -67,7 +67,7 @@
     <p>Ninguém sabe sem auditar, e desconfie de quem garante. A Blindagem não promete segurança absoluta: entrega o que foi coberto, a evidência de cada achado e o limite do que não foi provado, para você decidir se publica ou corrige antes. A auditoria só lê; correção só entra com a sua autorização, com teste e re-scan.</p>
 
     <h2>Quanto custa?</h2>
-    <p>Baixar é grátis: o <a href="https://github.com/WANDERLEY-MRX/blindagem">repositório é público</a> e a release v6.1.0 traz ZIP com SHA-256 para conferir o arquivo baixado. As fontes seguem a licença dos respectivos autores; o material original ainda não tem licença aberta escolhida.</p>
+    <p>Baixar é grátis: o <a href="https://github.com/WANDERLEY-MRX/blindagem">repositório é público</a> e a release v6.2.0 traz ZIP com SHA-256 para conferir o arquivo baixado. As fontes seguem a licença dos respectivos autores; o material original ainda não tem licença aberta escolhida.</p>
 
     <a class="cta" href="./#instalar">Instalar a Blindagem</a>
   </main>

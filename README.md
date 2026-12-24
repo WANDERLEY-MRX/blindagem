@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Versão 6.1.0" src="https://img.shields.io/badge/vers%C3%A3o-6.1.0-0a1f44?style=for-the-badge">
+  <img alt="Versão 6.2.0" src="https://img.shields.io/badge/vers%C3%A3o-6.2.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -13,9 +13,9 @@
 
 **Você vai publicar. Antes, descubra que falha um atacante usaria, com prova do caminho do ataque.**
 
-A Blindagem é uma skill de auditoria de segurança para agentes de IA: 15 fontes de AppSec, 85 referências numeradas e um gate de 20 seções que reprova a própria auditoria se algo ficar em branco. Você recebe o que foi coberto, o que foi provado e o que falta verificar. Somente leitura: seu código só muda com a sua autorização.
+A Blindagem é uma skill de auditoria de segurança para agentes de IA: 15 fontes de AppSec, 88 referências numeradas e um gate de 21 seções que reprova a própria auditoria se algo ficar em branco. Você recebe o que foi coberto, o que foi provado e o que falta verificar. Somente leitura: seu código só muda com a sua autorização.
 
-[Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md)
+[Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md)
 
 ## Resposta direta
 
@@ -67,6 +67,8 @@ Sem recorte no pedido, vale o perfil **STANDARD**: o projeto inteiro passa pelas
 - **Alarme falso não trava seu deploy.** Quem valida tenta refutar o achado. Sem traço completo do ataque, ele não vira `confirmed` nem recebe severidade.
 - **O que falta checar tem nome.** O não provado vira `needs_validation`, com o fato que falta. Nada some num "parece seguro".
 - **Sem pular etapa.** Fontes, triagens e prova são marcadas item por item no gate. Linha em branco reprova a auditoria.
+- **A regra vem antes do achado.** Cada achado nasce de uma regra escrita e, quando dá para executar, de prova executável. Sem regra quebrada e sem prova, não vira alarme.
+- **A skill mede os próprios erros.** Um benchmark com 5 alvos sintéticos mostra onde ela acerta e onde erra, para você não confiar no escuro.
 - **Selo só com revisão independente,** evidências com SHA-256 e zero `critical` ou `high` confirmado em aberto.
 - **Regra velha não passa por atual:** 27 âncoras com versão, fonte primária e prazo de revisão.
 - **Correção só com a sua autorização:** patch pequeno, teste de regressão e nova varredura até `corrigido_validado`.
@@ -87,7 +89,7 @@ Pedido
   -> reconhecimento e mapa de cobertura
   -> caça pelas 15 fontes
   -> validação adversarial de cada achado
-  -> gate USO TOTAL de 20 seções
+  -> gate USO TOTAL de 21 seções
   -> relatório com o que foi provado e o que falta provar
 ```
 

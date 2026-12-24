@@ -2,7 +2,7 @@
   'use strict';
   const data = window.BLINDAGEM_DATA || {};
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const version = data.version ? `v${data.version}` : 'v6.1.0';
+  const version = data.version ? `v${data.version}` : 'v6.2.0';
 
   /* título do hero palavra a palavra */
   const h1 = document.querySelector('.hero h1');

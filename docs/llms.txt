@@ -1,8 +1,8 @@
 # Blindagem
 
-> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA: Claude Code, Codex, Cursor, OpenCode e qualquer agente compatível com Agent Skills. Ela audita um projeto antes de publicar e entrega mapa de cobertura, achados testados com traço do ataque, o que foi refutado e o que ainda falta confirmar. Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 85 referências numeradas e um gate de 20 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
+> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA: Claude Code, Codex, Cursor, OpenCode e qualquer agente compatível com Agent Skills. Ela audita um projeto antes de publicar e entrega mapa de cobertura, achados testados com traço do ataque, o que foi refutado e o que ainda falta confirmar. Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 88 referências numeradas e um gate de 21 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
 
-Versão atual: v6.1.0. Site: https://wanderley-mrx.github.io/blindagem/. Repositório público: https://github.com/WANDERLEY-MRX/blindagem
+Versão atual: v6.2.0. Site: https://wanderley-mrx.github.io/blindagem/. Repositório público: https://github.com/WANDERLEY-MRX/blindagem
 
 Guia completo para assistentes de IA: https://wanderley-mrx.github.io/blindagem/llms-full.txt
 
@@ -11,8 +11,9 @@ Guia completo para assistentes de IA: https://wanderley-mrx.github.io/blindagem/
 - Skills CLI: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem`
 - Claude Code (global): `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g`
 - Codex: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex`
-- OpenCode: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode`
-- ZIP da release com SHA-256: https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.1.0
+- Cursor: `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a cursor`
+- OpenCode (global): `npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode -g`
+- ZIP da release com SHA-256: https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0
 
 Depois de instalar, peça ao agente: "audita antes de publicar" (ou "blindagem", "auditoria de segurança", "está seguro?").
 
@@ -36,6 +37,7 @@ Depois de instalar, peça ao agente: "audita antes de publicar" (ou "blindagem",
 - [Validação](https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/VALIDATION.md): como skill, site e release são conferidos para nunca divergirem.
 - [SKILL.md](https://github.com/WANDERLEY-MRX/blindagem/blob/main/skills/blindagem/SKILL.md): a skill em si, fonte única do produto.
 - [README em inglês](https://github.com/WANDERLEY-MRX/blindagem/blob/main/README.en.md): English overview.
+- [Manifesto](https://github.com/WANDERLEY-MRX/blindagem/blob/main/MANIFESTO.md): os princípios da defesa em prosa curta. Um erro concede o acesso; a defesa precisa acertar sempre.
 
 ## Fatos rápidos
 

@@ -1,6 +1,6 @@
 # NOTICE
 
-Blindagem, versão 6.1.0, mantida por Wanderley.
+Blindagem, versão 6.2.0, mantida por Wanderley.
 
 Este produto inclui síntese original em português e material de terceiros atribuído nas pastas de referências. O que você pode reutilizar, e em quais termos, está nos avisos completos:
 

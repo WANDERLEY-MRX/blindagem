@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Pessoas que constroem sites e apps com agentes de IA (Claude Code, Codex, OpenCode e similares) e precisam saber, antes de publicar, o que está exposto, o que foi provado e o que falta confirmar.
+Pessoas que constroem sites e apps com agentes de IA (Claude Code, Codex, Cursor, OpenCode e similares) e precisam saber, antes de publicar, o que está exposto, o que foi provado e o que falta confirmar.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ A Blindagem é uma skill de auditoria de segurança e de código para agentes de
 
 ## Positioning
 
-Quinze fontes incorporadas item a item (85 referências), gate formal com 20 seções que pode reprovar a própria auditoria, selo verificável e validadores que rodam de verdade. Skill, README, landing e release sincronizados, com CI reprovando incoerência: a página mostra o número que a skill instalada carrega.
+Quinze fontes incorporadas item a item (88 referências), gate formal com 21 seções que pode reprovar a própria auditoria, selo verificável e validadores que rodam de verdade. Skill, README, landing e release sincronizados, com CI reprovando incoerência: a página mostra o número que a skill instalada carrega.
 
 ## Operating Context
 

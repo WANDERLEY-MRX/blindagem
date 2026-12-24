@@ -15,6 +15,7 @@ Informe a fonte primária, edição/data e licença de qualquer material novo.
 Cole a saída de:
 
 ```bash
+node tools/sync-site.cjs --check
 node tools/validate-repo.cjs
 node skills/blindagem/scripts/check-skill.cjs
 ```

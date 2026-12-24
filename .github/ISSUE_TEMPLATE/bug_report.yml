@@ -14,7 +14,7 @@ body:
     id: agente
     attributes:
       label: Agente e sistema operacional
-      placeholder: Claude Code / Codex / OpenCode, Windows/macOS/Linux
+      placeholder: Claude Code / Codex / Cursor / OpenCode, Windows/macOS/Linux
     validations:
       required: true
   - type: textarea
