@@ -1,5 +1,7 @@
 # Validação
 
+Rode estes comandos para saber se a cópia que você tem está íntegra e coerente antes de confiar numa auditoria feita com ela.
+
 ## Comandos
 
 ```bash
@@ -11,12 +13,12 @@ node skills/blindagem/scripts/freshness.cjs --fail-on-vencido
 
 ## O que cada comando prova
 
-`sync-site.cjs --check` confere se landing, README, CITATION e index da raiz continuam coerentes com a versão e as contagens da skill.
+`sync-site.cjs --check` confere se landing, README, CITATION e index da raiz continuam coerentes com a versão e as contagens da skill. Se falhar, algum número da página não é o número da skill instalada.
 
 `validate-repo.cjs` confere a estrutura pública, o frontmatter da skill, as 85 referências, JSONs da raiz, links relativos da documentação e padrões óbvios de segredo ou caminho local no material próprio.
 
-`check-skill.cjs` confere versão, índice, manifestos SHA-256, contagem dos originais, templates, benchmark, matriz de frescor e testes internos.
+`check-skill.cjs` confere versão, índice, manifestos SHA-256, contagem dos originais, templates, benchmark, matriz de frescor e testes internos. Se passar, a pasta instalada é a pasta publicada.
 
-`freshness.cjs` classifica as 27 âncoras como `atual`, `revisar` ou `vencido`. Âncora vencida exige releitura da fonte primária antes de publicar uma edição nova.
+`freshness.cjs` classifica as 27 âncoras como `atual`, `revisar` ou `vencido`. Âncora vencida exige releitura da fonte primária antes de publicar uma edição nova, para a auditoria não cobrar uma regra que já mudou.
 
-Nenhum desses comandos prova que um projeto auditado está seguro. Eles provam consistência, integridade e frescor declarado da skill.
+Nenhum desses comandos prova que um projeto auditado está seguro. Eles provam consistência, integridade e frescor declarado da skill. O veredito sobre o seu projeto vem da auditoria, com evidência e limite escrito.

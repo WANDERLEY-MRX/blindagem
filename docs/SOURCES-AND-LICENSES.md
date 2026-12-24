@@ -1,6 +1,8 @@
 # Fontes e licenças
 
-A Blindagem é uma obra de síntese em português com material de terceiros incorporado de forma atribuída. Não existe uma licença única cobrindo o repositório inteiro.
+Use esta página para decidir o que você pode reutilizar e o que precisa de permissão. A Blindagem é uma obra de síntese em português com material de terceiros incorporado de forma atribuída. Não existe uma licença única cobrindo o repositório inteiro: cada fonte segue a licença dela, na tabela abaixo.
+
+Material de terceiro aqui é referência para leitura: não executa sozinho. Quem roda na sua máquina são os scripts da própria skill, que você pode inspecionar antes.
 
 | Fonte | Licença | Onde conferir |
 |---|---|---|
@@ -14,14 +16,14 @@ A Blindagem é uma obra de síntese em português com material de terceiros inco
 | Snyk Studio Recipes | Apache-2.0 | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
 | SecSkills | MIT | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
 | Claude Code OWASP | MIT | `skills/blindagem/references/seguranca-github-originais/NOTICE.md` |
-| `akashrpatil/awesome-offensive-security-skills` (Fonte 9, completa e inerte) | Apache-2.0 | `skills/blindagem/references/seguranca-github-originais/awesome-offensive-security-skills/LICENSE` |
-| `elementalsouls/Claude-BugHunter` (Fonte 10, completa e inerte) | MIT (código) + CC BY 4.0 (conteúdo) | `skills/blindagem/references/seguranca-github-originais/claude-bughunter/` |
-| `supabase/agent-skills` (Fonte 11, completa e inerte) | MIT | `skills/blindagem/references/seguranca-github-originais/supabase-agent-skills/` |
-| NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Fonte 12) | Apache-2.0 | síntese + catálogo, Refs. 77–78 |
-| `vulk-corp/audit-code-quality` (Fonte 13, completa e inerte) | MIT | `skills/blindagem/references/seguranca-github-originais/audit-code-quality/LICENSE` |
-| 10 livros do cânone aplicado (Fonte 14) | © dos respectivos autores/editoras; nenhum texto copiado, só síntese própria | Refs. 81–83 |
-| `security-review` Web Security Review, Luiz Siqueira (Fonte 15) | MIT; síntese própria item a item, sem cópia vendorizada | Refs. 84–85 |
+| `akashrpatil/awesome-offensive-security-skills` (Fonte 9) | Apache-2.0 | `skills/blindagem/references/seguranca-github-originais/awesome-offensive-security-skills/LICENSE` |
+| `elementalsouls/Claude-BugHunter` (Fonte 10) | MIT (código) + CC BY 4.0 (conteúdo) | `skills/blindagem/references/seguranca-github-originais/claude-bughunter/` |
+| `supabase/agent-skills` (Fonte 11) | MIT | `skills/blindagem/references/seguranca-github-originais/supabase-agent-skills/` |
+| NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Fonte 12) | Apache-2.0 | síntese + catálogo, Refs. 77 a 78 |
+| `vulk-corp/audit-code-quality` (Fonte 13) | MIT | `skills/blindagem/references/seguranca-github-originais/audit-code-quality/LICENSE` |
+| 10 livros do cânone aplicado (Fonte 14) | © dos respectivos autores/editoras; nenhum texto copiado, só síntese própria | Refs. 81 a 83 |
+| `security-review` Web Security Review, Luiz Siqueira (Fonte 15) | MIT; síntese própria item a item, sem cópia vendorizada | Refs. 84 a 85 |
 
-Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir os originais vendorizados. A auditoria de completude de todas as fontes, com faltantes e exclusões justificadas, está em `skills/blindagem/references/73-auditoria-completude-fontes.md`.
+Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir que os originais vendorizados são os que foram registrados. A auditoria de completude de todas as fontes, com faltantes e exclusões justificadas, está em `skills/blindagem/references/73-auditoria-completude-fontes.md`.
 
-O material original da Blindagem é © Wanderley e não recebe uma licença pública adicional nesta página. Não presuma permissão para redistribuir a síntese fora dos termos aplicáveis e das licenças das fontes individuais.
+O material original da Blindagem é © Wanderley, sem licença aberta escolhida. Na prática: você pode usar a skill e reutilizar cada fonte nos termos da licença dela, mas não presuma permissão para redistribuir a síntese original fora dos termos aplicáveis. Para isso, peça autorização ao mantenedor.

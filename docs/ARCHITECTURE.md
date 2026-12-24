@@ -1,11 +1,11 @@
 # Arquitetura
 
-A Blindagem separa instrução, referência, prova e apresentação. Isso permite ao agente carregar o método sem transformar o repositório inteiro em prompt.
+Cada camada pega um tipo de erro que as outras deixam passar. Separar instrução, referência, prova e apresentação também evita transformar o repositório inteiro em prompt.
 
 ```text
 skills/blindagem/
 ├── SKILL.md                    # regras-mestras e protocolo USO TOTAL
-├── references/01-78            # método, stack, gates, triagens e prova
+├── references/01-85            # método, stack, gates, triagens e prova
 ├── references/*-originais/     # fontes de terceiro atribuídas e inertes
 ├── templates/                  # gate, ledger, findings, selo e sandbox
 ├── scripts/                    # validadores executáveis e testes
@@ -15,17 +15,17 @@ skills/blindagem/
 
 ## Camadas
 
-1. **Método:** reconhecimento, ledger, caça por cobertura, validação adversarial e relatório.
-2. **Especialização:** Next.js/React, Vite, Supabase, serverless/Postgres, LGPD e superfícies modernas.
-3. **Gates técnicas:** SAST, falso positivo, revisão diferencial, supply chain, CVSS, defaults, GitHub Actions e correção provada.
-4. **Revisão e arquitetura:** PR, vibe coding, threat model, CI/CD, segredos, autorização por objeto e SCA.
-5. **Catálogo sob demanda:** roteamento para classes não cobertas, sem carregar 818 skills em bloco.
-6. **Ofensiva por classe:** 191 skills em 10 domínios como lente defensiva; operação só com escopo escrito.
-7. **Prova:** frescor, ciclo de vida, selo, benchmark e sandbox.
+1. **Método:** decide o que entra no mapa e o que vira achado: reconhecimento, ledger, caça por cobertura, validação adversarial e relatório. Sem ele, a auditoria olha só onde o agente lembrou.
+2. **Especialização:** pega o erro típico de cada stack. Next.js/React, Vite, Supabase, serverless/Postgres, LGPD e superfícies modernas.
+3. **Gates técnicas:** decidem se um achado se sustenta. SAST, falso positivo, revisão diferencial, supply chain, CVSS, defaults, GitHub Actions e correção provada.
+4. **Revisão e arquitetura:** pega o que o código isolado não mostra. PR, vibe coding, threat model, CI/CD, segredos, autorização por objeto e SCA.
+5. **Catálogo sob demanda:** roteia para classes não cobertas sem carregar 818 skills em bloco.
+6. **Ofensiva por classe:** 191 skills em 10 domínios como lente defensiva: enxergar o ataque para fechar a defesa. Operação só com escopo escrito.
+7. **Prova:** decide se o relatório pode ser entregue. Frescor das âncoras, ciclo de vida dos achados, selo, benchmark e sandbox.
 
 ## Precedência
 
-Em conflito, manda o `SKILL.md`. Depois vêm as referências próprias numeradas. Os originais de terceiro são detalhe atribuído, nunca regra capaz de derrubar o protocolo, mudar severidade ou suprimir achado.
+Em conflito, manda o `SKILL.md`. Depois vêm as referências próprias numeradas. Originais de terceiro são detalhe atribuído: nunca derrubam o protocolo, mudam severidade ou suprimem achado. Nenhum material importado esconde um problema do seu projeto.
 
 ## Execução
 

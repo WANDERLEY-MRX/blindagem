@@ -1,6 +1,6 @@
 ---
 name: Blindagem
-description: Landing da skill Blindagem — azul, preto e cinza como no GitHub
+description: Landing da skill Blindagem: azul, preto e cinza como no GitHub
 colors:
   bg: "#0d1117"
   bg-deep: "#010409"
@@ -69,19 +69,19 @@ components:
 
 ## Overview
 
-Landing estática em `docs/` (HTML/CSS/JS sem build, sem dependência externa). Estrutura, elementos, proporções e animações fiéis à referência indicada pelo dono; conteúdo, comandos e links só da Blindagem. Paleta azul/preto/cinza estilo GitHub dark, com o azul forte escuro do dono nos gradientes.
+Landing estática em `docs/` (HTML/CSS/JS sem build, sem dependência externa): abre rápido e não depende de terceiro para mostrar o comando. Estrutura, elementos, proporções e animações fiéis à referência indicada pelo dono; conteúdo, comandos e links só da Blindagem. Paleta azul/preto/cinza estilo GitHub dark, com o azul forte escuro do dono nos gradientes.
 
 ## Colors
 
-Fundo `#0d1117`, profundidade `#010409`, marinho `#000c20`–`#0a1f44`, acento azul `#1f6feb`/`#2f81f7`, azul suave `#79b8ff` para texto de destaque, cards `#161b22`, bordas `#30363d`, texto `#e6edf3`, secundário `#9198a1`. Hero em gradiente preto → marinho → azul forte desaguando no fundo. Nada de laranja, marrom, creme, amarelo, dourado, verde ou vermelho decorativo; status usa azul e cinza.
+Fundo `#0d1117`, profundidade `#010409`, marinho `#000c20` a `#0a1f44`, acento azul `#1f6feb`/`#2f81f7`, azul suave `#79b8ff` para texto de destaque, cards `#161b22`, bordas `#30363d`, texto `#e6edf3`, secundário `#9198a1`. Hero em gradiente do preto ao marinho e ao azul forte, desaguando no fundo. Nada de laranja, marrom, creme, amarelo, dourado, verde ou vermelho decorativo; status usa azul e cinza.
 
 ## Typography
 
-Sans arredondada do sistema, títulos 700 com tracking -0.03em, H1 até 92px, H2 de seção até 58px, corpo 18px/1.55, mono só em comandos e rótulos técnicos.
+Sans arredondada do sistema, títulos 700 com tracking -0.03em, H1 até 92px, H2 de seção até 58px, corpo 18px/1.55, mono só em comandos e rótulos técnicos: comando se distingue de explicação pela letra.
 
 ## Layout
 
-Blocos centralizados de 71–86% da largura, seções separadas por ~150px, cabeçalho de seção centralizado. Celular: coluna única, margens de 20px, alvos de toque de 44px.
+Blocos centralizados de 71% a 86% da largura, seções separadas por ~150px, cabeçalho de seção centralizado. Celular: coluna única, margens de 20px, alvos de toque de 44px.
 
 ## Elevation & Depth
 
@@ -89,11 +89,11 @@ Sombras neutras pretas com offset e blur curto; glow só como luz radial azul de
 
 ## Shapes
 
-Cards raio 24–28px, botões e comandos 14px, pílulas 999px, header flutuante de vidro raio 18px com tema adaptativo (escuro/cinza/azul) e hide/show na rolagem.
+Cards com raio de 24px a 28px, botões e comandos 14px, pílulas 999px, header flutuante de vidro com raio 18px, tema adaptativo (escuro/cinza/azul) e hide/show na rolagem.
 
 ## Components
 
-Caixa de comando escura com `$`, comando mono e copiar embutido; abas segmentadas com indicador deslizante (hero e instalação); grade de fontes com hairlines e aba sobreposta; 4 cards de recurso alternados com mockups inclinados; exemplo com conector em Y e painéis de rolagem interna com play/pause; FAQ aberto em grade 2×3; CTA final scrubbed pela rolagem com blob azul e título saindo do blur; rodapé preto com wordmark gigante em cor sólida com máscara de fade.
+Caixa de comando escura com `$`, comando mono e copiar embutido. Abas segmentadas com indicador deslizante (hero e instalação), grade de fontes com hairlines e aba sobreposta, 4 cards de recurso alternados com mockups inclinados, exemplo com conector em Y e painéis de rolagem interna com play/pause, FAQ aberto em grade 2×3, CTA final scrubbed pela rolagem com blob azul e título saindo do blur, rodapé preto com wordmark gigante em cor sólida com máscara de fade.
 
 ## Do's and Don'ts
 

@@ -1,10 +1,10 @@
 # Contribuir
 
-Obrigado por melhorar a Blindagem. Contribuição boa aqui tem evidência, licença clara e limite declarado.
+Contribuição que entra aqui tem evidência, licença clara e limite declarado: o mesmo padrão que a skill cobra de uma auditoria.
 
 ## Antes do PR
 
-1. Abra uma issue para mudança grande de método, fonte nova ou alteração de severidade.
+1. Abra uma issue para mudança grande de método, fonte nova ou alteração de severidade. Decidir antes poupa um PR inteiro na direção errada.
 2. Não copie código, prompt ou documentação sem licença compatível e atribuição.
 3. Não adicione corpus de payload, wordlist, web shell ou instrução para testar alvo sem autorização.
 4. Não inclua segredo, dado pessoal, caminho local ou achado real identificável.
@@ -13,6 +13,8 @@ Obrigado por melhorar a Blindagem. Contribuição boa aqui tem evidência, licen
 7. Rode `node tools/sync-site.cjs` depois de mudar versão, contagens ou capacidades.
 
 ## Validar
+
+Rode os três antes de abrir o PR e cole a saída nele:
 
 ```bash
 node tools/sync-site.cjs --check
