@@ -1,6 +1,6 @@
-# Checklist USO TOTAL — blindagem v5.1 (gate obrigatório; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1)
+# Checklist USO TOTAL — blindagem v6.2 (gate obrigatório, 21 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2)
 
-Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas **da seção do seu perfil** e anexe ao relatório.
+Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas (na seção 19, só o bloco do seu perfil) e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
 
 ## 0. Identificação
@@ -12,7 +12,7 @@ Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escr
 - Data e auditor:
 
 ## 0.1 Gatilhos de subida (obrigatório em perfil DIFF; em STANDARD/DEEP, marcar "já é STANDARD")
-A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–16 deste gate preenchidas **para ela**:
+A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–17 e 20–21 deste gate preenchidas **para ela** (fechamento nas seções 18–19, uma vez, sobre o perímetro declarado):
 - [ ] Autenticação / sessão — SIM / NÃO
 - [ ] Pagamento — SIM / NÃO
 - [ ] Dado pessoal / LGPD — SIM / NÃO
@@ -115,7 +115,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Originais seletivos em `references/seguranca-github-originais/` consultados; scripts/actions/agentes não executados
 
 ## 8. Fonte 7 — catálogo de 818 skills (Ref. 58)
-- [ ] `index.json` consultado para classe não coberta pelas Refs. 01–57, 59–65 e 70–72 — APLICADA (registrar skill/classe/o que foi aplicado) ou N/A: nenhuma classe fora das Refs. 01–57, 59–65 e 70–72 neste perímetro
+- [ ] `index.json` consultado para classe não coberta pelas demais refs (01–57, 59–88) — APLICADA (registrar skill/classe/o que foi aplicado) ou N/A: nenhuma classe fora das demais refs (01–57, 59–88) neste perímetro
 - [ ] Nenhuma importação em bloco; nenhuma skill ofensiva/dual-use usada fora de pentest autorizado (Ref. 34)
 
 ## 9. Fonte 8 — Top 9 da Snyk (Refs. 59–65; CADA item APLICADA ou N/A justificado, em qualquer perfil)
@@ -238,6 +238,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 
 ## 18. Fechamento (sem isto, não entrega)
 - [ ] Todo `confirmed` tem: fronteira, traço, resultado concreto, severidade pela taxonomia-mestra, confiança e crosswalk Ref. 21
+- [ ] Todo `confirmed` de autorização/estado/corrida/limite/cripto tem regra formal escrita (seção 21, PL-01/PL-05); sem regra formal, está como `needs_validation` com o motivo
 - [ ] Todo `needs_validation` tem: fato exato que falta + plano seguro (sem severidade)
 - [ ] Todo `rejected` tem o motivo da refutação
 - [ ] Scorecard bate com os cards (só `confirmed` conta)
@@ -250,14 +251,14 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 
 ### 19-DIFF (perfil DIFF)
 - [ ] Primeira página do relatório traz a frase obrigatória: "Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto."
-- [ ] As 15 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto, Fonte 14 livro a livro e Fonte 15 linha a linha) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
+- [ ] As 15 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto, Fonte 14 livro a livro e Fonte 15 linha a linha) e a prova lógica da seção 21 (PL-01 a PL-10) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro
 - [ ] Os 2 validadores rodados sobre os registros **da mudança** — saída colada no relatório:
 - [ ] Nenhum uso de "COMPLETA", "blindado", "seguro" ou nota/scorecard **do projeto** no relatório (scorecard, se houver, é só da mudança e diz isso)
 - [ ] Superfícies fora do perímetro listadas como **não auditadas** no relatório
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
-### 19-STANDARD / 18-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–19 deste gate preenchidas por completo para o projeto inteiro
+### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
+- [ ] Seções 1–21 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
@@ -268,3 +269,22 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Ref. 68 prova e ciclo de vida: evidências nomeadas com SHA-256; `node scripts/validate-lifecycle.cjs <pasta-da-auditoria>` rodado quando houver `achados-lifecycle.json` — saída colada no relatório:
 - [ ] Ref. 69 sandbox: execução do alvo só nas condições da receita (autorização escrita + sem rede externa + alvo somente leitura + não-root + limites + descarte) ou N/A: nenhum código do alvo executado; o que dependia de execução está como `needs_validation`
 - [ ] Selo: se o relatório afirmar "selo/selado", `node scripts/validate-seal.cjs <pasta-da-auditoria>` PASS com saída colada no relatório; sem PASS, retirar a palavra — APLICADA (PASS colado) ou N/A: relatório não afirma selo/selado
+
+## 21. Prova lógica (Refs. 86–87 — obrigatória em qualquer perfil; marcadores PL-01 a PL-10)
+Marcadores PL (prova lógica), no mesmo padrão dos marcadores F9/F10 das fontes: cada linha é APLICADA ou N/A justificado com evidência do perímetro. Vale para todo achado das classes **autorização, estado, corrida, limite e cripto** — em qualquer perfil (DIFF: sobre o perímetro e as superfícies de gatilho; STANDARD/DEEP: sobre o projeto inteiro).
+
+**Regra dura: achado de autorização/estado/corrida/limite/cripto sem regra formal escrita NÃO fecha como `confirmed` — fica `needs_validation`, com o motivo registrado (a regra que falta escrever ou provar).** Sem exceção por severidade, pressa ou perfil.
+
+Registro por achado (uma linha por achado no relatório ou no registro do achado, ligada ao `fingerprint`): classe | regra formal escrita | modelo usado | contraexemplo procurado | resultado da procura | teste executado ou motivo de não executar. N/A nas linhas PL-01 a PL-05 só vale declarando que não há achado dessas classes no perímetro, com a evidência disso; havendo achado dessas classes, a linha é APLICADA. N/A nas receitas PL-07 a PL-10 é por receita, justificado pela superfície ausente ou pela condição que faltou.
+
+- [ ] PL-01 Ref. 86 — regra formal escrita por achado de autorização/estado/corrida/limite/cripto (a regra que o sistema deveria garantir, em frase conferível, ligada ao `fingerprint` do achado) — APLICADA / N/A: ____
+- [ ] PL-02 Modelo usado declarado por achado: invariante, grafo de permissão, fluxo de dado, máquina de estados ou limite numérico (outro modelo só nomeado e justificado) — APLICADA / N/A: ____
+- [ ] PL-03 Contraexemplo procurado por achado e resultado registrado (encontrado: o contraexemplo concreto; não encontrado: como foi procurado e até onde a procura foi) — APLICADA / N/A: ____
+- [ ] PL-04 Teste executado por achado (caso/comando e saída registrados) ou motivo escrito de não executar (o que falta e onde ficou registrado) — APLICADA / N/A: ____
+- [ ] PL-05 Regra dura conferida achado a achado: nenhum `confirmed` de autorização/estado/corrida/limite/cripto sem regra formal escrita; sem regra formal, o achado está como `needs_validation` com o motivo — APLICADA / N/A: ____
+- [ ] PL-06 Invariantes executáveis: havendo `invariantes.json` na pasta da auditoria, `node scripts/validate-invariants.cjs <pasta-da-auditoria>/invariantes.json` rodado e saída colada no relatório — APLICADA / N/A: ____ (N/A só sem `invariantes.json`, declarando a ausência e por que nenhuma invariante foi formalizada)
+- [ ] PL-07 Ref. 87 receita de propriedade (property-based: propriedade formal exercitada sobre entradas variadas geradas) — APLICADA / N/A: ____
+- [ ] PL-08 Ref. 87 receita de fuzz (entrada malformada ou aleatória contra parser, protocolo ou fronteira de entrada) — APLICADA / N/A: ____
+- [ ] PL-09 Ref. 87 receita de concorrência (interleavings exercitados: operações simultâneas disputando o mesmo recurso/estado) — APLICADA / N/A: ____
+- [ ] PL-10 Ref. 87 receita diferencial (mesma entrada em duas implementações, versões ou oráculo; divergência tratada como achado ou refutada com motivo) — APLICADA / N/A: ____
+- [ ] Nenhuma receita da Ref. 87 executada fora das condições da Ref. 69 (autorização escrita + sandbox); execução que não pôde rodar está declarada e o achado que dependia dela ficou `needs_validation`, nunca `confirmed` por presunção

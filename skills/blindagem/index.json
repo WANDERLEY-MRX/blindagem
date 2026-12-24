@@ -1,6 +1,6 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v6.1.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md) e 15 fontes: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, gates do Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk item por item (Refs. 59-65) e Fonte 9 ofensiva completa e inerte (191 skills em 10 dominios, Refs. 70-72), Fonte 10 Claude-BugHunter completa e inerte (87 skills, Refs. 74-75), Fonte 11 Supabase oficial completa e inerte (Ref. 76) Fonte 12 agentes/skills/MCP em sintese+catalogo (Refs. 77-78) Fonte 13 auditoria de qualidade de codigo completa e inerte (8 pontos, Refs. 79-80) Fonte 14 canone de 10 livros aplicados livro a livro (F14-01 a F14-10, Refs. 81-83) e Fonte 15 Web Security Review de Luiz Siqueira em sintese propria item a item (F15-01 a F15-18, Refs. 84-85), mais a camada de prova (Refs. 66-69): canon red/blue team, estado da arte 2026 e frescor, selo/prova/ciclo de vida/benchmark/entregaveis e sandbox de execucao segura. Em todo scan pratico as referencias do perimetro declarado sao passadas — o indice serve para localizar cada uma e registrar APLICADA, TRIAGEM APLICADA ou N/A justificado no gate templates/checklist-uso-total.md (secoes 1-20), nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.2.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-88: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 canone de 10 livros (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88). Gate templates/checklist-uso-total.md com 21 secoes; benchmark com 5 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
   "domain": "cybersecurity",
   "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0; Fonte 13 MIT; Fonte 14 sintese propria de livros; Fonte 15 MIT (sintese propria, sem copia vendorizada)",
   "name": "blindagem",
@@ -586,7 +586,7 @@
         "roteamento",
         "skills"
       ],
-      "when": "classe nao coberta pelas Refs. 01–57 (sob demanda)"
+      "when": "classe nao coberta pelas demais refs 01-57, 59-88 (sob demanda)"
     },
     {
       "file": "references/59-snyk-top9-indice-e-status.md",
@@ -795,6 +795,18 @@
     {
       "file": "references/85-fonte15-metodo-web-security-review.md",
       "title": "Fonte 15 metodo item a item PHP Laravel Node Python LLM RAG race condition LFI session fixation"
+    },
+    {
+      "file": "references/86-logica-matematica-seguranca.md",
+      "title": "Logica e matematica de seguranca invariante grafo maquina de estados limite regra formal"
+    },
+    {
+      "file": "references/87-prova-executavel-receitas.md",
+      "title": "Prova executavel receitas propriedade fuzz concorrencia diferencial por stack"
+    },
+    {
+      "file": "references/88-principios-e-mapa.md",
+      "title": "Principios destilados CIA Zero Trust cripto identidade DevSecOps resiliencia e mapa das 15 fontes precedencia"
     }
   ],
   "subdomain": "application-security",
@@ -812,9 +824,11 @@
     "templates/autorizacao-escopo.md",
     "templates/redacao-retencao.md",
     "templates/sandbox/Dockerfile",
-    "templates/sandbox/docker-compose.yml"
+    "templates/sandbox/docker-compose.yml",
+    "templates/estado-auditoria.json",
+    "templates/invariantes.json"
   ],
-  "version": "6.1.0",
+  "version": "6.2.0",
   "scripts": [
     "scripts/check-skill.cjs",
     "scripts/cloudflare-validate.cjs",
@@ -829,7 +843,11 @@
     "scripts/validate-retrieval.cjs",
     "scripts/validate-retrieval.test.cjs",
     "scripts/validate-seal.cjs",
-    "scripts/validate-seal.test.cjs"
+    "scripts/validate-seal.test.cjs",
+    "scripts/check-trigger.cjs",
+    "scripts/check-trigger.test.cjs",
+    "scripts/validate-invariants.cjs",
+    "scripts/validate-invariants.test.cjs"
   ],
   "retrieval_manifest": "retrieval-manifest.json",
   "data": [
@@ -856,7 +874,18 @@
     "benchmark/targets/target-03-serverless-gha/api/upload.js",
     "benchmark/targets/target-03-serverless-gha/client/app.js",
     "benchmark/targets/target-03-serverless-gha/package.json",
-    "benchmark/targets/target-03-serverless-gha/README.md"
+    "benchmark/targets/target-03-serverless-gha/README.md",
+    "benchmark/behavior-cases.json",
+    "benchmark/ground-truth/target-04.json",
+    "benchmark/ground-truth/target-05.json",
+    "benchmark/targets/target-04-autorizacao-heranca/README.md",
+    "benchmark/targets/target-04-autorizacao-heranca/package.json",
+    "benchmark/targets/target-04-autorizacao-heranca/roles.js",
+    "benchmark/targets/target-04-autorizacao-heranca/server.js",
+    "benchmark/targets/target-05-corrida-limite/README.md",
+    "benchmark/targets/target-05-corrida-limite/package.json",
+    "benchmark/targets/target-05-corrida-limite/server.js",
+    "benchmark/trigger-cases.json"
   ],
   "examples": [
     "examples/auditoria-exemplo.md",

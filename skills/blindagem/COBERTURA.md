@@ -1,6 +1,6 @@
 # COBERTURA — mapa honesto da blindagem
 
-Atualizado em 2026-12-18 (v6.1.0 — Fontes 9–15 incorporadas (ofensiva, Claude-BugHunter, Supabase oficial, agentes/skills/MCP, auditoria de qualidade de código, cânone de 10 livros, Web Security Review PHP/Laravel/Node/Python/LLM), Refs. 70–85, gate seções 10–16 item a item; 15 fontes + camada de prova Refs. 66–69; protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP e gate de 20 seções; ver CHANGELOG). **Nota de perfil:** o mapa abaixo descreve a cobertura dos perfis **STANDARD/DEEP** (projeto inteiro). O perfil **DIFF** cobre, por definição, só o perímetro da mudança declarada + as superfícies de gatilho em profundidade STANDARD — ele não herda este mapa para o projeto inteiro e nunca recebe veredito COMPLETA sobre o projeto. Níveis: **Forte** = método + checklist + validação próprios e profundos · **Playbook** = playbook executável próprio (checklist, frameworks, limites), profundidade operacional padrão · **Triagem** = primeira passada da blindagem fora do núcleo AppSec (Refs. 24–40 desde a v3.2.0): orienta, nomeia limites e manda escalar; sozinha não sustenta `confirmed` fora de AppSec sem evidência reforçada registrada · **Moderado** = coberto via referências da Cloudflare ou checklist genérico · **Roteamento** = catálogo externo indexado, consultado sob demanda; não é cobertura própria nem autorização de execução · **Fora** = fora de escopo declarado.
+Atualizado na v6.2.0 (15 fontes, Refs. 01–88, gate de 21 seções com prova lógica PL-01 a PL-10 nas Refs. 86–87, princípios e mapa na Ref. 88, SKILL.md enxuto com orçamento de 5.000 tokens estimados, benchmark de 5 alvos mais casos de gatilho e de comportamento; ver CHANGELOG). **Nota de perfil:** o mapa abaixo descreve a cobertura dos perfis **STANDARD/DEEP** (projeto inteiro). O perfil **DIFF** cobre, por definição, só o perímetro da mudança declarada + as superfícies de gatilho em profundidade STANDARD — ele não herda este mapa para o projeto inteiro e nunca recebe veredito COMPLETA sobre o projeto. Níveis: **Forte** = método + checklist + validação próprios e profundos · **Playbook** = playbook executável próprio (checklist, frameworks, limites), profundidade operacional padrão · **Triagem** = primeira passada da blindagem fora do núcleo AppSec (Refs. 24–40 desde a v3.2.0): orienta, nomeia limites e manda escalar; sozinha não sustenta `confirmed` fora de AppSec sem evidência reforçada registrada · **Moderado** = coberto via referências da Cloudflare ou checklist genérico · **Roteamento** = catálogo externo indexado, consultado sob demanda; não é cobertura própria nem autorização de execução · **Fora** = fora de escopo declarado.
 
 | Domínio | Nível | Onde |
 |---|---|---|
@@ -8,7 +8,7 @@ Atualizado em 2026-12-18 (v6.1.0 — Fontes 9–15 incorporadas (ofensiva, Claud
 | API Security (REST/GraphQL) | Forte | Refs. 02 §5, 03, 20 |
 | Next.js / Server Actions / Auth.js / Prisma / Stripe | Forte | Refs. 06–14 |
 | Vite / React SPA / Vercel / Lovable | Forte | Refs. 04, 16 |
-| Supabase / BaaS / RLS | Forte | Refs. 02 §4.2, 17 |
+| Supabase / BaaS / RLS | Forte | Refs. 02 §2, 17, 76 (Fonte 11 oficial) |
 | Backend serverless + Postgres/Neon | Forte | Ref. 41 (+ 16) |
 | Auth, sessão, OAuth/OIDC/JWT, MFA/Passkeys | Forte | Refs. 02 §3–4, 20 |
 | Autorização por objeto (IDOR/BOLA) | Forte | Ref. 56 (+ 17) |
@@ -19,7 +19,7 @@ Atualizado em 2026-12-18 (v6.1.0 — Fontes 9–15 incorporadas (ofensiva, Claud
 | Threat modeling e arquitetura de segurança | Forte | Ref. 53 |
 | SCA com reachability e risco de terceiro | Forte | Ref. 57 (+ 46/33) |
 | DevSecOps / CI-CD / GitHub Actions / deploy | Forte | Refs. 02 §10, 19, 49, 54, templates/ |
-| IA/LLM em aplicação (prompt injection, agentes, MCP) | Forte | Ref. 40 + cloudflare AI-AND-LLM + Ref. 21 (ATLAS) |
+| IA/LLM em aplicação (prompt injection, agentes, MCP) | Forte | Refs. 40, 77–78 (Fonte 12) + cloudflare AI-AND-LLM + Ref. 21 (ATLAS) |
 | Privacidade / LGPD | Forte | Ref. 18 |
 | Governança e compliance (CSF 2.0, ISO 27001, CIS v8) | Triagem | Ref. 39 |
 | Gestão de vulnerabilidades (CVSS/EPSS/KEV) | Triagem | Ref. 33 |
@@ -54,14 +54,23 @@ Atualizado em 2026-12-18 (v6.1.0 — Fontes 9–15 incorporadas (ofensiva, Claud
 | Estado da arte 2026, edição/prazo de âncoras e frescor datado | Playbook executável | Ref. 67 + `references/freshness-matrix.json` + `scripts/freshness.cjs` |
 | Ciclo de vida de achados (aberto → corrigido_validado / risco aceito formal) | Playbook executável | Ref. 68 + `templates/achados-lifecycle.json` + `scripts/validate-lifecycle.cjs` |
 | Selo de prova com revisão independente, hash de findings e evidências SHA-256 | Playbook executável | Ref. 68 + `templates/selo.json` + `scripts/validate-seal.cjs` |
-| Benchmark cego de auditoria (recall/precision/F1/severidade) | Playbook executável (sintético) | Ref. 68 + `benchmark/` |
+| Benchmark cego de auditoria (recall/precision/F1/severidade) | Playbook executável (sintético) | Ref. 68 + `benchmark/` (5 alvos) |
+| Prova lógica: regra formal, invariante, contraexemplo | Playbook executável | Ref. 86 + `templates/invariantes.json` + `scripts/validate-invariants.cjs` |
+| Prova executável: propriedade, fuzz, concorrência, diferencial | Playbook (só com autorização e sandbox) | Ref. 87 + gate seção 21 |
+| Princípios destilados e mapa das 15 fontes | Síntese de orientação | Ref. 88 |
+| Gatilho da skill e comportamento de método | Playbook executável (cobertura de termos) | `benchmark/trigger-cases.json`, `benchmark/behavior-cases.json`, `scripts/check-trigger.cjs` |
+| Estado externo da auditoria entre sessões | Playbook | `templates/estado-auditoria.json` |
 | Entregáveis executivos (resumo, plano de correção, autorização, redação/retenção) | Playbook | Ref. 68 + `templates/resumo-executivo.md`, `plano-correcao.md`, `autorizacao-escopo.md`, `redacao-retencao.md` |
 | Sandbox de execução do alvo (autorização + isolamento + limites + descarte) | Playbook (receita não executada neste ambiente) | Ref. 69 + `templates/sandbox/` |
 | Segurança ofensiva por classe — bug hunting, pentest, AI red teaming, red teaming, IR/forense (procedimento vendorizado inerte; operação só com escopo escrito) | Roteamento + Playbook de método | Refs. 70–72 (+ 34/61/64) |
-| Roteamento de leitura da própria skill (cobertura de refs 01–73) | Playbook executável | `retrieval-manifest.json` + `scripts/validate-retrieval.cjs` |
+| Bug hunting autorizado por classe (Fonte 10) | Roteamento + Playbook de método | Refs. 74–75 (operação só com escopo escrito) |
+| Qualidade de código que afeta segurança (Fonte 13) | Playbook (severidade própria CRITICAL/HIGH/OK) | Refs. 79–80 |
+| Cânone de 10 livros aplicados (Fonte 14) | Playbook (síntese capítulo a capítulo) | Refs. 81–83 |
+| Web Security Review PHP/Laravel, Node, Python, LLM/RAG (Fonte 15) | Playbook item a item | Refs. 84–85 |
+| Roteamento de leitura da própria skill (cobertura de refs 01–88) | Playbook executável | `retrieval-manifest.json` + `scripts/validate-retrieval.cjs` |
 
-**Camada de prova v5.0.0 (Refs. 66–69) — limite declarado:** não é uma fonte; o cânone e o estado da arte escolhem lentes e prazos, mas não criam achado nem derrubam veredito sem prova no código. O selo atesta processo e evidências daquele snapshot/escopo (nunca segurança absoluta nem cobertura total a partir de um DIFF). O benchmark usa 3 alvos sintéticos e não substitui auditoria real; a receita de sandbox não foi executada neste ambiente por ausência de runtime de containers/VM.
+**Camada de prova v5.0.0 (Refs. 66–69) — limite declarado:** não é uma fonte; o cânone e o estado da arte escolhem lentes e prazos, mas não criam achado nem derrubam veredito sem prova no código. O selo atesta processo e evidências daquele snapshot/escopo (nunca segurança absoluta nem cobertura total a partir de um DIFF). O benchmark usa 5 alvos sintéticos e não substitui auditoria real; a receita de sandbox não foi executada neste ambiente por ausência de runtime de containers/VM.
 
-**Fora de escopo declarado:** execução ofensiva fora de pentest autorizado com escopo escrito (Ref. 34), operação contínua de SOC de terceiros, e qualquer técnica contra sistema sem autorização do dono. O catálogo da Fonte 7, a Fonte 8 e a Fonte 9 não ampliam o escopo: skills ofensivas/duais e corpus SecLists ficam fora do fluxo padrão e só entram com escopo autorizado registrado; a Fonte 8 é síntese de método + originais MIT/Apache inertes de detalhe (#3/#4/#5; #7/#8/#9 só síntese por licença/acesso), sem MCP ou conta de terceiro; a Fonte 9 é o repositório ofensivo completo como referência inerte (Refs. 70–72), usado como lente defensiva no fluxo padrão e como operação só com escopo escrito. Cobertura de domínio não é licença de execução: cada playbook traz seus limites.
+**Fora de escopo declarado:** execução ofensiva fora de pentest autorizado com escopo escrito (Ref. 34), operação contínua de SOC de terceiros, e qualquer técnica contra sistema sem autorização do dono. O catálogo da Fonte 7, a Fonte 8 e a Fonte 9 não ampliam o escopo: skills ofensivas/duais e corpus SecLists ficam fora do fluxo padrão e só entram com escopo autorizado registrado; a Fonte 8 é síntese de método + originais MIT/Apache inertes de detalhe (#3/#4/#5; #7/#8/#9 só síntese por licença/acesso), sem MCP ou conta de terceiro; a Fonte 9 é o repositório ofensivo completo como referência inerte (Refs. 70–72), usado como lente defensiva no fluxo padrão e como operação só com escopo escrito; a Fonte 10 (Refs. 74–75) segue a mesma regra; as Fontes 12, 14 e 15 são síntese própria, sem scanner, livro ou script de terceiro executando. Cobertura de domínio não é licença de execução: cada playbook traz seus limites.
 
-Benchmark e justificativa: Ref. 22 (atualizada na v4.0.0); harness cego v5.0.0: `benchmark/README.md` e Ref. 68; status item a item da Fonte 8: Ref. 59; status domínio a domínio da Fonte 9: Ref. 70; frescor: Ref. 67 (`scripts/freshness.cjs`).
+Benchmark e justificativa: Ref. 22; harness cego de 5 alvos: `benchmark/README.md` e Ref. 68 §4; status item a item da Fonte 8: Ref. 59; status domínio a domínio da Fonte 9: Ref. 70; completude das 15 fontes: Ref. 73; frescor: Ref. 67 (`scripts/freshness.cjs`).

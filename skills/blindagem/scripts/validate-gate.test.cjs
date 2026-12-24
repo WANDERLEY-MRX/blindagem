@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.test.cjs — Testes do scripts/validate-gate.cjs (blindagem, v5.1.0).
+ * validate-gate.test.cjs — Testes do scripts/validate-gate.cjs (blindagem, v6.2.0).
  *
  * Uso: node scripts/validate-gate.test.cjs   (ou: node --test scripts/validate-gate.test.cjs)
  *
@@ -158,6 +158,18 @@ const CHECKLIST_COMPLETO = [
   "- [x] Ref. 68 prova e ciclo de vida: `node scripts/validate-lifecycle.cjs` rodado — PASS (achado low aberto, nenhum high/critical)",
   "- [x] Ref. 69 sandbox — N/A: nenhum código do alvo executado nesta fixture; tudo que dependia de execução está como needs_validation",
   "- [x] Selo: `node scripts/validate-seal.cjs` — N/A: relatório da fixture não afirma selo/selado",
+  "",
+  "## 21. Prova lógica (Refs. 86–87)",
+  "- [x] PL-01 Ref. 86 regra formal escrita por achado de autorização — APLICADA: regra registrada junto ao fingerprint nesta fixture",
+  "- [x] PL-02 Modelo usado por achado: invariante — APLICADA nesta fixture",
+  "- [x] PL-03 Contraexemplo procurado por achado — APLICADA: nenhum contraexemplo encontrado, procura registrada nesta fixture",
+  "- [x] PL-04 Teste executado por achado — APLICADA: caso e saída registrados nesta fixture",
+  "- [x] PL-05 Regra dura: nenhum confirmed sem regra formal escrita; sem regra formal fica needs_validation com o motivo — APLICADA nesta fixture",
+  "- [x] PL-06 Invariantes: `node scripts/validate-invariants.cjs` — N/A: sem invariantes.json nesta fixture, nenhuma invariante formalizada",
+  "- [x] PL-07 Ref. 87 receita de propriedade — N/A: sem propriedade formalizável nesta fixture",
+  "- [x] PL-08 Ref. 87 receita de fuzz — N/A: sem parser ou fronteira de entrada nesta fixture",
+  "- [x] PL-09 Ref. 87 receita de concorrência — N/A: sem recurso disputado nesta fixture",
+  "- [x] PL-10 Ref. 87 receita diferencial — N/A: sem segunda implementação ou oráculo nesta fixture",
   "",
 ].join("\n");
 
@@ -440,4 +452,42 @@ test("reprova seção da Fonte 15 ausente", () => {
   const r = rodarValidador(montarPasta({ checklist }));
   assert.equal(r.status, 1, r.saida);
   assert.match(r.saida, /Fonte 15/);
+});
+
+test("(v6.2) gate completo com a seção 21 (prova lógica) → PASS (exit 0)", () => {
+  assert.match(CHECKLIST_COMPLETO, /^## 21\. Prova lógica/m);
+  const r = rodarValidador(montarPasta());
+  assert.equal(r.status, 0, `esperava exit 0, saída: ${r.saida}`);
+  assert.match(r.saida, /PASS/);
+});
+
+test("(v6.2) checklist sem a seção 21 (prova lógica) → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/## 21\. Prova lógica[\s\S]*$/, "");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção obrigatória ausente — Prova lógica \(seção 21\)/);
+});
+
+test("(v6.2) seção 21 com marcador ausente (PL-05) → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] PL-05[^\n]*\n/, "");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 21 sem o marcador obrigatório — prova lógica PL-05/);
+});
+
+test("(v6.2) seção 21 sem a linha validate-invariants.cjs → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(/`node scripts\/validate-invariants\.cjs`/g, "conferência manual");
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /seção 21 sem a linha obrigatória — validador de invariantes/);
+});
+
+test("(v6.2) seção 21 com N/A sem justificativa → FAIL (exit 1)", () => {
+  const checklist = CHECKLIST_COMPLETO.replace(
+    "- [x] PL-08 Ref. 87 receita de fuzz — N/A: sem parser ou fronteira de entrada nesta fixture",
+    "- [x] PL-08 Ref. 87 receita de fuzz — N/A"
+  );
+  const r = rodarValidador(montarPasta({ checklist }));
+  assert.equal(r.status, 1, `esperava exit 1, saída: ${r.saida}`);
+  assert.match(r.saida, /N\/A sem justificativa/);
 });

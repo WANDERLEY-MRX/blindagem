@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -27,9 +27,10 @@
         "references/66-canon-livros-autores-red-blue-team.md",
         "references/67-estado-da-arte-2026-e-frescor.md",
         "references/68-selo-prova-executavel-ciclo-de-vida.md",
-        "references/69-sandbox-execucao-segura-receita.md"
+        "references/69-sandbox-execucao-segura-receita.md",
+        "references/88-principios-e-mapa.md"
       ],
-      "gate": "seções 1–5, 10–14 do checklist-uso-total.md; cada ref marcada APLICADA ou N/A justificado"
+      "gate": "seções 1 a 5, 17 a 21 do checklist-uso-total.md e as seções das fontes pelo sinal; cada ref marcada APLICADA ou N/A justificado"
     },
     {
       "id": "nextjs-react",
@@ -139,7 +140,7 @@
         "references/39-governanca-compliance.md",
         "references/40-ia-llm-a-fundo.md"
       ],
-      "gate": "seção 11 do gate (cada triagem marcada; nunca pular em bloco)"
+      "gate": "seção 17 do gate (cada triagem marcada; nunca pular em bloco)"
     },
     {
       "id": "fonte5-trailofbits",
@@ -208,7 +209,7 @@
     {
       "id": "fonte7-catalogo",
       "quando": [
-        "classe não coberta pelas Refs. 01–57 e 59–65",
+        "classe não coberta pelas demais refs (01–57, 59–88)",
         "segundo procedimento útil para a classe"
       ],
       "carregar": [
@@ -265,7 +266,7 @@
         "templates/plano-correcao.md",
         "templates/achados-lifecycle.json"
       ],
-      "gate": "seção 9 item #3; seção 19 (ciclo de vida/selo se afirmado)"
+      "gate": "seção 9 item #3; seção 20 (ciclo de vida/selo se afirmado)"
     },
     {
       "id": "pentest-autorizado",
@@ -286,7 +287,7 @@
         "references/71-fonte9-metodo-ofensivo-autorizado.md",
         "references/72-fonte9-roteamento-por-classe.md"
       ],
-      "gate": "seções 9 (itens #4/#8), 10 (Fonte 9) e 14"
+      "gate": "seções 9 (itens #4/#8), 10 (Fonte 9), 11 (Fonte 10) e 17 (triagem 34)"
     },
     {
       "id": "aprendizado",
@@ -333,7 +334,7 @@
         "templates/resumo-executivo.md",
         "templates/redacao-retencao.md"
       ],
-      "gate": "seção 5 (Ref. 23/18) e seção 12"
+      "gate": "seção 5 (Ref. 23/18) e seção 18 (fechamento)"
     },
     {
       "id": "prova-selo-frescor",
@@ -359,7 +360,7 @@
         "templates/plano-correcao.md",
         "templates/redacao-retencao.md"
       ],
-      "gate": "seção 19 do gate; gate formal + selo só com validate-seal.cjs PASS"
+      "gate": "seção 20 do gate; gate formal + selo só com validate-seal.cjs PASS"
     },
     {
       "id": "execucao-sandbox",
@@ -375,20 +376,25 @@
         "templates/sandbox/docker-compose.yml"
       ],
       "optional": [],
-      "gate": "seção 19 (Ref. 69); sem sandbox completo, needs_validation"
+      "gate": "seção 20 (Ref. 69); sem sandbox completo, needs_validation"
     },
     {
       "id": "benchmark-calibracao",
       "quando": [
         "medir a qualidade de uma auditoria",
         "calibrar a skill",
-        "benchmark cego com alvos sintéticos"
+        "benchmark cego com alvos sintéticos",
+        "conferir frases de gatilho da description",
+        "medir comportamento de metodo da skill"
       ],
       "carregar": [
         "references/22-benchmark-e-cobertura.md",
         "references/68-selo-prova-executavel-ciclo-de-vida.md",
         "benchmark/README.md",
-        "benchmark/run-benchmark.cjs"
+        "benchmark/run-benchmark.cjs",
+        "benchmark/trigger-cases.json",
+        "benchmark/behavior-cases.json",
+        "scripts/check-trigger.cjs"
       ],
       "gate": "protocolo cego: não ler ground-truth antes de registrar a submissão"
     },
@@ -509,6 +515,35 @@
         "references/84-fonte15-indice-e-status.md",
         "references/85-fonte15-metodo-web-security-review.md"
       ]
+    },
+    {
+      "id": "prova-logica",
+      "quando": [
+        "autorizacao IDOR dono do objeto papel heranca",
+        "estado pagamento licenca corrida limite cripto",
+        "regra formal invariante contraexemplo",
+        "teste de propriedade fuzz concorrencia diferencial"
+      ],
+      "carregar": [
+        "references/86-logica-matematica-seguranca.md",
+        "references/87-prova-executavel-receitas.md",
+        "templates/invariantes.json",
+        "templates/estado-auditoria.json",
+        "scripts/validate-invariants.cjs"
+      ],
+      "gate": "seção 21 do gate (PL-01 a PL-10); sem regra formal, confirmed de autorizacao ou estado vira needs_validation"
+    },
+    {
+      "id": "principios-mapa",
+      "quando": [
+        "principios de seguranca CIA assimetria superficie minima",
+        "mapa das 15 fontes e precedencia entre fontes",
+        "cripto identidade borda deteccao DevSecOps resiliencia em sintese"
+      ],
+      "carregar": [
+        "references/88-principios-e-mapa.md"
+      ],
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 21 seções"
     }
   ]
 }

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // validate-retrieval.cjs — valida o manifesto de recuperação (retrieval-manifest.json) da
-// blindagem v5.0.0.
+// blindagem v6.2.0.
 // Uso: node scripts/validate-retrieval.cjs [--json] [--root <pasta-da-skill>]
 // O que prova: o manifesto é bem formado, todo caminho citado existe dentro da skill, toda
 // referência numerada do disco (NN-*.md) aparece em alguma rota e a rota "sempre" inclui o
-// núcleo obrigatório (01, 02, 03, 05, 21, 66, 67, 68, 69).
+// núcleo obrigatório (01, 02, 03, 05, 21, 66, 67, 68, 69, 88).
 // Limite: prova consistência estática do manifesto com o disco; não prova que um agente
 // carregou ou aplicou as referências na auditoria.
 // Segurança: somente fs/path; sem rede, sem execução de alvo, sem env.
@@ -24,6 +24,7 @@ const CORE_SEMPRE = [
   "references/67-estado-da-arte-2026-e-frescor.md",
   "references/68-selo-prova-executavel-ciclo-de-vida.md",
   "references/69-sandbox-execucao-segura-receita.md",
+  "references/88-principios-e-mapa.md",
 ];
 
 function listarRefsNumeradas(root) {

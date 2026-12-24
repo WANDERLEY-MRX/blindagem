@@ -155,6 +155,18 @@ const CHECKLIST = [
   "- [x] Ref. 69 sandbox — N/A: nenhum código do alvo executado nesta fixture",
   "- [x] Selo: `node scripts/validate-seal.cjs` — APLICADA: PASS colado no relatório da fixture",
   "",
+  "## 21. Prova lógica (Refs. 86–87)",
+  "- [x] PL-01 Ref. 86 regra formal escrita por achado de autorização — APLICADA: regra registrada junto ao fingerprint nesta fixture",
+  "- [x] PL-02 Modelo usado por achado: grafo de permissão — APLICADA nesta fixture",
+  "- [x] PL-03 Contraexemplo procurado por achado — APLICADA: contraexemplo e resultado registrados nesta fixture",
+  "- [x] PL-04 Teste executado por achado — APLICADA: caso e saída registrados nesta fixture",
+  "- [x] PL-05 Regra dura: nenhum confirmed sem regra formal escrita; sem regra formal fica needs_validation com o motivo — APLICADA nesta fixture",
+  "- [x] PL-06 Invariantes: `node scripts/validate-invariants.cjs` — N/A: sem invariantes.json nesta fixture, nenhuma invariante formalizada",
+  "- [x] PL-07 Ref. 87 receita de propriedade — N/A: sem propriedade formalizável nesta fixture",
+  "- [x] PL-08 Ref. 87 receita de fuzz — N/A: sem parser ou fronteira de entrada nesta fixture",
+  "- [x] PL-09 Ref. 87 receita de concorrência — N/A: sem recurso disputado nesta fixture",
+  "- [x] PL-10 Ref. 87 receita diferencial — N/A: sem segunda implementação ou oráculo nesta fixture",
+  "",
 ].join("\n");
 
 const FINDINGS_BASE = [

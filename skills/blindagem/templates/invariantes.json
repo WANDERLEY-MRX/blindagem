@@ -1,0 +1,250 @@
+{
+  "_documentacao": {
+    "atores_objetos_acoes": "atores[] tem id e papel (ou papeis). objetos[] e o que esta sendo protegido. acoes[] liga objeto, papeisPermitidos e exigeDono (true quando so o dono do objeto pode agir, a regra anti-IDOR).",
+    "entradas": "entradas[] declara cada entrada externa e o limite obrigatorio conforme o tipo: string pede maxLength; array pede maxItems; objeto pede maxDepth e maxLength; arquivo pede maxLength em bytes; requisicao pede maxLength e timeoutMs; operacao pede timeoutMs; numero pede maximo. Entrada declarada sem o limite do tipo reprova.",
+    "estados_transicoes": "estados[] lista todos os estados da maquina (sessao, pagamento ou licenca). transicoes[] lista so as passagens permitidas (de, para, acao opcional). transicoesProibidas[] e opcional e documenta as passagens que nunca podem acontecer; transicao para estado fora de estados[] reprova, e a mesma passagem nas duas listas reprova por contradicao.",
+    "herdaDe": "Em papeis[], herdaDe lista os papeis cujas permissoes este papel recebe. Exemplo: suporte herdaDe cliente recebe tudo que cliente pode. Ciclo de heranca reprova.",
+    "limite_honesto": "Passar neste validador prova que a regra foi escrita de forma coerente e sem escalada declarada. Nao prova que o codigo cumpre a regra: isso e teste executavel da Ref. 87, no projeto auditado e com autorizacao.",
+    "limites": "limites[] guarda numeros nomeados do sistema (id, valor positivo, unidade opcional): validade de token, tentativas, tamanho de pagina etc.",
+    "para_que_serve": "Exemplo valido e ficticio do arquivo de invariantes da Ref. 86. Copie para a pasta da auditoria, troque pelos atores, objetos, estados e limites reais do projeto e valide com: node scripts/validate-invariants.cjs invariantes.json",
+    "privilegedRoles": "Lista dos papeis privilegiados: os que concentram poder alto (ex.: admin). O validador reprova qualquer papel FORA desta lista que alcance um papel dela seguindo o campo herdaDe dos papeis, mesmo por caminho indireto (fecho transitivo). Quem ja esta na lista pode herdar de papeis comuns sem problema. Se um papel novo precisa mesmo do poder alto, a decisao e do dono: inclua o papel nesta lista de forma explicita, nunca esconda a escalada numa heranca indireta.",
+    "regras": "A invariante escrita antes do achado, em linguagem simples e, quando ajudar, com quantificadores na descricao. Uma regra por id."
+  },
+  "acoes": [
+    {
+      "exigeDono": true,
+      "id": "pedido.ler",
+      "objeto": "pedido",
+      "papeisPermitidos": [
+        "cliente",
+        "suporte",
+        "admin"
+      ]
+    },
+    {
+      "exigeDono": true,
+      "id": "pedido.cancelar",
+      "objeto": "pedido",
+      "papeisPermitidos": [
+        "cliente",
+        "admin"
+      ]
+    },
+    {
+      "exigeDono": false,
+      "id": "cupom.aplicar",
+      "objeto": "cupom",
+      "papeisPermitidos": [
+        "cliente"
+      ]
+    },
+    {
+      "exigeDono": false,
+      "id": "usuario.alterar-papel",
+      "objeto": "usuario",
+      "papeisPermitidos": [
+        "admin"
+      ]
+    }
+  ],
+  "atores": [
+    {
+      "id": "cliente-a",
+      "papel": "cliente"
+    },
+    {
+      "id": "cliente-b",
+      "papel": "cliente"
+    },
+    {
+      "id": "atendente-suporte",
+      "papel": "suporte"
+    },
+    {
+      "id": "administrador",
+      "papel": "admin"
+    }
+  ],
+  "entradas": [
+    {
+      "id": "busca-q",
+      "maxLength": 200,
+      "tipo": "string"
+    },
+    {
+      "id": "pedido-itens",
+      "maxItems": 50,
+      "tipo": "array"
+    },
+    {
+      "id": "importacao-json",
+      "maxDepth": 8,
+      "maxLength": 262144,
+      "tipo": "objeto"
+    },
+    {
+      "id": "foto-produto",
+      "maxLength": 5242880,
+      "tipo": "arquivo"
+    },
+    {
+      "id": "webhook-pagamento",
+      "maxLength": 65536,
+      "timeoutMs": 5000,
+      "tipo": "requisicao"
+    },
+    {
+      "id": "relatorio-gerar",
+      "timeoutMs": 30000,
+      "tipo": "operacao"
+    },
+    {
+      "id": "quantidade-item",
+      "maximo": 999,
+      "minimo": 1,
+      "tipo": "numero"
+    }
+  ],
+  "estados": [
+    {
+      "id": "pendente"
+    },
+    {
+      "id": "pago"
+    },
+    {
+      "id": "enviado"
+    },
+    {
+      "id": "cancelado"
+    },
+    {
+      "id": "reembolsado"
+    }
+  ],
+  "limites": [
+    {
+      "id": "token-sessao-validade-segundos",
+      "unidade": "segundos",
+      "valor": 43200
+    },
+    {
+      "id": "login-tentativas-por-minuto",
+      "unidade": "tentativas/minuto por conta e IP",
+      "valor": 5
+    },
+    {
+      "id": "pagina-max-itens",
+      "unidade": "itens por pagina",
+      "valor": 100
+    }
+  ],
+  "objetos": [
+    {
+      "descricao": "Pedido de compra, com um dono (cliente) por pedido.",
+      "id": "pedido"
+    },
+    {
+      "descricao": "Cupom de desconto de uso unico.",
+      "id": "cupom"
+    },
+    {
+      "descricao": "Conta de usuario e seu papel.",
+      "id": "usuario"
+    }
+  ],
+  "papeis": [
+    {
+      "herdaDe": [],
+      "id": "visitante"
+    },
+    {
+      "herdaDe": [
+        "visitante"
+      ],
+      "id": "cliente"
+    },
+    {
+      "herdaDe": [
+        "cliente"
+      ],
+      "id": "suporte"
+    },
+    {
+      "herdaDe": [
+        "suporte"
+      ],
+      "id": "admin"
+    }
+  ],
+  "privilegedRoles": [
+    "admin"
+  ],
+  "projeto": "loja-exemplo-ficticia",
+  "regras": [
+    {
+      "descricao": "Para todo cliente A, todo cliente B diferente de A e todo pedido P de B: A nao le, nao altera e nao cancela P.",
+      "id": "INV-01",
+      "quantificadores": "para todo A, B, P: dono(P) = B e A != B implica negado(acesso(A, P))"
+    },
+    {
+      "descricao": "Nenhum papel fora de privilegedRoles alcanca o papel admin, nem por heranca direta nem indireta.",
+      "id": "INV-02",
+      "quantificadores": "para todo papel R fora de privilegedRoles: admin nao esta no fecho de herdaDe(R)"
+    },
+    {
+      "descricao": "Um cupom de uso unico e aplicado no maximo uma vez, mesmo com requisicoes simultaneas.",
+      "id": "INV-03",
+      "quantificadores": "para todo cupom C: numero de aplicacoes de C <= 1"
+    },
+    {
+      "descricao": "Pedido pago nunca volta para pendente e pedido cancelado nunca vira pago.",
+      "id": "INV-04",
+      "quantificadores": "para todo pedido P: nao existe transicao pago -> pendente nem cancelado -> pago"
+    },
+    {
+      "descricao": "Toda entrada externa tem limite numerico declarado e aplicado antes do processamento pesado.",
+      "id": "INV-05",
+      "quantificadores": "para toda entrada E declarada: existe limite do tipo de E com valor positivo"
+    }
+  ],
+  "schema": "blindagem-invariantes-v1",
+  "transicoes": [
+    {
+      "acao": "cupom.aplicar",
+      "de": "pendente",
+      "para": "pago"
+    },
+    {
+      "acao": "pedido.cancelar",
+      "de": "pendente",
+      "para": "cancelado"
+    },
+    {
+      "de": "pago",
+      "para": "enviado"
+    },
+    {
+      "de": "pago",
+      "para": "reembolsado"
+    }
+  ],
+  "transicoesProibidas": [
+    {
+      "de": "pago",
+      "para": "pendente"
+    },
+    {
+      "de": "cancelado",
+      "para": "pago"
+    },
+    {
+      "de": "reembolsado",
+      "para": "enviado"
+    },
+    {
+      "de": "enviado",
+      "para": "pendente"
+    }
+  ]
+}
