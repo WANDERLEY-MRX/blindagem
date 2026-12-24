@@ -38,10 +38,12 @@ jobs:
 
       - name: Package skill
         id: package
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
-          TAG="${{ inputs.tag || github.ref_name }}"
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then echo "Tag inválida: $TAG" >&2; exit 1; fi
           VERSION="${TAG#v}"
           SKILL_VERSION="$(node -p "require('./index.json').version")"
           if [ "$VERSION" != "$SKILL_VERSION" ]; then
