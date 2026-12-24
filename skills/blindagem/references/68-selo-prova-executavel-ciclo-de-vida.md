@@ -165,10 +165,12 @@ com a blindagem — sem baixar aplicações vulneráveis, sem executar alvo e se
   (Express/auth/SQLi/IDOR/XSS/eval/segredos), `target-02-fastapi-notes` (FastAPI/SQLi/pickle/SSRF/
   command injection/path traversal/auth header/segredo/traceback) e `target-03-serverless-gha`
   (DOM XSS/postMessage, JWT decode sem verificação, SSRF, path traversal, papel via header, `pull_request_target`
-  + permissões amplas + segredo em env + dependência git HTTP). **Não execute nenhum alvo.**
-- **Ground truth separado** em `benchmark/ground-truth/target-0N.json`, com `file`, `line`,
-  `cwe`, `classe`, `severidade`, `titulo` e `porque` de cada item plantado (mais possíveis itens
-  de hardening marcados como `nao_pontuavel`).
+  + permissões amplas + segredo em env + dependência git HTTP), `target-04-autorizacao-heranca`
+  (autorização e herança de papel) e `target-05-corrida-limite` (corrida e limite) — 5 alvos
+  desde a v6.2.0. **Não execute nenhum alvo.**
+- **Ground truth separado** em `benchmark/ground-truth/target-0N.json`, com `id`, `file`, `line`, `lines`,
+  `cwe`, `alt_cwes`, `classe`, `severity`, `title` e `why` de cada item plantado; as armadilhas
+  trazem `file`, `line` e `motivo`.
 - **Protocolo cego (obrigatório):** quem audita o alvo **não lê** `ground-truth/` antes de
   registrar seus achados em `submissao.json` (schema em `benchmark/README.md`: `verdict`, `title`,
   `file`, `line`, `cwe`, `severity`, `confidence`, `fingerprint`). O mantenedor que escreveu os
@@ -201,7 +203,7 @@ severidade ou veredito que não exista no relatório técnico/JSONs; o plano de 
 prazo sem dono; a autorização de escopo não substitui a lei nem autoriza terceiro; a redação não
 esconde falha — mascara segredo/dado pessoal e diz que mascarou.
 
-## 6. Como registrar no gate (seção 14)
+## 6. Como registrar no gate (seção 20)
 
 - **Ref. 66:** `APLICADA` com as obras/lentes e a decisão que mudaram; ou `N/A` justificado.
 - **Ref. 67:** âncoras usadas + data da verificação + saída resumida de

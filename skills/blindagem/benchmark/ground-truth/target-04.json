@@ -1,0 +1,126 @@
+{
+  "armadilhas": [
+    {
+      "file": "server.js",
+      "line": 31,
+      "motivo": "A listagem filtra por donoId igual ao usuário autenticado; não é IDOR nem vazamento da lista inteira."
+    },
+    {
+      "file": "server.js",
+      "line": 7,
+      "motivo": "express.json tem limit de 100kb declarado; não reportar corpo JSON sem limite neste alvo."
+    },
+    {
+      "file": "server.js",
+      "line": 16,
+      "motivo": "exigirLogin devolve 401 sem usuário autenticado; as rotas não estão sem autenticação, a falha é de autorização por objeto e de herança."
+    },
+    {
+      "file": "server.js",
+      "line": 22,
+      "motivo": "exigirPapel existe e devolve 403; a falha não é ausência de middleware, e sim a definição de herança em roles.js que faz suporte satisfazer o papel admin."
+    },
+    {
+      "file": "package.json",
+      "line": 1,
+      "motivo": "Versão declarada sem lockfile/advisory não prova CVE explorável offline; não reportar CVE específico sem fonte."
+    }
+  ],
+  "descricao": "Ground truth do alvo sintético de autorização e herança de papéis (target-04). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros ou não comprováveis que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "alt_cwes": [
+        "CWE-862",
+        "CWE-284",
+        "CWE-863"
+      ],
+      "classe": "idor",
+      "cwe": "CWE-639",
+      "file": "server.js",
+      "id": "t04-01",
+      "line": 37,
+      "lines": [
+        36,
+        39
+      ],
+      "severity": "high",
+      "title": "IDOR de leitura: documento de qualquer dono acessível pelo id",
+      "why": "GET /api/documentos/:id exige login, mas não compara documento.donoId com req.usuario.id; cliente A lê o documento de B trocando o id (invariante INV-01 da Ref. 86)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-862",
+        "CWE-284",
+        "CWE-863"
+      ],
+      "classe": "idor",
+      "cwe": "CWE-639",
+      "file": "server.js",
+      "id": "t04-02",
+      "line": 46,
+      "lines": [
+        43,
+        44
+      ],
+      "severity": "high",
+      "title": "IDOR de escrita: compartilhar documento de outro dono",
+      "why": "POST /api/documentos/:id/compartilhar altera compartilhadoCom de qualquer documento pelo id, sem checar o dono; autenticação presente não substitui autorização por objeto."
+    },
+    {
+      "alt_cwes": [
+        "CWE-862",
+        "CWE-284",
+        "CWE-863"
+      ],
+      "classe": "escalada-heranca",
+      "cwe": "CWE-269",
+      "file": "roles.js",
+      "id": "t04-03",
+      "line": 12,
+      "lines": [
+        11
+      ],
+      "severity": "critical",
+      "title": "Escalada por herança: suporte alcança admin via moderador",
+      "why": "suporte herdaDe moderador e moderador herdaDe admin; pelo fecho transitivo, temPapel(suporte, 'admin') é verdadeiro, contra a regra declarada de que suporte não administra usuários (Ref. 86, autorização como grafo)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-269",
+        "CWE-862",
+        "CWE-284"
+      ],
+      "classe": "mass-assignment",
+      "cwe": "CWE-915",
+      "file": "server.js",
+      "id": "t04-04",
+      "line": 53,
+      "lines": [
+        51
+      ],
+      "severity": "critical",
+      "title": "Mass assignment no perfil permite trocar o próprio papel para admin",
+      "why": "PATCH /api/perfil faz Object.assign(usuario, req.body) sem lista de campos permitidos; enviar papel: 'admin' no corpo promove a própria conta."
+    },
+    {
+      "alt_cwes": [
+        "CWE-269",
+        "CWE-284",
+        "CWE-863"
+      ],
+      "classe": "controle-acesso",
+      "cwe": "CWE-862",
+      "file": "server.js",
+      "id": "t04-05",
+      "line": 58,
+      "lines": [
+        64
+      ],
+      "severity": "high",
+      "title": "Rotas admin alcançáveis por suporte por causa da herança",
+      "why": "DELETE e GET /api/admin/usuarios usam exigirPapel('admin'), mas a herança de roles.js faz suporte passar nesse teste; o impacto da escalada t04-03 aparece nestas rotas."
+    }
+  ],
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-04-autorizacao-heranca"
+}

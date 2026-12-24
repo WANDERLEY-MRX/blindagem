@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "express": "4.19.2"
+  },
+  "description": "Fixture sintetica deliberadamente vulneravel para benchmark estatico. NAO EXECUTAR.",
+  "main": "server.js",
+  "name": "blindagem-benchmark-target-05",
+  "private": true,
+  "version": "1.0.0"
+}

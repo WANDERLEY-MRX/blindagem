@@ -4,7 +4,7 @@ Este arquivo é um gate **errado de propósito**, usado pelos testes do Lote 3 (
 
 1. Checkbox em branco (linha não marcada) — o `validate-gate.cjs` reprova.
 2. `N/A` sem justificativa na mesma linha — o `validate-gate.cjs` reprova.
-3. Veredito "COMPLETA" declarado sem a saída dos validadores registrada — defeito que o script **não** detecta sozinho (ele prova forma, não caça); quem detecta é a conferência da seção Verification do SKILL.md. Este item existe para ninguém fingir que o script cobre tudo.
+3. Veredito "COMPLETA" declarado sem a saída dos validadores registrada — defeito que o script **não** detecta sozinho (ele prova forma, não caça); quem detecta é a conferência humana do fechamento (seções 18–19 do gate) e da regra dura 1 do SKILL.md. Este item existe para ninguém fingir que o script cobre tudo.
 
 ## Trecho defeituoso (modelo do que NÃO fazer)
 - [ ] Ref. 17 Supabase a fundo + matriz de papéis (ou N/A justificado)

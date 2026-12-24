@@ -1,8 +1,8 @@
-# Auditoria-exemplo DIFF — gates das Fontes 5–6 (projeto fictício)
+# Auditoria-exemplo DIFF — gates das Fontes 5–7 (projeto fictício, recorte histórico)
 
 > **Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto.**
 
-Modelo de **forma** para o perfil DIFF com as Fontes 5–7. Projeto, commit e achados são fictícios; vereditos, gates e formato são os reais da skill.
+Modelo de **forma** para o perfil DIFF, com a tabela-resumo recortada nas Fontes 5–7 (exemplo de 2026-12-10). Projeto, commit e achados são fictícios. No gate atual (v6.2.0, 21 seções), as 15 fontes são passadas e marcadas; esta tabela não substitui o gate completo.
 
 **Projeto:** Painel Exemplo (Next.js 16 + Prisma/Postgres + Vercel) · **Perfil:** DIFF · **Perímetro:** PR #42, commit `abc1234`, 6 arquivos · **Modo:** auditoria (somente leitura) · **Data:** 2026-12-10
 
@@ -16,7 +16,7 @@ Arquivos do perímetro:
 - `app/(app)/documents/[id]/ShareButton.tsx` (novo)
 - `prisma/schema.prisma` (campo `shareToken`)
 
-Gatilhos de subida disparados (auditados em profundidade STANDARD, com as 7 fontes sobre a superfície):
+Gatilhos de subida disparados (auditados em profundidade STANDARD, com as 15 fontes sobre a superfície; tabela-resumo abaixo recorta as Fontes 5–7):
 - **Autenticação/autorização:** SIM — endpoint novo que altera documento.
 - **Segredo/telemetria:** SIM — logger novo recebendo objeto de integração.
 - **Deploy/CI:** SIM — workflow de preview alterado.
@@ -44,7 +44,7 @@ Superfícies **não auditadas** (fora do perímetro): billing, mobile, uploads, 
 | 6 | 55 segredos | APLICADA | holder `IntegrationConfig` × sink `logger.info` |
 | 6 | 56 autorização por objeto | APLICADA | teste “User A × documento de B” no endpoint de share |
 | 6 | 57 SCA/terceiros | N/A | sem dependência nova; nenhum fornecedor novo no diff |
-| 7 | 58 catálogo | N/A justificado | nenhuma classe fora das Refs. 01–57 no perímetro |
+| 7 | 58 catálogo | N/A justificado | nenhuma classe fora das demais refs (01–57, 59–88) no perímetro |
 
 Gate completo preenchido em anexo; validadores Cloudflare rodados sobre os registros da mudança (PASS) e `validate-gate.cjs` PASS.
 

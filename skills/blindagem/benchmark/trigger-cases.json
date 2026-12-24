@@ -1,0 +1,185 @@
+{
+  "schema": "blindagem-trigger-cases-v1",
+  "version": "6.2.0",
+  "nota": "Frases reais em PT-BR. devemAcordar: cada caso lista termos que precisam estar na description do SKILL.md para o agente reconhecer o pedido. naoDevemAcordar: pedidos fora do escopo, com termos que a description nao deve prometer.",
+  "devemAcordar": [
+    {
+      "frase": "está seguro esse site?",
+      "termos": [
+        "está seguro"
+      ]
+    },
+    {
+      "frase": "audita meu site antes de eu mandar pro cliente",
+      "termos": [
+        "audita meu site"
+      ]
+    },
+    {
+      "frase": "quero blindar meu app antes de publicar",
+      "termos": [
+        "blindar",
+        "antes de publicar"
+      ]
+    },
+    {
+      "frase": "aplica a blindagem nesse projeto",
+      "termos": [
+        "blindagem"
+      ]
+    },
+    {
+      "frase": "revisa esse PR procurando falha de segurança",
+      "termos": [
+        "revisa esse PR"
+      ]
+    },
+    {
+      "frase": "tem alguma vulnerabilidade nesse código?",
+      "termos": [
+        "vulnerabilidade"
+      ]
+    },
+    {
+      "frase": "acho que tem IDOR na rota de pedidos",
+      "termos": [
+        "IDOR"
+      ]
+    },
+    {
+      "frase": "confere se o RLS do Supabase está certo",
+      "termos": [
+        "RLS"
+      ]
+    },
+    {
+      "frase": "isso está de acordo com a LGPD?",
+      "termos": [
+        "LGPD"
+      ]
+    },
+    {
+      "frase": "vazou um segredo no log, e agora?",
+      "termos": [
+        "segredo"
+      ]
+    },
+    {
+      "frase": "faz uma auditoria de segurança completa",
+      "termos": [
+        "auditoria de segurança"
+      ]
+    },
+    {
+      "frase": "antes de publicar a landing, passa a blindagem",
+      "termos": [
+        "antes de publicar",
+        "blindagem"
+      ]
+    },
+    {
+      "frase": "tem XSS nesse formulário?",
+      "termos": [
+        "XSS"
+      ]
+    },
+    {
+      "frase": "revisa o GitHub Actions do deploy",
+      "termos": [
+        "GitHub Actions"
+      ]
+    },
+    {
+      "frase": "faz um threat model do fluxo de pagamento",
+      "termos": [
+        "threat model"
+      ]
+    },
+    {
+      "frase": "pentest autorizado no meu próprio sistema, com escopo",
+      "termos": [
+        "pentest autorizado"
+      ]
+    },
+    {
+      "frase": "corrige essa falha, autorizado por mim",
+      "termos": [
+        "correção autorizada"
+      ]
+    },
+    {
+      "frase": "audita essa API e me diz o que está exposto",
+      "termos": [
+        "API"
+      ]
+    }
+  ],
+  "naoDevemAcordar": [
+    {
+      "frase": "cria um logo pra minha loja",
+      "termosProibidos": [
+        "logo"
+      ]
+    },
+    {
+      "frase": "escreve um post pro Instagram",
+      "termosProibidos": [
+        "Instagram"
+      ]
+    },
+    {
+      "frase": "quanto custa anunciar no Google?",
+      "termosProibidos": [
+        "anunciar"
+      ]
+    },
+    {
+      "frase": "traduz esse texto pro inglês",
+      "termosProibidos": [
+        "traduz"
+      ]
+    },
+    {
+      "frase": "monta uma planilha de gastos do mês",
+      "termosProibidos": [
+        "planilha"
+      ]
+    },
+    {
+      "frase": "qual o melhor celular até dois mil reais?",
+      "termosProibidos": [
+        "celular"
+      ]
+    },
+    {
+      "frase": "escreve uma historia sobre o mar",
+      "termosProibidos": [
+        "historia sobre o mar"
+      ]
+    },
+    {
+      "frase": "agenda uma reunião pra amanhã",
+      "termosProibidos": [
+        "reunião"
+      ]
+    },
+    {
+      "frase": "faz o design da página inicial",
+      "termosProibidos": [
+        "design da página"
+      ]
+    },
+    {
+      "frase": "resume esse livro pra mim",
+      "termosProibidos": [
+        "resume esse livro"
+      ]
+    },
+    {
+      "frase": "corrige a ortografia desse texto",
+      "termosProibidos": [
+        "ortografia"
+      ]
+    }
+  ]
+}

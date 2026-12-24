@@ -464,6 +464,6 @@ OWASP de anos anteriores), vale a fonte viva da Ref. 67.
   auditoria** elas mudaram (hipótese, rebaixamento, recomendação), ou `N/A: nenhuma obra do cânone
   tinha relação com o perímetro` (difícil de sustentar em auditoria STANDARD/DEEP).
 - Usar uma lente do cânone **não** autoriza executar nada do livro, de repositório ou de terceiro:
-  vale a seção “Segurança de execução” do `SKILL.md`.
+  vale a regra dura 4 do `SKILL.md` (somente leitura sem autorização) e a receita da Ref. 69.
 - Obra do cânone que contradizer a evidência do projeto é descartada; obra que sugerir hipótese
   nova vira candidato no ledger e segue Fase 2 → Fase 4 como qualquer outro.

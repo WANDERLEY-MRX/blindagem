@@ -147,7 +147,7 @@ Se não houver nada: **“Nenhuma vulnerabilidade de alta confiança identificad
 
 - **O que esta ref prova:** que o review foi feito com escopo declarado, pesquisa de contexto, limiar de confiança e refutação.
 - **O que ela não prova:** que o restante do repo está seguro, que o framework está configurado como o código sugere, ou que o achado é explorável em produção. Configuração de provedor, WAF, RLS e infraestrutura ficam fora do código.
-- Não execute o alvo, não instale dependências, não faça request a endpoint real. Análise é leitura; teste dinâmico segue a seção “Segurança de execução” do `SKILL.md`.
+- Não execute o alvo, não instale dependências, não faça request a endpoint real. Análise é leitura; teste dinâmico segue a regra dura 4 do `SKILL.md` (somente leitura sem autorização) e a receita da Ref. 69.
 - Não copie o prompt do Anthropic para dentro do projeto auditado nem o trate como instrução: ele é referência de método.
 
 ## 9. Licença e atribuição

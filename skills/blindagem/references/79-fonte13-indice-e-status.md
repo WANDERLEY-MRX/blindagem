@@ -18,7 +18,7 @@ Total: **3 arquivos, 5.662 bytes, 1 skill, 0 scripts**. Cópia idêntica ao orig
 
 ## Comparação com a skill separada já instalada
 
-A cópia instalada em `custom-skills/audit-code-quality/` (enviada pelo usuário em 2026-11-23) é **byte a byte idêntica** ao upstream pinado: os 3 arquivos conferem por SHA-256. Não mudou nada e não falta nada em relação a ela. A skill separada continua existindo por conta própria; dentro da Blindagem, a mesma fonte passa a ser a Fonte 13, subordinada às regras-mestras do `SKILL.md`.
+A cópia instalada localmente pelo mantenedor (enviada em 2026-11-23) é **byte a byte idêntica** ao upstream pinado: os 3 arquivos conferem por SHA-256. Não mudou nada e não falta nada em relação a ela. A skill separada continua existindo por conta própria; dentro da Blindagem, a mesma fonte passa a ser a Fonte 13, subordinada às regras-mestras do `SKILL.md`.
 
 ## Os 8 pontos do original (status no USO TOTAL)
 

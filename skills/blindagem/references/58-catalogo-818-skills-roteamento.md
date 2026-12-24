@@ -16,7 +16,7 @@ O repositório é um **catálogo** de procedimentos de segurança escritos para 
 2. A descrição é o único texto que decide o roteamento: leia antes de abrir o `SKILL.md`.
 3. Se a descrição casar com o problema, abra **um** `SKILL.md` no repositório original e leia como procedimento de referência.
 4. Registre no gate qual skill foi consultada, para quê, e o que dela foi aplicado.
-5. Se a skill exigir ferramenta/rede/instalação, aplique a seção “Segurança de execução” do `SKILL.md` da blindagem: sem autorização, vira `needs_validation` com o passo manual.
+5. Se a skill exigir ferramenta/rede/instalação, aplique a regra dura 4 do `SKILL.md` da blindagem (somente leitura sem autorização) e a receita da Ref. 69: sem autorização, vira `needs_validation` com o passo manual.
 
 **Nunca** carregue o catálogo inteiro no contexto, nem copie 818 pastas para dentro da skill. O valor é o roteamento sob demanda.
 

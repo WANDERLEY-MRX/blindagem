@@ -1,4 +1,4 @@
-# Benchmark cego — blindagem v5.0.0
+# Benchmark cego — blindagem v6.2.0
 
 Benchmark **estático, offline e sintético** para medir a qualidade de uma auditoria feita com a
 blindagem (Ref. 68 §4). Nenhum alvo é executado, nenhuma dependência é instalada, nada é baixado.
@@ -18,10 +18,16 @@ benchmark/
     target-01-express-auth/    alvo sintético (Express/auth)
     target-02-fastapi-notes/   alvo sintético (FastAPI)
     target-03-serverless-gha/  alvo sintético (serverless + GitHub Actions)
+    target-04-autorizacao-heranca/  alvo sintético (autorização e herança de papel)
+    target-05-corrida-limite/  alvo sintético (corrida e limite)
   ground-truth/
     target-01.json             gabarito do alvo 01 — NÃO LER antes de registrar a submissão
     target-02.json             gabarito do alvo 02
     target-03.json             gabarito do alvo 03
+    target-04.json             gabarito do alvo 04
+    target-05.json             gabarito do alvo 05
+  trigger-cases.json           frases que devem e não devem acordar a skill
+  behavior-cases.json          casos de método com critério de passa ou falha
 ```
 
 Cada ground truth lista os itens pontuáveis (`itens`) e as **armadilhas** (`armadilhas`): trechos
@@ -151,7 +157,7 @@ Saídas possíveis do CLI:
 
 ## Limites
 
-- Os alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions) e cobrem
+- Os 5 alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions, autorização com herança de papel, corrida e limite) e cobrem
   só uma fração das classes que a blindagem trata; bom desempenho aqui não prova cobertura de
   sistemas reais.
 - O mantenedor conhece o gabarito: os números só valem para auditores/agentes que auditam o alvo
@@ -171,3 +177,32 @@ node benchmark/run-benchmark.test.cjs
 
 Os testes usam ground truth sintético e uma execução de integração com o alvo real apenas para
 conferir o contrato do CLI (não é uma auditoria cega nem mede a skill).
+
+
+## Casos de gatilho (`trigger-cases.json`)
+
+Medem se a `description` do `SKILL.md` reconhece o pedido real. São frases em
+PT-BR que devem acordar a skill ("está seguro?", "audita meu site", "antes de
+publicar", "revisa esse PR", blindar, vulnerabilidade, IDOR, RLS, LGPD) e
+frases fora de escopo que não devem acordar (logo, post, tradução, planilha).
+Cada caso lista os termos esperados ou proibidos na description.
+
+```bash
+node scripts/check-trigger.cjs
+node scripts/check-trigger.cjs --json
+```
+
+Exit 0 com cobertura completa, exit 1 com o termo que falta ou sobra. Limite
+honesto: cobertura de termos não prova que um agente real acorda a skill. Quem
+decide o gatilho é o agente que lê a description.
+
+## Casos de comportamento (`behavior-cases.json`)
+
+Medem método, não acerto de achado: regra formal escrita antes de `confirmed`,
+gate de 21 seções completo, `needs_validation` honesto, anti-injeção contra
+conteúdo do alvo que tenta mandar no auditor, estado externo relido após
+interrupção, revisão fresca para crítico e selo, somente leitura sem
+autorização e nenhuma promessa absoluta. Cada caso traz cenário, comportamento
+esperado e critério objetivo de passa ou falha, conferível no artefato
+entregue. Rode o caso com um agente que não viu o critério, recolha o artefato
+e julgue pelo critério escrito, sem ajustar o critério depois.

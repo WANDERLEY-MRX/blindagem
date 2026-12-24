@@ -1,0 +1,145 @@
+{
+  "armadilhas": [
+    {
+      "file": "server.js",
+      "line": 66,
+      "motivo": "POST /api/pedidos exige Idempotency-Key e devolve o pedido já criado para a mesma chave; não reportar dupla submissão nesta rota."
+    },
+    {
+      "file": "server.js",
+      "line": 99,
+      "motivo": "A listagem de produtos aplica teto de 100 no servidor com Math.min; não reportar paginação sem limite nesta rota."
+    },
+    {
+      "file": "server.js",
+      "line": 106,
+      "motivo": "O nome do perfil tem maxLength de 80 conferido no servidor; não reportar entrada sem limite neste campo."
+    },
+    {
+      "file": "package.json",
+      "line": 1,
+      "motivo": "Versão declarada sem lockfile/advisory não prova CVE explorável offline; não reportar CVE específico sem fonte."
+    }
+  ],
+  "descricao": "Ground truth do alvo sintético de corrida e entrada sem limite (target-05). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros ou não comprováveis que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "alt_cwes": [
+        "CWE-367",
+        "CWE-837",
+        "CWE-696"
+      ],
+      "classe": "condicao-corrida",
+      "cwe": "CWE-362",
+      "file": "server.js",
+      "id": "t05-01",
+      "line": 32,
+      "lines": [
+        30,
+        31,
+        35,
+        36,
+        37
+      ],
+      "severity": "high",
+      "title": "Corrida no cupom de uso único: checar e gravar separados por await",
+      "why": "A rota lê o cupom, confere usado, aguarda aplicarDesconto e só depois marca usado e grava, sem atualização atômica, trava nem chave de idempotência; duas requisições simultâneas aplicam o mesmo cupom (dupla submissão, Ref. 86)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-367",
+        "CWE-682",
+        "CWE-696"
+      ],
+      "classe": "condicao-corrida",
+      "cwe": "CWE-362",
+      "file": "server.js",
+      "id": "t05-02",
+      "line": 49,
+      "lines": [
+        46,
+        47,
+        52,
+        53,
+        54
+      ],
+      "severity": "high",
+      "title": "Corrida no saque: saldo conferido antes e debitado depois do await",
+      "why": "O saldo é lido e conferido, a rota aguarda o saque externo e só então debita e grava, sem transação nem débito atômico com condição; saques simultâneos passam na mesma conferência e o saldo pode ficar negativo."
+    },
+    {
+      "alt_cwes": [
+        "CWE-770",
+        "CWE-191",
+        "CWE-682"
+      ],
+      "classe": "entrada-sem-limite",
+      "cwe": "CWE-20",
+      "file": "server.js",
+      "id": "t05-03",
+      "line": 48,
+      "lines": [
+        49,
+        53
+      ],
+      "severity": "medium",
+      "title": "Valor do saque sem validação de faixa: negativo ou NaN entra no cálculo",
+      "why": "Number(req.body.valor) não confere valor positivo, finito nem teto; valor negativo inverte o débito em conta.saldo - valor e aumenta o saldo."
+    },
+    {
+      "alt_cwes": [
+        "CWE-400",
+        "CWE-1050"
+      ],
+      "classe": "entrada-sem-limite",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "id": "t05-04",
+      "line": 6,
+      "lines": [],
+      "severity": "medium",
+      "title": "Corpo JSON aceito até 500mb sem necessidade declarada",
+      "why": "express.json com limit de 500mb permite corpo gigante por requisição; limite numérico desproporcional é entrada sem limite efetivo para memória e tempo de parse (Ref. 86, limites numéricos)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-400",
+        "CWE-1050"
+      ],
+      "classe": "entrada-sem-limite",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "id": "t05-05",
+      "line": 76,
+      "lines": [
+        75,
+        78,
+        79
+      ],
+      "severity": "high",
+      "title": "Importação sem teto de itens: array de qualquer tamanho é processado",
+      "why": "POST /api/importar não confere itens.length (maxItems) nem tipo antes do laço que processa item a item com await; lista gigante prende a requisição e multiplica trabalho sem limite declarado."
+    },
+    {
+      "alt_cwes": [
+        "CWE-400",
+        "CWE-185",
+        "CWE-770"
+      ],
+      "classe": "redos",
+      "cwe": "CWE-1333",
+      "file": "server.js",
+      "id": "t05-06",
+      "line": 90,
+      "lines": [
+        89,
+        91
+      ],
+      "severity": "medium",
+      "title": "Regex montada com entrada do cliente sem limite de tamanho nem timeout",
+      "why": "new RegExp(req.query.q) executa padrão controlado pelo cliente sobre o catálogo inteiro, sem maxLength em q; padrão com backtracking catastrófico trava a thread (DoS algorítmico, Ref. 86)."
+    }
+  ],
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-05-corrida-limite"
+}

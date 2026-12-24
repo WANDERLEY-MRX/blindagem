@@ -2,7 +2,7 @@
 
 Modelo de **forma** — como um relatório da blindagem deve sair. Projeto, arquivos e achados são fictícios; os vereditos, a taxonomia e o crosswalk são os reais da skill.
 
-**Projeto:** Loja Exemplo (Vite + React SPA, Supabase, Vercel) · **Perfil:** standard · **Âncoras:** OWASP Top 10:2025, API Security 2023, ASVS 5.0.0
+**Projeto:** Loja Exemplo (Vite + React SPA, Supabase, Vercel) · **Perfil:** STANDARD · **Âncoras:** OWASP Top 10:2025, API Security 2023, ASVS 5.0.0
 
 ## Achados
 
