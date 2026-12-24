@@ -31,14 +31,21 @@
   <meta name="twitter:image" content="https://wanderley-mrx.github.io/blindagem/assets/og.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"SoftwareApplication","name":"Blindagem","applicationCategory":"SecurityApplication","operatingSystem":"Claude Code, Codex, Cursor, OpenCode","softwareVersion":"6.1.0","url":"https://wanderley-mrx.github.io/blindagem/","downloadUrl":"https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.1.0","codeRepository":"https://github.com/WANDERLEY-MRX/blindagem","inLanguage":"pt-BR","description":"Skill de auditoria de segurança (AppSec) para agentes de IA: 15 fontes, 85 referências, gate de 20 seções, achado confirmado só com traço do ataque.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"screenshot":"https://wanderley-mrx.github.io/blindagem/assets/og.png","dateModified":"2026-12-23","sameAs":["https://github.com/WANDERLEY-MRX/blindagem"],"author":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"featureList":"Auditoria AppSec somente leitura, 15 fontes item por item, gate de 20 seções, achado confirmado só com traço do ataque, OWASP Top 10:2025, ASVS 5.0, Supabase/RLS, LGPD, revisão de PR, threat model"},
+    {"@type":"SoftwareApplication","name":"Blindagem","applicationCategory":"SecurityApplication","operatingSystem":"Claude Code, Codex, Cursor, OpenCode","softwareVersion":"6.1.0","url":"https://wanderley-mrx.github.io/blindagem/","downloadUrl":"https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.1.0","codeRepository":"https://github.com/WANDERLEY-MRX/blindagem","inLanguage":"pt-BR","description":"Skill de auditoria de segurança (AppSec) para agentes de IA: 15 fontes, 85 referências, gate de 20 seções, achado confirmado só com traço do ataque.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"screenshot":"https://wanderley-mrx.github.io/blindagem/assets/og.png","dateModified":"2026-12-23","sameAs":["https://github.com/WANDERLEY-MRX/blindagem"],"author":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"featureList":"Auditoria AppSec somente leitura, 15 fontes item por item, gate de 20 seções, achado confirmado só com traço do ataque, OWASP Top 10:2025, OWASP API Security 2023, ASVS 5.0, Supabase/RLS, LGPD, GitHub Actions, SAST, SCA, revisão de PR, threat model, vibe coding, segurança de agentes e MCP"},
     {"@type":"WebSite","name":"Blindagem","url":"https://wanderley-mrx.github.io/blindagem/","inLanguage":"pt-BR","publisher":{"@type":"Person","name":"Wanderley","url":"https://github.com/WANDERLEY-MRX"}},
     {"@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"O que ela faz, na prática?","acceptedAnswer":{"@type":"Answer","text":"Mapeia, caça, refuta e entrega veredito com traço."}},
-      {"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"Baixar é grátis: repo público. Fontes com licença dos autores; material original ainda sem licença aberta."}},
-      {"@type":"Question","name":"Ela mexe no meu código?","acceptedAnswer":{"@type":"Answer","text":"Não. Só lê. Correção só com sua ordem, com teste e re-scan."}},
-      {"@type":"Question","name":"Funciona no meu agente?","acceptedAnswer":{"@type":"Answer","text":"Claude Code, Codex, Cursor, OpenCode e quem aceite Agent Skills."}},
-      {"@type":"Question","name":"Isso garante que meu site está seguro?","acceptedAnswer":{"@type":"Answer","text":"Não. Desconfie de quem garante. Aqui sai evidência e limite escrito."}}
+      {"@type": "Question", "name": "O que ela faz, na prática?", "acceptedAnswer": {"@type": "Answer", "text": "Mapeia, caça, refuta e entrega veredito com traço."}},
+      {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Baixar é grátis: repo público. Fontes com licença dos autores; material original ainda sem licença aberta."}},
+      {"@type": "Question", "name": "Instalei. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Peça: “audita antes de publicar”. Sai mapa, vereditos e o que falta confirmar."}},
+      {"@type": "Question", "name": "Ela mexe no meu código?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Só lê. Correção só com sua ordem, com teste e re-scan."}},
+      {"@type": "Question", "name": "Funciona no meu agente?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, Codex, Cursor, OpenCode e quem aceite Agent Skills."}},
+      {"@type": "Question", "name": "Isso garante que meu site está seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Desconfie de quem garante. Aqui sai evidência e limite escrito."}},
+      {"@type": "Question", "name": "De onde vêm as regras?", "acceptedAnswer": {"@type": "Answer", "text": "De 15 fontes nomeadas, com licença e commit."}},
+      {"@type": "Question", "name": "Como fico na versão nova?", "acceptedAnswer": {"@type": "Answer", "text": "Rode o comando de novo. O CI reprova versão divergente."}},
+      {"@type": "Question", "name": "Qual skill de segurança uso no Claude Code ou no Codex?", "acceptedAnswer": {"@type": "Answer", "text": "Uma que prove o que achou. A Blindagem instala com um comando, audita somente leitura e só confirma achado com traço do ataque."}},
+      {"@type": "Question", "name": "Como auditar meu site antes de publicar?", "acceptedAnswer": {"@type": "Answer", "text": "Instale a skill e peça “audita antes de publicar”. Ela mapeia telas, rotas e banco, caça vulnerabilidade e entrega veredito com evidência."}},
+      {"@type": "Question", "name": "Meu código foi gerado por IA. Está seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguém sabe sem auditar. A Blindagem procura os erros típicos do vibe coding: segredo exposto, RLS desligado e checagem só no cliente."}},
+      {"@type": "Question", "name": "O que ela cobre?", "acceptedAnswer": {"@type": "Answer", "text": "OWASP Top 10:2025 e ASVS 5.0, Supabase/RLS, LGPD, GitHub Actions, SAST/SCA, revisão de PR, threat model e segurança de agentes e MCP."}}
     ]}
   ]}
   </script>
@@ -83,7 +90,7 @@
           <span class="pill-arrow" aria-hidden="true">→</span>
         </a>
         <h1 class="reveal">Seu agente diz que está seguro.<br>A Blindagem pede a prova.</h1>
-        <p class="hero-subtitle reveal">Método e 15 fontes para auditar antes de publicar. Cada achado é testado; o que falta provar fica escrito.</p>
+        <p class="hero-subtitle reveal">A Blindagem é uma skill gratuita de auditoria de segurança para Claude Code, Codex, Cursor e OpenCode: 15 fontes, 85 referências e um gate de 20 seções auditam seu projeto antes de publicar. Achado só é confirmado com o traço do ataque; o que falta provar fica escrito.</p>
         <div class="hero-actions reveal">
           <div class="command-box command-dark">
             <span class="command-prompt" aria-hidden="true">$</span>
@@ -452,6 +459,10 @@
         <article><h3>Isso garante que meu site está seguro?</h3><p>Não. Desconfie de quem garante. Aqui sai evidência e limite escrito.</p></article>
         <article><h3>De onde vêm as regras?</h3><p>De 15 fontes nomeadas, com licença e commit.</p></article>
         <article><h3>Como fico na versão nova?</h3><p>Rode o comando de novo. O CI reprova versão divergente.</p></article>
+        <article><h3>Qual skill de segurança uso no Claude Code ou no Codex?</h3><p>Uma que prove o que achou. A Blindagem instala com um comando, audita somente leitura e só confirma achado com traço do ataque.</p></article>
+        <article><h3>Como auditar meu site antes de publicar?</h3><p>Instale a skill e peça “audita antes de publicar”. Ela mapeia telas, rotas e banco, caça vulnerabilidade e entrega veredito com evidência.</p></article>
+        <article><h3>Meu código foi gerado por IA. Está seguro?</h3><p>Ninguém sabe sem auditar. A Blindagem procura os erros típicos do vibe coding: segredo exposto, RLS desligado e checagem só no cliente.</p></article>
+        <article><h3>O que ela cobre?</h3><p>OWASP Top 10:2025 e ASVS 5.0, Supabase/RLS, LGPD, GitHub Actions, SAST/SCA, revisão de PR, threat model e segurança de agentes e MCP.</p></article>
       </div>
     </section>
 
@@ -522,6 +533,7 @@
           <a href="#exemplo">Exemplo</a>
           <a href="#instalar">Instalar</a>
           <a href="#faq">Perguntas frequentes</a>
+          <a href="guia-auditoria-seguranca-ia.html">Guia: auditar com IA antes de publicar</a>
         </div>
         <div>
           <h3>Repositório</h3>
@@ -529,6 +541,8 @@
           <a href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.1.0" target="_blank" rel="noreferrer">Release v6.1.0</a>
           <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Fontes e licenças</a>
           <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Segurança</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md" target="_blank" rel="noreferrer">Guia de instalação por agente</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/USAGE.md" target="_blank" rel="noreferrer">Como usar a auditoria</a>
           <a href="llms.txt">Para assistentes de IA (llms.txt)</a>
         </div>
       </nav>

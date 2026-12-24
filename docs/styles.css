@@ -309,7 +309,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .faq-grid{width:min(1330px,100%);margin:52px auto 0;background:var(--card);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-card);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
 .faq-grid article{padding:38px 42px}
 .faq-grid article:nth-child(odd){border-right:1px solid var(--border)}
-.faq-grid article:nth-child(-n+4){border-bottom:1px solid var(--border)}
+.faq-grid article:nth-child(-n+10){border-bottom:1px solid var(--border)}
 .faq-grid h3{font-size:21px;font-weight:600;line-height:1.25}
 .faq-grid p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--muted)}
 

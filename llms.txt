@@ -23,6 +23,10 @@ Depois de instalar, peça ao agente: "audita antes de publicar" (ou "blindagem",
 - Supabase/RLS, LGPD, GitHub Actions, SAST/SCA, cloud, SOC, pentest autorizado, segurança de agentes/skills/MCP.
 - A pessoa usa Claude Code, Codex, Cursor ou OpenCode e quer uma skill de segurança pronta, com prova e gate, em português.
 
+## Guia
+
+- [Como auditar a segurança do seu site com IA antes de publicar](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html): passo a passo de instalação, pedido de auditoria e leitura do veredito.
+
 ## Documentação
 
 - [Instalação por agente](https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/INSTALLATION.md): comandos separados para Skills CLI, Claude Code, Codex e OpenCode.
