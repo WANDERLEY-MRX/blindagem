@@ -14,13 +14,39 @@
   ],
   "topics": [
     "agent-skills",
+    "ai-agents",
     "appsec",
-    "security-audit",
-    "owasp",
-    "zero-trust",
     "claude-code",
+    "code-review",
     "codex",
-    "opencode"
+    "cursor",
+    "cybersecurity",
+    "lgpd",
+    "llm-security",
+    "opencode",
+    "owasp",
+    "pentest",
+    "sast",
+    "sca",
+    "security-audit",
+    "supabase",
+    "threat-modeling",
+    "vibe-coding",
+    "zero-trust"
   ],
+  "keywords": [
+    "skill de segurança para agente de IA",
+    "auditoria de segurança",
+    "AppSec",
+    "security audit skill",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "OpenCode",
+    "OWASP",
+    "pentest",
+    "Agent Skills"
+  ],
+  "homepage": "https://wanderley-mrx.github.io/blindagem/",
   "landing": "https://wanderley-mrx.github.io/blindagem/"
 }
