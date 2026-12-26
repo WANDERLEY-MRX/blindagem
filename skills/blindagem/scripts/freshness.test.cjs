@@ -39,15 +39,15 @@ function tmpFile(conteudo) {
   return p;
 }
 
-test("matriz real do repo é válida, tem 27 itens e todos atuais em 2026-12-18 (data da verificação)", () => {
+test("matriz real do repo é válida, tem 31 itens e todos atuais em 2026-12-26 (data da verificação)", () => {
   const dados = carregarMatriz(MATRIZ);
   assert.deepEqual(validarMatriz(dados), []);
   const r = avaliarMatriz(dados, "2026-12-18");
   assert.equal(r.ok, true);
-  assert.equal(r.resumo.total, 27);
+  assert.equal(r.resumo.total, 31);
   assert.equal(r.resumo.vencido, 0);
   assert.equal(r.resumo.revisar, 0);
-  assert.equal(r.resumo.atual, 27);
+  assert.equal(r.resumo.atual, 31);
 });
 
 test("todo id da matriz aparece na Ref. 67", () => {
@@ -95,8 +95,8 @@ test("CLI --json --date devolve JSON válido e exit 0", () => {
   assert.equal(r.status, 0, r.saida);
   const j = JSON.parse(r.saida);
   assert.equal(j.data_ref, "2026-12-18");
-  assert.equal(j.resumo.total, 27);
-  assert.equal(j.itens.length, 27);
+  assert.equal(j.resumo.total, 31);
+  assert.equal(j.itens.length, 31);
 });
 
 test("CLI com âncora vencida: exit 0 por padrão, exit 1 com --fail-on-vencido", () => {

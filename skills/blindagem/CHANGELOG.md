@@ -1,5 +1,12 @@
 # CHANGELOG — blindagem
 
+## 6.3.0 — padrões públicos de agências e promessas conferidas
+
+- **Ref. 89, padrões públicos:** NIST CSF 2.0, SP 800-53, SP 800-218 SSDF, SP 800-207 Zero Trust, CISA Secure by Design, CISA KEV, NSA IA/MCP, FBI/IC3, MITRE ATT&CK e ATLAS em síntese própria PT-BR, com URL oficial e limite honesto por fonte. Alegar endosso, selo, parceria ou certificação é proibido.
+- **Gate seção 22 (PA-01 a PA-10):** cada padrão vira linha APLICADA ou N/A justificado; `validate-gate.cjs` cobra os marcadores dentro da seção.
+- **Frescor:** 4 âncoras novas (SSDF, SP 800-207, CISA KEV, NSA MCP), 31 no total.
+- **Números da versão:** 15 fontes, Refs. 01–89, gate de 22 seções, benchmark de 5 alvos.
+
 ## 6.2.0 — núcleo enxuto, prova lógica e princípios
 
 Para quem usa: a skill acorda com as frases reais do pedido, carrega muito menos

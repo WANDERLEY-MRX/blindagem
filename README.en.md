@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Version 6.2.0" src="https://img.shields.io/badge/vers%C3%A3o-6.2.0-0a1f44?style=for-the-badge">
+  <img alt="Version 6.3.0" src="https://img.shields.io/badge/vers%C3%A3o-6.3.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -76,9 +76,9 @@ With no scope in your request, the **STANDARD** profile applies: the whole proje
 - **What still needs checking has a name.** The unproven becomes `needs_validation`, with the missing fact stated. Nothing hides in a vague "looks secure".
 - **No skipping steps.** Sources, triage, and proof are marked item by item in the gate. A blank line fails the audit.
 - **The rule comes before the finding.** Each finding starts from a written rule and, when it can be executed, from executable proof. No broken rule and no proof, no alarm.
-- **The skill measures its own mistakes.** A benchmark with 5 synthetic targets shows where it hits and where it misses, so you do not trust it blindly.
+- **The skill measures its own mistakes.** A benchmark with 5 synthetic targets and ground truth to measure errors in a blind run; no accuracy number is promised until a blind result is published.
 - **A seal needs independent review,** evidence with SHA-256 hashes, and zero confirmed `critical` or `high` findings open.
-- **Old guidance does not pass as current:** 27 anchors with a version, a primary source, and a review deadline.
+- **Old guidance does not pass as current:** 31 anchors with a version, a primary source, and a review deadline.
 - **Fixes only with your authorization:** a small patch, a regression test, and a fresh scan until `corrigido_validado`.
 
 ## Coverage
@@ -97,7 +97,7 @@ Request
   -> reconnaissance and coverage map
   -> hunt across the 15 sources
   -> adversarial validation of each finding
-  -> USO TOTAL gate with 21 sections
+  -> USO TOTAL gate with 22 sections
   -> report of what was proven and what still needs proof
 ```
 

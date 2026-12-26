@@ -27,7 +27,7 @@ Diga o alvo e o limite: o limite que você escreve é o limite que vale.
 | Modo | O que você recebe |
 |---|---|
 | Pergunta/orientação | Resposta teórica para decidir o próximo passo, sem código concreto e sem veredito de auditoria |
-| Auditoria completa | Protocolo USO TOTAL: ledger, validação adversarial, gate de 21 seções e relatório |
+| Auditoria completa | Protocolo USO TOTAL: ledger, validação adversarial, gate de 22 seções e relatório |
 | Correção | Mudança no código só depois do relatório e com a sua autorização explícita |
 | Aprendizagem | Trilha de estudo ligada à sua stack, sem nota sobre o código |
 

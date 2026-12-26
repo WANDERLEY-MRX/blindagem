@@ -8,7 +8,7 @@ const errors = [];
 const required = [
   'README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md',
   'SUPPORT.md','CHANGELOG.md','LICENSE.md','NOTICE.md','CITATION.cff','index.json',
-  'assets/banner.svg','docs/index.html','docs/styles.css','docs/app.js','docs/site-data.js','docs/assets/banner.svg','docs/assets/favicon.svg','AGENTS.md','tools/sync-site.cjs','.github/workflows/release.yml','docs/INSTALLATION.md','docs/USAGE.md','docs/ARCHITECTURE.md',
+  'assets/banner.svg','docs/index.html','docs/styles.css','docs/app.js','docs/site-data.js','docs/assets/banner.svg','docs/assets/favicon.svg','AGENTS.md','tools/sync-site.cjs','.github/workflows/release.yml','docs/INSTALLATION.md','GOVERNANCE.md','docs/PROMESSAS-E-PROVAS.md','.github/CODEOWNERS','docs/USAGE.md','docs/ARCHITECTURE.md',
   'docs/SOURCES-AND-LICENSES.md','docs/VALIDATION.md','skills/blindagem/SKILL.md',
   'skills/blindagem/README.md','skills/blindagem/CHANGELOG.md','skills/blindagem/index.json'
 ];
@@ -28,7 +28,7 @@ const refsDir = path.join(root, 'skills/blindagem/references');
 if (fs.existsSync(refsDir)) {
   const refs = fs.readdirSync(refsDir).filter((name) => /^\d{2}-.*\.md$/.test(name));
   const numbers = new Set(refs.map((name) => Number(name.slice(0, 2))));
-  for (let i = 1; i <= 88; i += 1) {
+  for (let i = 1; i <= 89; i += 1) {
     if (!numbers.has(i)) errors.push(`referência numerada ausente: ${String(i).padStart(2, '0')}`);
   }
 }
@@ -133,4 +133,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log('PASS: validate-repo — estrutura, frontmatter, 88 referências, JSON, links e higiene pública conferidos.');
+console.log('PASS: validate-repo — estrutura, frontmatter, 89 referências, JSON, links e higiene pública conferidos.');

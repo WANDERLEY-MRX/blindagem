@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.2.0",
+  "version": "6.3.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -541,9 +541,10 @@
         "cripto identidade borda deteccao DevSecOps resiliencia em sintese"
       ],
       "carregar": [
-        "references/88-principios-e-mapa.md"
+        "references/88-principios-e-mapa.md",
+        "references/89-padroes-publicos-agencias.md"
       ],
-      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 21 seções"
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 22 seções"
     }
   ]
 }

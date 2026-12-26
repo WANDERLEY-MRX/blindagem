@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-freshness-v1",
-  "verified_at": "2026-12-18",
+  "verified_at": "2026-12-26",
   "items": [
     {
       "id": "owasp-top10",
@@ -244,6 +244,42 @@
       "verificado_em": "2026-12-18",
       "cadencia_dias": 365,
       "nota": "Votação/comunidade, não estatística de incidência; atualiza hipóteses de caça."
+    },
+    {
+      "id": "nist-ssdf",
+      "nome": "NIST SP 800-218 SSDF",
+      "versao": "1.1",
+      "fonte": "https://csrc.nist.gov/projects/ssdf",
+      "verificado_em": "2026-12-26",
+      "cadencia_dias": 180,
+      "nota": "Práticas de desenvolvimento seguro; NIST não certifica produto contra o SSDF (Ref. 89)."
+    },
+    {
+      "id": "nist-800-207",
+      "nome": "NIST SP 800-207 Zero Trust",
+      "versao": "2020",
+      "fonte": "https://doi.org/10.6028/NIST.SP.800-207",
+      "verificado_em": "2026-12-26",
+      "cadencia_dias": 180,
+      "nota": "Acesso por sessão e recurso; documento de arquitetura, não selo (Ref. 89)."
+    },
+    {
+      "id": "cisa-kev",
+      "nome": "CISA KEV",
+      "versao": "catálogo vivo",
+      "fonte": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "verificado_em": "2026-12-26",
+      "cadencia_dias": 30,
+      "nota": "Vulnerabilidades exploradas no mundo real; consultar em toda auditoria e registrar a data (Ref. 89)."
+    },
+    {
+      "id": "nsa-mcp",
+      "nome": "NSA MCP Security Design Considerations",
+      "versao": "1.0 (2026)",
+      "fonte": "https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf",
+      "verificado_em": "2026-12-26",
+      "cadencia_dias": 90,
+      "nota": "Guia público de segurança de MCP; não autoriza alegar revisão ou parceria (Ref. 89)."
     }
   ]
 }

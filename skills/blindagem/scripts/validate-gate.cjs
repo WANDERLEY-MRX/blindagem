@@ -12,7 +12,7 @@
  * linha, nenhum needs_validation com severidade, as seções obrigatórias das
  * Fontes 5–15, a seção 20 (prova, frescor e selo) com as linhas
  * Ref. 66–69 e validate-seal.cjs e a seção 21 (prova lógica, Refs. 86–87;
- * gate de 21 seções desde a v6.2.0) com os marcadores PL-01 a PL-10 e as
+ * gate de 22 seções desde a v6.2.0) com os marcadores PL-01 a PL-10 e as
  * linhas obrigatórias (Ref. 86, Ref. 87, invariantes.json,
  * validate-invariants.cjs, regra dura needs_validation, contraexemplo e as
  * receitas propriedade/fuzz/concorrência/diferencial) como checkbox dentro
@@ -129,10 +129,11 @@ function validarGate(pasta) {
       ["Fechamento por perfil", /^##\s+\d+\.\s+Fechamento por perfil\b/m],
       ["Prova, frescor e selo (seção 20)", /^##\s+\d+\.\s+Prova,\s+frescor\s+e\s+selo\b/m],
       ["Prova lógica (seção 21)", /^##\s+21\.\s+Prova\s+lógica\b/m],
+      ["Padrões públicos de agências (seção 22)", /^##\s+22\.\s+Padrões\s+públicos\b/m],
     ];
     for (const [nome, regex] of secoesObrigatorias) {
       if (!regex.test(checklist)) {
-        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.2).`);
+        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.3).`);
       }
     }
     // Fonte 8 item por item: os 9 itens precisam existir como linhas do gate;
@@ -140,7 +141,7 @@ function validarGate(pasta) {
     for (let item = 1; item <= 9; item++) {
       const reItem = new RegExp(`Item #${item}\\b`);
       if (!reItem.test(checklist)) {
-        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.2).`);
+        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.3).`);
       }
     }
     // Fonte 9 domínio a domínio (desde a v5.1.0): os 10 códigos F9-01..F9-10 precisam
@@ -150,7 +151,7 @@ function validarGate(pasta) {
       const codigo = `F9-${String(dominio).padStart(2, "0")}`;
       const reDominio = new RegExp(`${codigo}\\b`);
       if (!reDominio.test(checklist)) {
-        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.2).`);
+        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.3).`);
       }
     }
     // Fontes 10-15 linha a linha: F10-01..06, F11-01..04, F12-01..26, F13-01..08, F14-01..10, F15-01..18.
@@ -158,7 +159,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= total; n++) {
         const codigo = `${prefixo}-${String(n).padStart(2, "0")}`;
         if (!new RegExp(`${codigo}\\b`).test(checklist)) {
-          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.2).`);
+          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.3).`);
         }
       }
     }
@@ -190,12 +191,12 @@ function validarGate(pasta) {
       for (const [nome, regex] of itens13) {
         if (!linhas13.some((l) => regex.test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 20 sem a linha obrigatória — ${nome} (use o template v6.2; a linha precisa ser checkbox).`
+            `checklist-uso-total.md: seção 20 sem a linha obrigatória — ${nome} (use o template v6.3; a linha precisa ser checkbox).`
           );
         }
       }
     }
-    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.2.0; gate de 21 seções):
+    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.2.0; gate de 22 seções):
     // marcadores PL-01 a PL-10 (PL = prova lógica, mesmo padrão dos marcadores
     // F9/F10 das fontes) e linhas de conteúdo obrigatórias, todos como checkbox
     // DENTRO da seção 21 — citar o termo em prosa ou em outra seção não basta.
@@ -216,7 +217,7 @@ function validarGate(pasta) {
         const codigo = `PL-${String(n).padStart(2, "0")}`;
         if (!linhas21.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 21 sem o marcador obrigatório — prova lógica ${codigo} (marque APLICADA ou N/A justificado; use o template v6.2; a linha precisa ser checkbox dentro da seção 21).`
+            `checklist-uso-total.md: seção 21 sem o marcador obrigatório — prova lógica ${codigo} (marque APLICADA ou N/A justificado; use o template v6.3; a linha precisa ser checkbox dentro da seção 21).`
           );
         }
       }
@@ -232,10 +233,20 @@ function validarGate(pasta) {
         ["receita de concorrência (Ref. 87)", /concorrência/i],
         ["receita diferencial (Ref. 87)", /diferencial/i],
       ];
+    const inicio22 = linhasChecklist.findIndex((l) => /^##\s+22\.\s+Padrões\s+públicos\b/.test(l));
+    if (inicio22 >= 0) {
+      const linhas22 = linhasChecklist.slice(inicio22 + 1).filter((l) => /^\s*- \[[ xX]\]/.test(l));
+      for (let n = 1; n <= 10; n++) {
+        const codigo = `PA-${String(n).padStart(2, "0")}`;
+        if (!linhas22.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
+          erros.push(`checklist-uso-total.md: seção 22 sem o marcador obrigatório — padrões públicos ${codigo} (marque APLICADA ou N/A justificado; use o template v6.3; a linha precisa ser checkbox dentro da seção 22).`);
+        }
+      }
+    }
       for (const [nome, regex] of itens21) {
         if (!linhas21.some((l) => regex.test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 21 sem a linha obrigatória — ${nome} (use o template v6.2; a linha precisa ser checkbox dentro da seção 21).`
+            `checklist-uso-total.md: seção 21 sem a linha obrigatória — ${nome} (use o template v6.3; a linha precisa ser checkbox dentro da seção 21).`
           );
         }
       }
@@ -274,7 +285,7 @@ function validarGate(pasta) {
 const AJUDA = [
   "Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>",
   "A pasta deve conter checklist-uso-total.md (preenchido), findings.json e coverage-ledger.json.",
-  "Exit 0 com PASS quando o gate de 21 seções está formalmente completo; exit 1 com FAIL e um motivo por linha.",
+  "Exit 0 com PASS quando o gate de 22 seções está formalmente completo; exit 1 com FAIL e um motivo por linha.",
   LIMITE,
 ].join("\n");
 

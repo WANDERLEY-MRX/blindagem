@@ -291,3 +291,6 @@ de nova edição.
   âncoras que a mudança usa.
 - Achado que depende de lei/prazo (CRA, DORA, AI Act, LGPD/ANPD) cita a norma, a data e o limite
   de “não é parecer jurídico”.
+
+
+Âncoras adicionadas na v6.3.0 (Ref. 89): `nist-ssdf`, `nist-800-207`, `cisa-kev` e `nsa-mcp`, conferidas em 2026-12-26 nas fontes oficiais.

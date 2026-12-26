@@ -3,7 +3,7 @@
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
-//  2. as Refs. 01–88 existem no disco (88 ou 89 arquivos, prefixo 70 pode vir duplicado) e todas estão no index.json;
+//  2. as Refs. 01–89 existem no disco (89 ou 90 arquivos, prefixo 70 pode vir duplicado) e todas estão no index.json;
 //  3. contagem de arquivos em references/cloudflare-originais/ bate com o declarado no SKILL.md;
 //  4. licenças, NOTICE, índice e MANIFEST das Fontes 5–13 (originais MIT/Apache das Fontes 8–11 e 13 incluídos) e declaração das Fontes 8–15 (Refs. 59–65, 70–72, 74–85) existem e o manifesto bate arquivo a arquivo;
 //  5. o gate traz os 9 itens da Fonte 8, os 10 domínios da Fonte 9 (F9-01 a F9-10), Fonte 10 (F10-01 a F10-06), Fonte 11 (F11-01 a F11-04), Fonte 12 (F12-01 a F12-26), Fonte 13 (F13-01 a F13-08), Fonte 14 (F14-01 a F14-10), Fonte 15 (F15-01 a F15-18), a seção 20 (prova, frescor e selo) e a seção 21 (prova lógica, PL-01 a PL-10);
@@ -51,19 +51,19 @@ if (mSkill && retrieval.version !== mSkill[1]) errors.push(`versão divergente: 
 if (mSkill && mChange && mChange[1] !== mSkill[1]) errors.push(`versão divergente: SKILL.md=${mSkill[1]} CHANGELOG=${mChange[1]}`);
 if (errors.length === 0) ok.push(`versão consistente: ${mSkill[1]} (SKILL.md = index.json = retrieval-manifest.json = CHANGELOG.md)`);
 
-// 2. Refs no disco × index.json (01–88, prefixos distintos; o prefixo 70 tem dois arquivos)
+// 2. Refs no disco × index.json (01–89, prefixos distintos; o prefixo 70 tem dois arquivos)
 const refFiles = fs.readdirSync(path.join(root, 'references')).filter(f => /^\d+-.*\.md$/.test(f)).sort();
 const indexed = new Set((index.references || []).map(r => path.basename(r.file)));
 for (const f of refFiles) if (!indexed.has(f)) errors.push(`referência fora do index.json: references/${f}`);
 for (const f of indexed) if (f.endsWith('.md') && !refFiles.includes(f)) errors.push(`index.json aponta referência inexistente: ${f}`);
 const prefixos = new Set(refFiles.map(f => f.slice(0, 2)));
-for (let n = 1; n <= 88; n++) {
+for (let n = 1; n <= 89; n++) {
   const p = String(n).padStart(2, '0');
   if (!prefixos.has(p)) errors.push(`referência numerada ausente: references/${p}-*.md`);
 }
-if (prefixos.size !== 88) errors.push(`esperados 88 prefixos distintos de referência (01–88), encontrados ${prefixos.size}`);
-if (refFiles.length < 88 || refFiles.length > 89) errors.push(`esperados 88 ou 89 arquivos numerados (01–88, prefixo 70 pode vir duplicado), encontrados ${refFiles.length}`);
-if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados, prefixos 01–88${refFiles.length === 89 ? ' (70 duplicado)' : ''}, todos no index.json`);
+if (prefixos.size !== 89) errors.push(`esperados 89 prefixos distintos de referência (01–89), encontrados ${prefixos.size}`);
+if (refFiles.length < 89 || refFiles.length > 90) errors.push(`esperados 89 ou 90 arquivos numerados (01–89, prefixo 70 pode vir duplicado), encontrados ${refFiles.length}`);
+if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados, prefixos 01–89${refFiles.length === 90 ? ' (70 duplicado)' : ''}, todos no index.json`);
 
 // 3. Contagem Cloudflare
 const cfCount = fs.readdirSync(path.join(root, 'references', 'cloudflare-originais')).length;

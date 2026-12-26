@@ -1,6 +1,6 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v6.2.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-88: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 canone de 10 livros (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88). Gate templates/checklist-uso-total.md com 21 secoes; benchmark com 5 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.3.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-89: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 canone de 10 livros (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88) e padroes publicos de agencias NIST/CISA/NSA/FBI-IC3/MITRE traduzidos em regra, sem endosso (Ref. 89). Gate templates/checklist-uso-total.md com 22 secoes; benchmark com 5 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
   "domain": "cybersecurity",
   "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0; Fonte 13 MIT; Fonte 14 sintese propria de livros; Fonte 15 MIT (sintese propria, sem copia vendorizada)",
   "name": "blindagem",
@@ -807,6 +807,10 @@
     {
       "file": "references/88-principios-e-mapa.md",
       "title": "Principios destilados CIA Zero Trust cripto identidade DevSecOps resiliencia e mapa das 15 fontes precedencia"
+    },
+    {
+      "file": "references/89-padroes-publicos-agencias.md",
+      "title": "Padroes publicos NIST CSF SSDF Zero Trust CISA Secure by Design KEV NSA MCP FBI IC3 MITRE ATTACK ATLAS sem endosso"
     }
   ],
   "subdomain": "application-security",
@@ -828,7 +832,7 @@
     "templates/estado-auditoria.json",
     "templates/invariantes.json"
   ],
-  "version": "6.2.0",
+  "version": "6.3.0",
   "scripts": [
     "scripts/check-skill.cjs",
     "scripts/cloudflare-validate.cjs",

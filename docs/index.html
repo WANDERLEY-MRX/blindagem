@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Blindagem: skill de segurança para agente de IA</title>
-  <meta name="description" content="Skill gratuita de auditoria de segurança para Claude Code, Codex, Cursor e OpenCode. 15 fontes, 88 referências, gate de 21 seções e prova do ataque.">
+  <meta name="description" content="Skill gratuita de auditoria de segurança para Claude Code, Codex, Cursor e OpenCode. 15 fontes, 89 referências, gate de 22 seções e prova do ataque.">
   <meta name="theme-color" content="#010409">
   <link rel="canonical" href="https://wanderley-mrx.github.io/blindagem/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Blindagem para assistentes de IA (llms.txt)">
@@ -26,11 +26,11 @@
   <meta property="og:image:alt" content="Blindagem: skill de auditoria de segurança para agente de IA">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blindagem: auditoria de segurança para o seu agente de IA">
-  <meta name="twitter:description" content="15 fontes, 88 referências e um gate de 21 seções para auditar antes de publicar. Instale com npx skills add WANDERLEY-MRX/blindagem --skill blindagem">
+  <meta name="twitter:description" content="15 fontes, 89 referências e um gate de 22 seções para auditar antes de publicar. Instale com npx skills add WANDERLEY-MRX/blindagem --skill blindagem">
   <meta name="twitter:image" content="https://wanderley-mrx.github.io/blindagem/assets/og.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"SoftwareApplication","name":"Blindagem","@id":"https://wanderley-mrx.github.io/blindagem/#blindagem","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"6.2.0","url":"https://wanderley-mrx.github.io/blindagem/","downloadUrl":"https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0","codeRepository":"https://github.com/WANDERLEY-MRX/blindagem","inLanguage":"pt-BR","description":"Skill de auditoria de segurança (AppSec) para agentes de IA: 15 fontes, 88 referências, gate de 21 seções, achado confirmado só com traço do ataque, para decidir o que corrigir antes de publicar.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"screenshot":"https://wanderley-mrx.github.io/blindagem/assets/og.png","dateModified":"2026-12-26","sameAs":["https://github.com/WANDERLEY-MRX/blindagem","https://skillsmp.com/creators/wanderley-mrx/blindagem/skills-blindagem","https://askill.sh/skills/706508"],"author":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"featureList":"Auditoria AppSec somente leitura, 15 fontes nomeadas, gate de 21 seções, achado confirmado só com traço do ataque, OWASP Top 10:2025, OWASP API Security 2023, ASVS 5.0, Supabase/RLS, LGPD, GitHub Actions, SAST, SCA, revisão de PR, threat model, vibe coding, segurança de agentes e MCP"},
+    {"@type":"SoftwareApplication","name":"Blindagem","@id":"https://wanderley-mrx.github.io/blindagem/#blindagem","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"6.3.0","url":"https://wanderley-mrx.github.io/blindagem/","downloadUrl":"https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.3.0","codeRepository":"https://github.com/WANDERLEY-MRX/blindagem","inLanguage":"pt-BR","description":"Skill de auditoria de segurança (AppSec) para agentes de IA: 15 fontes, 89 referências, gate de 22 seções, achado confirmado só com traço do ataque, para decidir o que corrigir antes de publicar.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"screenshot":"https://wanderley-mrx.github.io/blindagem/assets/og.png","dateModified":"2026-12-26","sameAs":["https://github.com/WANDERLEY-MRX/blindagem","https://skillsmp.com/creators/wanderley-mrx/blindagem/skills-blindagem","https://askill.sh/skills/706508"],"author":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"featureList":"Auditoria AppSec somente leitura, 15 fontes nomeadas, gate de 22 seções, achado confirmado só com traço do ataque, OWASP Top 10:2025, OWASP API Security 2023, ASVS 5.0, Supabase/RLS, LGPD, GitHub Actions, SAST, SCA, revisão de PR, threat model, vibe coding, segurança de agentes e MCP"},
     {"@type":"WebSite","@id":"https://wanderley-mrx.github.io/blindagem/#site","name":"Blindagem","url":"https://wanderley-mrx.github.io/blindagem/","inLanguage":"pt-BR","publisher":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"}},
     {"@type":"FAQPage","mainEntity":[
       {"@type": "Question", "name": "O que ela faz, na prática?", "acceptedAnswer": {"@type": "Answer", "text": "Mapeia seu projeto, caça vulnerabilidade e entrega veredito com o traço do ataque. Você sabe o que corrigir primeiro."}},
@@ -81,15 +81,15 @@
     <section class="hero" id="topo" data-header-theme="dark">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
-        <a class="hero-pill reveal" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0" target="_blank" rel="noreferrer">
+        <a class="hero-pill reveal" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.3.0" target="_blank" rel="noreferrer">
           <span class="pill-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg>
           </span>
-          <span>Blindagem <span data-version>v6.2.0</span> já saiu</span>
+          <span>Blindagem <span data-version>v6.3.0</span> já saiu</span>
           <span class="pill-arrow" aria-hidden="true">→</span>
         </a>
         <h1 class="reveal">Seu agente diz que está seguro.<br>A Blindagem pede a prova.</h1>
-        <p class="hero-subtitle reveal">Skill gratuita de auditoria de segurança para Claude Code, Codex, Cursor e OpenCode: 15 fontes, 88 referências e um gate de 21 seções auditam seu projeto antes de publicar. Achado só é confirmado com o traço do ataque, e o que falta provar fica escrito para você decidir.</p>
+        <p class="hero-subtitle reveal">Skill gratuita de auditoria de segurança para Claude Code, Codex, Cursor e OpenCode: 15 fontes, 89 referências e um gate de 22 seções auditam seu projeto antes de publicar. Achado só é confirmado com o traço do ataque, e o que falta provar fica escrito para você decidir.</p>
         <div class="hero-actions reveal">
           <div class="command-box command-dark">
             <span class="command-prompt" aria-hidden="true">$</span>
@@ -118,7 +118,7 @@
               <span class="panel-status"><i aria-hidden="true"></i> gate</span>
             </div>
             <div class="audit-heading">
-              <p><span data-sources>15</span> fontes conferem cada achado</p>
+              <p><span data-sources>15</span> fontes passam pelo gate, item a item</p>
               <h2>Cada achado sai com<br>um veredito. E o traço.</h2>
             </div>
             <div class="verdict-grid">
@@ -141,7 +141,7 @@
                 <code>hardening note</code>
               </article>
               <article class="verdict-card hinge hinge-2">
-                <span class="verdict-label label-gate">gate de 21 seções</span>
+                <span class="verdict-label label-gate">gate de 22 seções</span>
                 <strong>PASS ou INCOMPLETA</strong>
                 <p>Se algo ficar em branco, não passa.</p>
                 <code>sem linha em branco</code>
@@ -185,12 +185,12 @@
             </div>
             <div class="verdict-grid">
               <article class="verdict-card"><span class="verdict-label label-confirmed">13/13</span><strong>Manual do Hacker</strong><p>Cada capítulo vira uma checagem.</p><code>Pruteanu</code></article>
-              <article class="verdict-card"><span class="verdict-label label-validation">21/21</span><strong>Web App Hacker's Handbook</strong><p>De 2011: exige fonte atual junto.</p><code>Stuttard · Pinto</code></article>
+              <article class="verdict-card"><span class="verdict-label label-validation">22/22</span><strong>Web App Hacker's Handbook</strong><p>De 2011: exige fonte atual junto.</p><code>Stuttard · Pinto</code></article>
               <article class="verdict-card hinge"><span class="verdict-label label-rejected">16/16</span><strong>A Arte da Invisibilidade</strong><p>O erro humano que abre a porta.</p><code>Mitnick</code></article>
               <article class="verdict-card hinge hinge-2"><span class="verdict-label label-gate">UX</span><strong>Krug · Norman · Sprint</strong><p>Tela confusa vira risco.</p><code>lente de confiança</code></article>
             </div>
             <div class="panel-footer" aria-hidden="true">
-              <span><b>10</b> livros nomeados</span><span><b>8</b> lidos capítulo a capítulo</span><span><b>2</b> só onde o tema pede</span><span><b>0</b> texto copiado</span>
+              <span><b>10</b> livros nomeados</span><span><b>8</b> com estrutura conferida capítulo a capítulo</span><span><b>2</b> só onde o tema pede</span><span><b>0</b> texto copiado</span>
             </div>
           </section>
 
@@ -207,7 +207,7 @@
             <div class="verdict-grid">
               <article class="verdict-card"><span class="verdict-label label-confirmed">atual</span><strong>Regra vencida não vale</strong><p>Versão antiga da regra não entra.</p><code>fonte atual junto</code></article>
               <article class="verdict-card"><span class="verdict-label label-validation">ciclo de vida</span><strong>Achado não some</strong><p>Só fecha após o re-scan.</p><code>re-scan confirma</code></article>
-              <article class="verdict-card hinge"><span class="verdict-label label-rejected">sandbox</span><strong>Prova isolada</strong><p>Sem tocar nos seus dados.</p><code>seus dados intactos</code></article>
+              <article class="verdict-card hinge"><span class="verdict-label label-rejected">sandbox</span><strong>Prova isolada</strong><p>Receita de sandbox para executar sem tocar nos seus dados.</p><code>autorização + isolamento</code></article>
               <article class="verdict-card hinge hinge-2"><span class="verdict-label label-gate">limite</span><strong>O que não foi provado</strong><p>Fica escrito, não escondido.</p><code>limite escrito</code></article>
             </div>
             <div class="panel-footer" aria-hidden="true">
@@ -225,7 +225,7 @@
         <a class="sources-main" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">
           <span class="source-tile tile-main" aria-hidden="true">15</span>
           <span class="sources-main-text">
-            <strong>Quinze fontes. Você pode conferir todas.</strong>
+            <strong>Quinze fontes, onze cartões.</strong>
             <span>Autor e licença de cada uma, para conferir a origem.</span>
           </span>
           <span class="source-arrow" aria-hidden="true">↗</span>
@@ -234,7 +234,7 @@
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">CF</span><strong>Cloudflare</strong><span>Mapear, caçar, refutar</span><i aria-hidden="true">↗</i></a>
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">TB</span><strong>Trail of Bits</strong><span>Revisão de código a fundo</span><i aria-hidden="true">↗</i></a>
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">818</span><strong>Catálogo mukul975</strong><span>Mapa completo, nada roda</span><i aria-hidden="true">↗</i></a>
-          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">S9</span><strong>Snyk Top 9</strong><span>9 riscos conferidos um a um</span><i aria-hidden="true">↗</i></a>
+          <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">S9</span><strong>Snyk Top 9</strong><span>9 itens conferidos um a um</span><i aria-hidden="true">↗</i></a>
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">OF</span><strong>Fonte ofensiva</strong><span>191 skills de ataque mapeadas</span><i aria-hidden="true">↗</i></a>
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">BH</span><strong>Claude-BugHunter</strong><span>87 técnicas de bug bounty</span><i aria-hidden="true">↗</i></a>
           <a class="source-cell" href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer"><span class="source-tile" aria-hidden="true">SB</span><strong>Supabase oficial</strong><span>Cada usuário só vê o próprio dado</span><i aria-hidden="true">↗</i></a>
@@ -280,7 +280,7 @@
         <div class="feature-visual visual-navy" aria-hidden="true">
           <div class="mini-window tilt-left">
             <div class="mini-head"><span>mapa do projeto</span><b>no mapa</b></div>
-            <div class="ledger-row"><span>auth/session</span><i class="bar w92"></i><b>92%</b></div>
+            <div class="ledger-note">Exemplo ilustrativo de relatório</div><div class="ledger-row"><span>auth/session</span><i class="bar w92"></i><b>92%</b></div>
             <div class="ledger-row"><span>api/object-access</span><i class="bar w88"></i><b>88%</b></div>
             <div class="ledger-row"><span>database/rls</span><i class="bar w96"></i><b>96%</b></div>
             <div class="ledger-row"><span>ci/github-actions</span><i class="bar w81"></i><b>81%</b></div>
@@ -298,7 +298,7 @@
         <div class="feature-copy">
           <p class="feature-number">02</p>
           <h3>Segunda passada adversarial</h3>
-          <p>Quem valida não foi quem achou. Sem traço do ataque, o achado não ganha severidade.</p>
+          <p>Achado crítico e selo passam por revisor que não fez a caça. Sem traço do ataque, nenhum achado ganha severidade.</p>
         </div>
         <div class="feature-visual visual-dark" aria-hidden="true">
           <span class="plus-mark pm-1">+</span><span class="plus-mark pm-2">+</span><span class="plus-mark pm-3">+</span>
@@ -316,7 +316,7 @@
       <article class="feature-card reveal">
         <div class="feature-visual visual-navy" aria-hidden="true">
           <div class="mini-window tilt-left">
-            <div class="mini-head"><span>relatório final</span><b>21 seções</b></div>
+            <div class="mini-head"><span>relatório final</span><b>22 seções</b></div>
             <div class="gate-line"><span>✓</span><p>Login e sessão conferidos</p><b>FEITO</b></div>
             <div class="gate-line"><span>✓</span><p>Banco e RLS conferidos</p><b>FEITO</b></div>
             <div class="gate-line"><span>✓</span><p>Rotas e permissões conferidas</p><b>FEITO</b></div>
@@ -328,7 +328,7 @@
         <div class="feature-copy">
           <p class="feature-number">03</p>
           <h3>Gate que reprova</h3>
-          <p>As 15 fontes entram nas 21 seções do gate. Linha em branco, relatório INCOMPLETA.</p>
+          <p>As 15 fontes entram nas 22 seções do gate. Linha em branco, relatório INCOMPLETA.</p>
         </div>
       </article>
 
@@ -341,7 +341,7 @@
         <div class="feature-visual visual-dark" aria-hidden="true">
           <div class="phone-card tilt-right">
             <div class="phone-notch"></div>
-            <p class="phone-version" data-version>v6.2.0</p>
+            <p class="phone-version" data-version>v6.3.0</p>
             <h4>Ciclo de vida do achado</h4>
             <div class="life-step done"><span>✓</span><p><strong>Aberto</strong><small>evidência registrada</small></p></div>
             <div class="life-step done"><span>✓</span><p><strong>Em correção</strong><small>correção mínima aprovada</small></p></div>
@@ -367,7 +367,7 @@
       </div>
       <div class="comparison-pills reveal" aria-hidden="true">
         <span class="compare-pill pill-light">Sem a Blindagem</span>
-        <span class="compare-pill pill-dark">Com a Blindagem <span data-version>v6.2.0</span></span>
+        <span class="compare-pill pill-dark">Com a Blindagem <span data-version>v6.3.0</span></span>
       </div>
       <div class="comparison reveal">
         <article class="compare-panel" data-scroll-panel>
@@ -395,7 +395,7 @@
                 <li><b>confirmed</b>: ataque com traço</li>
                 <li><b>needs_validation</b>: fato que falta, nomeado</li>
                 <li><b>rejected</b>: barrado, fica a nota</li>
-                <li>Gate de 21 seções sem linha em branco</li>
+                <li>Gate de 22 seções sem linha em branco</li>
               </ul>
               <div class="compare-code compare-code-dark">gate: PASS · pronto para decidir</div>
               <p class="compare-text">Você sabe o que corrigir primeiro.</p>
@@ -441,12 +441,12 @@
     <!-- PAINEL ESCURO -->
     <section class="dark-panel-section" data-header-theme="light" aria-labelledby="painel-title">
       <div class="dark-panel reveal">
-        <p class="dark-eyebrow"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg></span> Blindagem <span data-version>v6.2.0</span></p>
+        <p class="dark-eyebrow"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7 20 5.6v6.1c0 4.7-3.2 8-8 9.6-4.8-1.6-8-4.9-8-9.6V5.6L12 2.7Z"/><path class="brand-check" d="m8.2 12.1 2.5 2.5 5.1-5.7"/></svg></span> Blindagem <span data-version>v6.3.0</span></p>
         <h2 id="painel-title">Uma auditoria que<br>mostra a prova</h2>
         <p class="dark-subtitle"><span data-references>88</span> referências e <span data-sources>15</span> fontes nomeadas. Você instala a versão atual, a mesma deste site.</p>
         <div class="dark-actions">
           <a class="button button-light button-arrow" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Ver o código no GitHub <span aria-hidden="true">→</span></a>
-          <a class="button button-outline" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0" target="_blank" rel="noreferrer">Release v6.2.0</a>
+          <a class="button button-outline" href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.3.0" target="_blank" rel="noreferrer">Release v6.3.0</a>
         </div>
         <div class="report-window" data-report-window>
           <div class="report-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>relatório-final.md</b><span class="report-gate">gate: PASS</span></div>
@@ -457,12 +457,12 @@
               <p class="report-line"><span class="rl-tag tag-warn">needs_validation</span> RLS depende de config fora do repo</p>
               <p class="report-line"><span class="rl-tag tag-no">rejected</span> XSS barrado pela camada de escape</p>
               <p class="report-line"><span class="rl-tag tag-ok">diff</span> patch mínimo aguardando sua autorização</p>
-              <p class="report-line"><span class="rl-tag tag-gate">gate</span> 21/21 seções preenchidas, sem linha em branco</p>
+              <p class="report-line"><span class="rl-tag tag-gate">gate</span> 21/22 seções preenchidas, sem linha em branco</p>
             </div>
             <div class="report-score" aria-hidden="true">
-              <small>Gate de 21 seções</small>
+              <small>Gate de 22 seções</small>
               <strong>PASS</strong>
-              <span>15 fontes · 88 referências</span>
+              <span>15 fontes · 89 referências</span>
             </div>
           </div>
           <div class="report-terminal" aria-hidden="true"><span>$</span> peça: audita antes de publicar<br><b>PASS</b> prova, veredito e limite no relatório</div>
@@ -492,7 +492,7 @@
 
     <!-- APOIO / FONTES -->
     <section class="support" data-header-theme="light" aria-labelledby="apoio-title">
-      <h2 class="section-title reveal" id="apoio-title">Nenhuma regra inventada aqui</h2>
+      <h2 class="section-title reveal" id="apoio-title">Regra de terceiro tem autor e licença</h2>
       <p class="section-subtitle reveal">Cada regra tem autor e licença. <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Confira a origem</a></p>
       <a class="button button-dark button-arrow reveal" href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">Ver no GitHub <span aria-hidden="true">→</span></a>
       <div class="pill-cloud reveal" aria-label="Fontes da Blindagem">
@@ -512,8 +512,8 @@
         <article>
           <span class="source-tile" aria-hidden="true">GH</span>
           <div>
-            <h3>Baixe e confira a origem <code class="code-chip">v6.2.0</code></h3>
-            <p>Release v6.2.0 com ZIP e SHA-256 para conferir o arquivo baixado.</p>
+            <h3>Baixe e confira a origem <code class="code-chip">v6.3.0</code></h3>
+            <p>Release v6.3.0 com ZIP e SHA-256 para conferir o arquivo baixado.</p>
           </div>
         </article>
         <article>
@@ -530,7 +530,7 @@
     <section class="final-cta" id="cta-final" data-header-theme="light" aria-label="Prova antes de publicar">
       <div class="final-cta-sticky">
         <div class="final-blob" aria-hidden="true"></div>
-        <p class="final-cta-small">15 fontes · 88 referências · gate de 21 seções</p>
+        <p class="final-cta-small">15 fontes · 89 referências · gate de 22 seções</p>
         <h2 class="final-cta-title">Peça a auditoria.<br>Prove antes de publicar.</h2>
       </div>
     </section>
@@ -562,7 +562,7 @@
         <div>
           <h3>Repositório</h3>
           <a href="https://github.com/WANDERLEY-MRX/blindagem" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.2.0" target="_blank" rel="noreferrer">Release v6.2.0</a>
+          <a href="https://github.com/WANDERLEY-MRX/blindagem/releases/tag/v6.3.0" target="_blank" rel="noreferrer">Release v6.3.0</a>
           <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/MANIFESTO.md" target="_blank" rel="noreferrer">Manifesto</a>
           <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md" target="_blank" rel="noreferrer">Fontes e licenças</a>
           <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Segurança</a>
@@ -573,7 +573,7 @@
       </nav>
     </div>
     <div class="footer-legal">
-      <p><strong>Blindagem</strong> <span data-version>v6.2.0</span> · feita por Wanderley</p>
+      <p><strong>Blindagem</strong> <span data-version>v6.3.0</span> · feita por Wanderley</p>
       <p>Sem promessa de segurança absoluta. Você recebe evidência e o limite do que foi provado. Atualizado em <time datetime="2026-12-24">24/12/2026</time>.</p>
     </div>
     <button type="button" class="footer-wordmark" data-back-top aria-label="Voltar ao topo">BLINDAGEM</button>

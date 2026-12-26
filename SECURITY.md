@@ -4,10 +4,10 @@
 
 | Versão | Suporte |
 |---|---|
-| 6.2.x | Sim |
+| 6.3.x | Sim |
 | Anteriores | Não |
 
-Está numa versão anterior? Atualize antes de reportar: a correção, se houver, sai na linha 6.2.x.
+Está numa versão anterior? Atualize antes de reportar: a correção, se houver, sai na linha 6.3.x.
 
 ## Reportar uma falha
 

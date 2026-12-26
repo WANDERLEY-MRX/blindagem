@@ -2,6 +2,14 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.3.0 (2026-12-26)
+
+- Padrões públicos de agências traduzidos em regra de auditoria: NIST (CSF 2.0, SP 800-53, SSDF, Zero Trust), CISA (Secure by Design e catálogo KEV de vulnerabilidades exploradas), NSA (segurança de IA e MCP), FBI/IC3 (golpe, fraude e resposta) e MITRE (ATT&CK e ATLAS), cada um com fonte oficial e limite declarado. Referência técnica pública, sem endosso, selo ou parceria alegados.
+- Gate com 22 seções: a seção nova cobra esses padrões item a item, e alegar endosso de agência reprova o relatório.
+- Promessas conferidas uma a uma contra a prova existente, em [docs/PROMESSAS-E-PROVAS.md](docs/PROMESSAS-E-PROVAS.md). O que estava acima da prova foi corrigido no site e no README: benchmark é instrumento de medição sem número de precisão prometido, revisão independente é obrigatória em achado crítico e selo, e número de ilustração vem rotulado como ilustração.
+- Governança escrita em [GOVERNANCE.md](GOVERNANCE.md) e procedência local dos arquivos da skill com `node tools/provenance.cjs` (caminho, tamanho e SHA-256, sem rede).
+- Cobertura conferível: 15 fontes, 89 referências, gate de 22 seções, 31 âncoras de frescor.
+
 ## 6.2.0 (2026-12-24)
 
 - A regra vem antes do achado: cada achado nasce de uma regra escrita, e o que não quebra regra nenhuma não vira alarme no seu relatório.

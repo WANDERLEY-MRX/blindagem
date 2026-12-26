@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v6.2 (gate obrigatório, 21 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2)
+# Checklist USO TOTAL — blindagem v6.3 (gate obrigatório, 22 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas (na seção 19, só o bloco do seu perfil) e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
@@ -258,7 +258,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
 ### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–21 deste gate preenchidas por completo para o projeto inteiro
+- [ ] Seções 1–22 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
@@ -288,3 +288,17 @@ Registro por achado (uma linha por achado no relatório ou no registro do achado
 - [ ] PL-09 Ref. 87 receita de concorrência (interleavings exercitados: operações simultâneas disputando o mesmo recurso/estado) — APLICADA / N/A: ____
 - [ ] PL-10 Ref. 87 receita diferencial (mesma entrada em duas implementações, versões ou oráculo; divergência tratada como achado ou refutada com motivo) — APLICADA / N/A: ____
 - [ ] Nenhuma receita da Ref. 87 executada fora das condições da Ref. 69 (autorização escrita + sandbox); execução que não pôde rodar está declarada e o achado que dependia dela ficou `needs_validation`, nunca `confirmed` por presunção
+
+## 22. Padrões públicos de agências (Ref. 89 — obrigatória em qualquer perfil; marcadores PA-01 a PA-10)
+Síntese própria de documentos públicos de NIST, CISA, NSA, FBI/IC3 e MITRE. Citar como referência técnica é legítimo; alegar endosso, selo, parceria ou certificação de qualquer agência reprova o relatório. Cada linha é APLICADA ou N/A justificado com evidência do perímetro.
+- [ ] PA-01 NIST CSF 2.0: escopo, ativos, dono do risco e fora do perímetro declarados; evidência em detectar/responder/recuperar, não só prevenir — APLICADA / N/A: ____
+- [ ] PA-02 NIST SP 800-53: achado relevante mapeado a família de controle; menor privilégio, trilha de auditoria e privacidade conferidos — APLICADA / N/A: ____
+- [ ] PA-03 NIST SSDF (SP 800-218): requisito de segurança, critério de reprovação no CI, inventário de componentes e procedência da release conferidos — APLICADA / N/A: ____
+- [ ] PA-04 NIST SP 800-207 Zero Trust: acesso por sessão e recurso testado como se o atacante já estivesse dentro; token eterno e chave mestra tratados como achado — APLICADA / N/A: ____
+- [ ] PA-05 CISA Secure by Design: padrão de fábrica seguro (MFA, log, cripto, permissão mínima) e classe de falha eliminada no padrão, não só na instância — APLICADA / N/A: ____
+- [ ] PA-06 CISA KEV: dependências e componentes cruzados com o catálogo de vulnerabilidades exploradas, data da consulta registrada; item no KEV no topo da fila — APLICADA / N/A: ____
+- [ ] PA-07 NSA IA/MCP: inventário de ferramentas e permissões, saída de ferramenta como entrada não confiável, parâmetro validado, execução isolada e chamada registrada — APLICADA / N/A: ____
+- [ ] PA-08 FBI/IC3: caminho do dinheiro com confirmação por canal separado, SPF/DKIM/DMARC, backup isolado com restauração testada e plano de incidente escrito — APLICADA / N/A: ____
+- [ ] PA-09 MITRE ATT&CK: achado descrito pelo caminho do atacante e detecção testada (qual log acende, quem recebe) — APLICADA / N/A: ____
+- [ ] PA-10 MITRE ATLAS: threat model de IA com prompt injection, envenenamento de contexto e abuso de ferramenta; dado separado de instrução — APLICADA / N/A: ____
+- [ ] Nenhuma alegação de endosso, selo, parceria ou certificação de agência no relatório; fonte citada só como referência técnica pública

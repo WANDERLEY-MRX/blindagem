@@ -170,6 +170,17 @@ const CHECKLIST_COMPLETO = [
   "- [x] PL-08 Ref. 87 receita de fuzz — N/A: sem parser ou fronteira de entrada nesta fixture",
   "- [x] PL-09 Ref. 87 receita de concorrência — N/A: sem recurso disputado nesta fixture",
   "- [x] PL-10 Ref. 87 receita diferencial — N/A: sem segunda implementação ou oráculo nesta fixture",
+  "## 22. Padrões públicos de agências (Ref. 89)",
+  "- [x] PA-01 padrão conferido — APLICADA",
+  "- [x] PA-02 padrão conferido — APLICADA",
+  "- [x] PA-03 padrão conferido — APLICADA",
+  "- [x] PA-04 padrão conferido — APLICADA",
+  "- [x] PA-05 padrão conferido — APLICADA",
+  "- [x] PA-06 padrão conferido — APLICADA",
+  "- [x] PA-07 padrão conferido — APLICADA",
+  "- [x] PA-08 padrão conferido — APLICADA",
+  "- [x] PA-09 padrão conferido — APLICADA",
+  "- [x] PA-10 padrão conferido — APLICADA",
   "",
 ].join("\n");
 
