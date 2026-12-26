@@ -218,6 +218,7 @@
       const target = document.getElementById(button.dataset.copyTarget);
       if (!target) return;
       const text = target.textContent.trim();
+      let copied = true;
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -228,18 +229,18 @@
         area.style.opacity = '0';
         document.body.appendChild(area);
         area.select();
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
         area.remove();
       }
       if (label) {
         const original = label.textContent;
         const copyIcon = button.querySelector('.copy-icon');
         const checkIcon = button.querySelector('.check-icon');
-        label.textContent = 'Copiado';
+        label.textContent = copied ? 'Copiado' : 'Copie manualmente';
         button.classList.add('is-copied');
         if (copyIcon) copyIcon.setAttribute('hidden', '');
         if (checkIcon) checkIcon.removeAttribute('hidden');
-        button.setAttribute('aria-label', 'Comando copiado');
+        button.setAttribute('aria-label', copied ? 'Comando copiado' : 'Não foi possível copiar. Selecione o comando e copie manualmente.');
         window.setTimeout(() => {
           label.textContent = original;
           button.classList.remove('is-copied');

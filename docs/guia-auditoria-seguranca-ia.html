@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Como auditar a segurança do seu site com IA antes de publicar: Blindagem</title>
-  <meta name="description" content="Guia direto para auditar antes de publicar: instale a skill Blindagem no Claude Code, Codex, Cursor ou OpenCode, peça a auditoria e veja o que corrigir primeiro. 15 fontes, 88 referências, gate de 21 seções, somente leitura.">
+  <title>Auditar a segurança do site com IA antes de publicar | Blindagem</title>
+  <meta name="description" content="Instale a Blindagem no seu agente de IA, peça a auditoria antes de publicar e corrija primeiro o que tem prova. 15 fontes, 88 referências, somente leitura.">
   <meta name="theme-color" content="#010409">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html">
@@ -17,11 +17,17 @@
   <meta property="og:title" content="Como auditar a segurança do seu site com IA antes de publicar">
   <meta property="og:description" content="Um comando instala, um pedido audita. Achado só confirmado com traço do ataque.">
   <meta property="og:image" content="https://wanderley-mrx.github.io/blindagem/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blindagem: skill de auditoria de segurança para agente de IA">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como auditar a segurança do seu site com IA antes de publicar">
+  <meta name="twitter:description" content="Um comando instala, um pedido audita. Achado só confirmado com traço do ataque.">
   <meta name="twitter:image" content="https://wanderley-mrx.github.io/blindagem/assets/og.png">
+  <meta name="twitter:image:alt" content="Blindagem: skill de auditoria de segurança para agente de IA">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"Article","headline":"Como auditar a segurança do seu site com IA antes de publicar","inLanguage":"pt-BR","datePublished":"2026-12-23","dateModified":"2026-12-24","author":{"@type":"Person","name":"Wanderley","url":"https://github.com/WANDERLEY-MRX"},"mainEntityOfPage":"https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html","about":{"@type":"SoftwareApplication","name":"Blindagem","url":"https://wanderley-mrx.github.io/blindagem/"}},
+    {"@type":"Article","headline":"Como auditar a segurança do seu site com IA antes de publicar","description":"Guia para auditar um projeto com a skill Blindagem antes de publicar: instalar, pedir a auditoria e ler o veredito com prova.","image":"https://wanderley-mrx.github.io/blindagem/assets/og.png","inLanguage":"pt-BR","datePublished":"2026-12-23","dateModified":"2026-12-26","author":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"publisher":{"@type":"Person","name":"WANDERLEY-MRX","url":"https://github.com/WANDERLEY-MRX"},"mainEntityOfPage":"https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html","about":{"@type":"SoftwareApplication","name":"Blindagem","url":"https://wanderley-mrx.github.io/blindagem/"}},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Blindagem","item":"https://wanderley-mrx.github.io/blindagem/"},{"@type":"ListItem","position":2,"name":"Guia de auditoria de segurança com IA","item":"https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html"}]},
     {"@type":"HowTo","name":"Auditar um projeto com a skill Blindagem","step":[
       {"@type":"HowToStep","name":"Instale a skill","text":"Rode npx skills add WANDERLEY-MRX/blindagem --skill blindagem no seu agente (Claude Code, Codex, Cursor ou OpenCode)."},
@@ -32,14 +38,14 @@
   ]}
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="guia.css">
+  <link rel="stylesheet" href="guia.css?v=20261226-design-seo">
 </head>
 <body>
   <main>
-    <a class="brand" href="./">Blindagem</a>
+    <nav class="breadcrumb" aria-label="Você está aqui"><a href="./">Blindagem</a> <span aria-hidden="true">/</span> <span aria-current="page">Guia de auditoria</span></nav>
     <h1>Como auditar a segurança do seu site com IA antes de publicar</h1>
     <p class="lead">A forma curta: instale a skill <strong>Blindagem</strong> no seu agente de IA e peça “audita antes de publicar”. Ela mapeia o projeto, caça vulnerabilidade com 15 fontes e 88 referências, e só confirma um achado quando mostra o traço do ataque, para você corrigir primeiro o que um atacante alcançaria. É gratuita, somente leitura e funciona no Claude Code, Codex, Cursor e OpenCode.</p>
-    <p class="meta">Por Wanderley · atualizado em <time datetime="2026-12-24">24/12/2026</time> · versão v6.2.0</p>
+    <p class="meta">Por Wanderley · atualizado em <time datetime="2026-12-26">26/12/2026</time> · versão v6.2.0</p>
 
     <h2>Qual skill de segurança uso no meu agente?</h2>
     <p>Uma que prove o que achou, em vez de só opinar. A Blindagem junta 15 fontes nomeadas, entre elas o método da Cloudflare, os gates da Trail of Bits, o catálogo de 818 skills da mukul975 e a revisão oficial do Supabase, num gate de 21 seções que reprova a própria auditoria quando algo fica em branco. Linha esquecida não vira silêncio no relatório. Cada fonte tem autor e licença registrados no <a href="https://github.com/WANDERLEY-MRX/blindagem/blob/main/docs/SOURCES-AND-LICENSES.md">documento de fontes e licenças</a>, para você conferir a origem de cada regra.</p>

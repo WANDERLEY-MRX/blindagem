@@ -15,7 +15,7 @@
 
 A Blindagem é uma skill de auditoria de segurança para agentes de IA: 15 fontes de AppSec, 88 referências numeradas e um gate de 21 seções que reprova a própria auditoria se algo ficar em branco. Você recebe o que foi coberto, o que foi provado e o que falta verificar. Somente leitura: seu código só muda com a sua autorização.
 
-[Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md)
+[Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) · [Guia: auditar antes de publicar](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html)
 
 ## Resposta direta
 

@@ -15,7 +15,7 @@
 
 Blindagem is a security audit skill for AI agents: 15 AppSec sources, 88 numbered references, and a 21 section gate that can fail the audit itself if anything is left blank. You get what was covered, what was proven, and what still needs checking. Read only: your code changes only with your authorization.
 
-[Landing](https://wanderley-mrx.github.io/blindagem/) · [Português](README.md) · [Installation](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources and licenses](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) (in Portuguese)
+[Landing](https://wanderley-mrx.github.io/blindagem/) · [Português](README.md) · [Installation](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources and licenses](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) (in Portuguese) · [Guide: audit before release](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html) (in Portuguese)
 
 ## Direct answer
 
