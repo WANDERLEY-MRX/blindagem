@@ -33,7 +33,15 @@ To install globally in Claude Code:
 npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g
 ```
 
-It also works with Codex, Cursor, OpenCode, and other agents that support the open Agent Skills format. Manual paths are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Codex, Cursor, and OpenCode each have their own command, because every agent stores skills in a different place:
+
+```bash
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a cursor
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode -g
+```
+
+Manual paths and other agents that support the open Agent Skills format are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 > Before you install a third party skill, read its `SKILL.md` and scripts. Nothing here runs in secret.
 

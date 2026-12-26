@@ -33,7 +33,15 @@ Para instalar globalmente no Claude Code:
 npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a claude-code -g
 ```
 
-Também funciona com Codex, Cursor, OpenCode e outros agentes compatíveis com o formato aberto Agent Skills. Caminhos manuais em [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Codex, Cursor e OpenCode têm comando próprio, porque cada agente guarda skill num lugar:
+
+```bash
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a codex
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a cursor
+npx skills add WANDERLEY-MRX/blindagem --skill blindagem -a opencode -g
+```
+
+Caminhos manuais e outros agentes compatíveis com o formato aberto Agent Skills em [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 > Antes de instalar skill de terceiro, leia o `SKILL.md` e os scripts. Aqui nada roda escondido.
 
