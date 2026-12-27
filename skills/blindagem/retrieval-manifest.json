@@ -545,7 +545,7 @@
         "references/89-padroes-publicos-agencias.md",
         "references/90-reteste-correcao-provada.md"
       ],
-      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 24 seções"
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 25 seções"
     }    ,
     {
       "id": "reteste-fechamento",
@@ -574,6 +574,20 @@
         "references/86-logica-matematica-seguranca.md"
       ],
       "gate": "seção 24 do gate (BP-01 a BP-12); padrao de prova sem promessa de invulnerabilidade, fechamento por reteste do payload original"
+    }    ,
+    {
+      "id": "arquitetura-avancada",
+      "quando": [
+        "arquitetura de seguranca avancada zero trust camadas",
+        "padrao governamental ppsi gov.br nist cisa asvs l3 slsa",
+        "identidade rede supply chain deteccao resiliencia"
+      ],
+      "carregar": [
+        "references/92-arquitetura-avancada.md",
+        "references/89-padroes-publicos-agencias.md",
+        "references/91-prova-burp-pentester.md"
+      ],
+      "gate": "seção 25 do gate (AR-01 a AR-12); controle rastreavel a fonte publica, camada sem teste conta como ausente"
     }
   ]
 }

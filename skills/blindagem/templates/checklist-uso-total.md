@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v6.4 (gate obrigatório, 24 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 desde a v6.4)
+# Checklist USO TOTAL — blindagem v6.4 (gate obrigatório, 25 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 e arquitetura avançada Ref. 92 na seção 25 desde a v6.4)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas (na seção 19, só o bloco do seu perfil) e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
@@ -258,7 +258,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
 ### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–24 deste gate preenchidas por completo para o projeto inteiro
+- [ ] Seções 1–25 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
@@ -329,3 +329,18 @@ Padrão de prova, não promessa de invulnerabilidade: nenhuma falha conhecida ab
 - [ ] BP-10 Cliente, segredos e isolamento: nada sensível no front, chave com escopo mínimo, RLS e tenant provados por teste cruzado, log sem segredo ou dado pessoal desnecessário, erro sem stack nem enumeração — APLICADA / N/A: ____
 - [ ] BP-11 Lógica matemática: invariante declarado por fluxo crítico e exercitado com property-based ou fuzz; matriz de autorização ator vezes ação vezes objeto testada nas combinações existentes; contagens conferidas contra a fonte — APLICADA / N/A: ____
 - [ ] BP-12 Fechamento por reteste: achado desta seção só fecha com reteste do payload original verde, regressão da classe inteira verde e evidência registrada; resíduo e não testado declarados, sem promessa de invulnerabilidade — APLICADA / N/A: ____
+
+## 25. Arquitetura de segurança avançada (Ref. 92 — obrigatória em qualquer perfil; marcadores AR-01 a AR-12)
+Alvo: controles e evidência acima da linha de base pública governamental e empresarial, cada controle rastreável a fonte pública nomeada (PPSI/gov.br, NIST CSF 2.0 e SP 800-53, Zero Trust SP 800-207, CISA, OWASP ASVS L3, SLSA, LGPD), sem comparação com sistema desconhecido e sem endosso alegado. Camada sem teste conta como ausente. N/A só justificado com evidência do perímetro.
+- [ ] AR-01 Ref. 92 — governança: inventário de ativos e dados, classificação, dono por ativo, threat model vivo, risco aceito assinado com prazo e métricas acompanhadas — APLICADA / N/A: ____
+- [ ] AR-02 Identidade Zero Trust: MFA resistente a phishing em acesso sensível, SSO, menor privilégio, just-in-time, revisão de acesso, conta de serviço com escopo e rotação, PAM e break-glass auditado — APLICADA / N/A: ____
+- [ ] AR-03 Rede e dispositivos: segmentação ou microsegmentação, mTLS entre serviços, saída controlada, filtro de DNS, WAF como camada extra, DDoS tratado, nada exposto sem necessidade provada — APLICADA / N/A: ____
+- [ ] AR-04 Aplicação: secure SDLC, ASVS L3 como alvo em fluxo crítico, validação total no servidor, autorização por objeto, função e tenant em matriz, cripto com gestão de chaves, segredo em cofre com rotação — APLICADA / N/A: ____
+- [ ] AR-05 Supply chain: dependência fixada e verificada, SCA, SBOM, build assinado com proveniência SLSA, CI/CD com OIDC sem chave longa, branch protection, revisão obrigatória, CODEOWNERS e push protection — APLICADA / N/A: ____
+- [ ] AR-06 Dados e LGPD: finalidade e minimização, retenção e descarte provados, backup imutável com restauração testada e tempo medido, log sem segredo nem dado pessoal desnecessário — APLICADA / N/A: ____
+- [ ] AR-07 Detecção e resposta: log centralizado e íntegro, alerta com dono e tempo de resposta, anomalia detectada, plano de incidente exercitado, forense preservada e comunicação LGPD/ANPD quando aplicável — APLICADA / N/A: ____
+- [ ] AR-08 Resiliência: RTO e RPO declarados e testados, autorização falha fechada, limite de taxa e custo, fila idempotente e falha controlada testada onde cabe — APLICADA / N/A: ____
+- [ ] AR-09 Prova contínua: pentest recorrente e após mudança relevante, divulgação responsável quando o projeto suporta, reteste de todo achado, regressão de segurança no CI e resíduo com dono e prazo — APLICADA / N/A: ____
+- [ ] AR-10 Lógica matemática: invariante por fluxo crítico declarado e exercitado com property-based ou fuzz, matrizes e contagens conferidas por script — APLICADA / N/A: ____
+- [ ] AR-11 Fonte pública de cada controle nomeada no relatório, sem alegação de endosso e sem comparação com sistema classificado ou desconhecido — APLICADA / N/A: ____
+- [ ] AR-12 Camada sem teste registrada como ausente ou needs_validation, nunca como implantada; controle novo só conta depois de exercitado e retestado — APLICADA / N/A: ____

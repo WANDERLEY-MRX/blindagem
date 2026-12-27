@@ -12,7 +12,7 @@
  * linha, nenhum needs_validation com severidade, as seções obrigatórias das
  * Fontes 5–15, a seção 20 (prova, frescor e selo) com as linhas
  * Ref. 66–69 e validate-seal.cjs e a seção 21 (prova lógica, Refs. 86–87;
- * gate de 24 seções desde a v6.2.0) com os marcadores PL-01 a PL-10 e as
+ * gate de 25 seções desde a v6.2.0) com os marcadores PL-01 a PL-10 e as
  * linhas obrigatórias (Ref. 86, Ref. 87, invariantes.json,
  * validate-invariants.cjs, regra dura needs_validation, contraexemplo e as
  * receitas propriedade/fuzz/concorrência/diferencial) como checkbox dentro
@@ -132,6 +132,7 @@ function validarGate(pasta) {
       ["Padrões públicos de agências (seção 22)", /^##\s+22\.\s+Padrões\s+públicos\b/m],
       ["Reteste e fechamento (seção 23)", /^##\s+23\.\s+Reteste\b/m],
       ["Prova contra Burp Suite (seção 24)", /^##\s+24\.\s+Prova contra Burp\b/m],
+      ["Arquitetura de segurança avançada (seção 25)", /^##\s+25\.\s+Arquitetura\b/m],
     ];
     for (const [nome, regex] of secoesObrigatorias) {
       if (!regex.test(checklist)) {
@@ -198,7 +199,7 @@ function validarGate(pasta) {
         }
       }
     }
-    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.2.0; gate de 24 seções):
+    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.2.0; gate de 25 seções):
     // marcadores PL-01 a PL-10 (PL = prova lógica, mesmo padrão dos marcadores
     // F9/F10 das fontes) e linhas de conteúdo obrigatórias, todos como checkbox
     // DENTRO da seção 21 — citar o termo em prosa ou em outra seção não basta.
@@ -271,7 +272,8 @@ function validarGate(pasta) {
     }
     const inicio24 = linhasChecklist.findIndex((l) => /^##\s+24\.\s+Prova contra Burp\b/.test(l));
     if (inicio24 >= 0) {
-      const linhas24 = linhasChecklist.slice(inicio24 + 1).filter((l) => /^\s*- \[[ xX]\]/.test(l));
+      const fim24 = linhasChecklist.findIndex((l, i) => i > inicio24 && /^##\s+/.test(l));
+      const linhas24 = linhasChecklist.slice(inicio24 + 1, fim24 < 0 ? linhasChecklist.length : fim24).filter((l) => /^\s*- \[[ xX]\]/.test(l));
       for (let n = 1; n <= 12; n++) {
         const codigo = `BP-${String(n).padStart(2, "0")}`;
         if (!linhas24.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
@@ -289,6 +291,28 @@ function validarGate(pasta) {
       for (const [nome, regex] of itens24) {
         if (!linhas24.some((l) => regex.test(l))) {
           erros.push(`checklist-uso-total.md: seção 24 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 24).`);
+        }
+      }
+    }
+    const inicio25 = linhasChecklist.findIndex((l) => /^##\s+25\.\s+Arquitetura\b/.test(l));
+    if (inicio25 >= 0) {
+      const linhas25 = linhasChecklist.slice(inicio25 + 1).filter((l) => /^\s*- \[[ xX]\]/.test(l));
+      for (let n = 1; n <= 12; n++) {
+        const codigo = `AR-${String(n).padStart(2, "0")}`;
+        if (!linhas25.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
+          erros.push(`checklist-uso-total.md: seção 25 sem o marcador obrigatório — arquitetura ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 25).`);
+        }
+      }
+      const itens25 = [
+        ["Ref. 92 (arquitetura)", /Ref\.\s*92\b/],
+        ["Zero Trust e MFA", /Zero Trust/],
+        ["supply chain SLSA", /SLSA/],
+        ["restauração testada", /restauração testada/i],
+        ["invariante exercitado", /invariante/i],
+      ];
+      for (const [nome, regex] of itens25) {
+        if (!linhas25.some((l) => regex.test(l))) {
+          erros.push(`checklist-uso-total.md: seção 25 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 25).`);
         }
       }
     }
@@ -334,7 +358,7 @@ function validarGate(pasta) {
 const AJUDA = [
   "Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>",
   "A pasta deve conter checklist-uso-total.md (preenchido), findings.json e coverage-ledger.json.",
-  "Exit 0 com PASS quando o gate de 24 seções está formalmente completo; exit 1 com FAIL e um motivo por linha.",
+  "Exit 0 com PASS quando o gate de 25 seções está formalmente completo; exit 1 com FAIL e um motivo por linha.",
   LIMITE,
 ].join("\n");
 

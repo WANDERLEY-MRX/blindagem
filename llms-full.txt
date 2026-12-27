@@ -1,6 +1,6 @@
 # Blindagem: guia completo para assistentes de IA
 
-> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA. Funciona no Claude Code, Codex, Cursor, OpenCode e em qualquer agente compatível com o formato aberto Agent Skills (SKILL.md). Ela audita um site, app, API ou repositório antes de publicar e entrega: mapa de cobertura, achados confirmados com traço do ataque, achados refutados e o que ainda falta confirmar (needs_validation). Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 91 referências numeradas e um gate de 24 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
+> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA. Funciona no Claude Code, Codex, Cursor, OpenCode e em qualquer agente compatível com o formato aberto Agent Skills (SKILL.md). Ela audita um site, app, API ou repositório antes de publicar e entrega: mapa de cobertura, achados confirmados com traço do ataque, achados refutados e o que ainda falta confirmar (needs_validation). Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 92 referências numeradas e um gate de 25 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
 
 Versão atual: v6.4.0
 Site: https://wanderley-mrx.github.io/blindagem/
@@ -45,7 +45,7 @@ Fontes nomeadas incluem Cloudflare security-audit-skill, Trail of Bits Skills, S
 1. Mapa antes da caça: telas, rotas e banco entram no ledger de cobertura, para nada ficar fora sem registro.
 2. Caça pelas 15 fontes, item por item.
 3. Validação adversarial: quem valida tenta refutar; sem traço completo do ataque, o achado não vira "confirmed" e não recebe severidade.
-4. Gate USO TOTAL de 24 seções: linha em branco reprova o relatório (INCOMPLETA).
+4. Gate USO TOTAL de 25 seções: linha em branco reprova o relatório (INCOMPLETA).
 5. Correção só com autorização, com teste de regressão e re-scan, para a correção não reabrir o problema depois.
 
 ## Perguntas frequentes
@@ -89,3 +89,8 @@ Toda correção pede um reteste: o caso que falhava roda de novo, nas mesmas con
 ## Prova contra Burp Suite e pentester profissional (v6.4.0)
 
 A superfície é testada como o atacante testaria: recon completo, proxy e headers, repeater manual em autorização, injeção, SSRF, corrida e lógica de negócio, intruder e fuzz com limite, sessão e tokens medidos, scanner e extensões como checklist de classes, Collaborator e OOB onde autorizado, isolamento de tenant por teste cruzado, invariantes de fluxo crítico e matriz de autorização completa. Nenhuma falha conhecida fica aberta sem registro e o resíduo é declarado. É padrão de prova, não promessa de invulnerabilidade. Achado só fecha com reteste do payload original e regressão da classe inteira, gate seção 24, BP-01 a BP-12.
+
+
+## Arquitetura de segurança avançada (v6.4.0)
+
+Padrão por camadas acima da linha de base pública governamental e empresarial, com cada controle rastreável a fonte pública nomeada: PPSI do governo federal brasileiro, NIST CSF 2.0 e SP 800-53, Zero Trust SP 800-207, CISA, OWASP ASVS nível 3, SLSA e LGPD. Governança com dono por ativo, identidade Zero Trust com MFA resistente a phishing, rede segmentada com mTLS, aplicação com autorização provada em matriz, supply chain assinada com SBOM, backup imutável com restauração testada, detecção com resposta exercitada, resiliência com RTO e RPO testados e prova contínua com reteste. Camada sem teste conta como ausente. Gate seção 25, AR-01 a AR-12.

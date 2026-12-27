@@ -100,7 +100,7 @@ Request
   -> reconnaissance and coverage map
   -> hunt across the 15 sources
   -> adversarial validation of each finding
-  -> USO TOTAL gate with 24 sections
+  -> USO TOTAL gate with 25 sections
   -> report of what was proven and what still needs proof
 ```
 
