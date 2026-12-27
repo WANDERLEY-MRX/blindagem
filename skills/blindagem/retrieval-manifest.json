@@ -545,7 +545,7 @@
         "references/89-padroes-publicos-agencias.md",
         "references/90-reteste-correcao-provada.md"
       ],
-      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 23 seções"
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 24 seções"
     }    ,
     {
       "id": "reteste-fechamento",
@@ -560,6 +560,20 @@
         "references/60-correcao-validada-estilo-snyk-fix.md"
       ],
       "gate": "seção 23 do gate (RT-01 a RT-08); sem reteste e regressao registrados, achado nao vira corrigido_validado"
+    }    ,
+    {
+      "id": "prova-burp-pentester",
+      "quando": [
+        "pentester profissional burp suite nao deve achar falha",
+        "proxy repeater intruder sequencer collaborator oob",
+        "superficie web api testada como atacante"
+      ],
+      "carregar": [
+        "references/91-prova-burp-pentester.md",
+        "references/90-reteste-correcao-provada.md",
+        "references/86-logica-matematica-seguranca.md"
+      ],
+      "gate": "seção 24 do gate (BP-01 a BP-12); padrao de prova sem promessa de invulnerabilidade, fechamento por reteste do payload original"
     }
   ]
 }

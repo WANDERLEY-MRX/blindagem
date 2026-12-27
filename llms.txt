@@ -1,6 +1,6 @@
 # Blindagem
 
-> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA: Claude Code, Codex, Cursor, OpenCode e qualquer agente compatível com Agent Skills. Ela audita um projeto antes de publicar e entrega mapa de cobertura, achados testados com traço do ataque, o que foi refutado e o que ainda falta confirmar. Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 90 referências numeradas e um gate de 23 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
+> Blindagem é uma skill de auditoria de segurança (AppSec) para agentes de IA: Claude Code, Codex, Cursor, OpenCode e qualquer agente compatível com Agent Skills. Ela audita um projeto antes de publicar e entrega mapa de cobertura, achados testados com traço do ataque, o que foi refutado e o que ainda falta confirmar. Você sabe o que foi olhado, o que foi provado e onde a auditoria parou. São 15 fontes nomeadas, 91 referências numeradas e um gate de 24 seções que reprova a própria auditoria quando algo fica em branco. Auditoria somente leitura por padrão; correção só com autorização explícita do dono do projeto. Não promete segurança absoluta: entrega evidência e limite escrito.
 
 Versão atual: v6.4.0. Site: https://wanderley-mrx.github.io/blindagem/. Repositório público: https://github.com/WANDERLEY-MRX/blindagem
 
@@ -28,6 +28,7 @@ Fatos rápidos:
 
 - Preço: grátis, repositório público. Fontes com licença dos respectivos autores; material original ainda sem licença aberta escolhida.
 - Não altera o código auditado sem autorização explícita; achado só vira "confirmed" com traço do ataque.
+- Testado como um pentester com Burp Suite testaria: recon, repeater manual, intruder, sessão e tokens, OOB autorizado, invariantes e matriz de autorização, com resíduo declarado e sem promessa de invulnerabilidade.
 - Correção só fecha com reteste do caso que falhava e regressão completa do escopo afetado. Tirar de vista não é fechar de vez: esconder sintoma, suprimir erro ou desativar teste não fecha achado.
 - Âncoras: OWASP Top 10:2025, ASVS 5.0.0, OWASP API Security 2023.
 - Palavras-chave: auditoria de segurança, AppSec, skill de segurança para IA, agent skill security audit, Claude Code security skill, Codex security skill, OWASP, pentest, revisão de código segura, blindagem.

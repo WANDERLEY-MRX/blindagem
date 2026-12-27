@@ -4,7 +4,8 @@
 
 - Correção só fecha com reteste: o caso que falhava roda de novo e não falha mais, a regressão completa do escopo afetado roda junto, e tirar de vista não é fechar de vez. Esconder sintoma, suprimir erro ou desativar teste não fecha achado.
 - Gate com 23 seções: a seção nova cobra reteste, regressão e evidência item a item (RT-01 a RT-08), e o validador do ciclo de vida exige `reteste` e `regressao` registrados para um achado virar `corrigido_validado`.
-- Cobertura conferível: 15 fontes, 90 referências, gate de 23 seções.
+- Prova contra Burp Suite e pentester profissional: recon, repeater, intruder, sessão, OOB, invariantes e matriz de autorização cobrados item a item no gate, seção 24 (BP-01 a BP-12). Padrão de prova com resíduo declarado, sem promessa de invulnerabilidade.
+- Cobertura conferível: 15 fontes, 91 referências, gate de 24 seções.
 
 ## 6.3.0 — padrões públicos de agências e promessas conferidas
 

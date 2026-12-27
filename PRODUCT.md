@@ -16,7 +16,7 @@ A Blindagem é uma skill de auditoria de segurança e de código para agentes de
 
 ## Positioning
 
-Quinze fontes incorporadas item a item (90 referências), gate formal com 23 seções que pode reprovar a própria auditoria, selo verificável e validadores que rodam de verdade. Skill, README, landing e release sincronizados, com CI reprovando incoerência: a página mostra o número que a skill instalada carrega.
+Quinze fontes incorporadas item a item (91 referências), gate formal com 24 seções que pode reprovar a própria auditoria, selo verificável e validadores que rodam de verdade. Skill, README, landing e release sincronizados, com CI reprovando incoerência: a página mostra o número que a skill instalada carrega.
 
 ## Operating Context
 

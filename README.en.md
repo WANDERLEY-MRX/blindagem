@@ -81,6 +81,7 @@ With no scope in your request, the **STANDARD** profile applies: the whole proje
 - **Old guidance does not pass as current:** 31 anchors with a version, a primary source, and a review deadline.
 - **Fixes only with your authorization:** a small patch, a regression test, and a fresh scan until `corrigido_validado`.
 
+- **Tested the way a pentester with Burp would test it.** Full surface recon, hand-replayed requests swapping ID, role and tenant, rate-limited brute force, measured token entropy, out-of-band callbacks where authorized, and invariants for every critical flow. No known flaw stays open unrecorded, and whatever was not tested is written down. A proof standard, not a promise of invulnerability.
 - **Out of sight is not fixed.** Every fix requires a retest of the failing case and a full regression of the affected scope. Hiding the symptom, suppressing an error, or disabling a test never closes a finding.
 
 ## Coverage
@@ -99,7 +100,7 @@ Request
   -> reconnaissance and coverage map
   -> hunt across the 15 sources
   -> adversarial validation of each finding
-  -> USO TOTAL gate with 23 sections
+  -> USO TOTAL gate with 24 sections
   -> report of what was proven and what still needs proof
 ```
 

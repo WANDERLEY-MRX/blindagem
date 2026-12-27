@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v6.4 (gate obrigatório, 23 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 desde a v6.4)
+# Checklist USO TOTAL — blindagem v6.4 (gate obrigatório, 24 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 desde a v6.4)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas (na seção 19, só o bloco do seu perfil) e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
@@ -258,7 +258,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
 ### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–23 deste gate preenchidas por completo para o projeto inteiro
+- [ ] Seções 1–24 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
@@ -314,3 +314,18 @@ Princípio: toda correção pede um reteste; testar tudo de novo; tirar de vista
 - [ ] RT-07 Evidência de reteste e regressão ligada ao `fingerprint` de cada achado no gate e no ciclo de vida; `validate-lifecycle.cjs` PASS quando houver `achados-lifecycle.json` — APLICADA / N/A: ____
 - [ ] RT-08 Publicação, se houve, conferida ao vivo como visitante depois de subir (página responde, números coerentes, links vivos), com evidência registrada — APLICADA / N/A: ____
 - [ ] Nenhum achado fechado como `corrigido_validado` sem causa tratada, reteste verde e evidência registrada; sem reteste, o estado é `corrigido_nao_validado` ou aberto, com o que falta nomeado
+
+## 24. Prova contra Burp Suite e pentester profissional (Ref. 91 — obrigatória em qualquer perfil; marcadores BP-01 a BP-12)
+Padrão de prova, não promessa de invulnerabilidade: nenhuma falha conhecida aberta, superfície testada como o atacante testaria, evidência reproduzível e resíduo declarado. Sem superfície web/API no escopo, cada linha é N/A justificado com evidência. Exploração ativa só com autorização escrita e escopo; sem autorização, o que dependia dela fica `needs_validation`.
+- [ ] BP-01 Ref. 91 — recon e mapa de superfície completos: rotas, métodos, parâmetros, headers, cookies, websockets, APIs, uploads, GraphQL, subdomínios, JS exposto, source maps, endpoints legados e versões; fora do mapa declarado — APLICADA / N/A: ____
+- [ ] BP-02 Proxy e interceptação: TLS sem downgrade, mixed content ausente, headers de segurança corretos, cache sem resposta privada, CORS sem origem refletida com credencial, clickjacking e MIME sniffing barrados — APLICADA / N/A: ____
+- [ ] BP-03 Repeater em autorização: IDOR, BOLA e BFLA testados trocando ID, papel e tenant, em leitura e escrita; mass assignment rejeitado no servidor — APLICADA / N/A: ____
+- [ ] BP-04 Repeater em injeção e servidor: SQL, NoSQL, LDAP, XPath, template e command injection, SSRF, XXE, desserialização, path traversal, open redirect, host header, smuggling e cache poisoning testados ou declarados — APLICADA / N/A: ____
+- [ ] BP-05 Lógica de negócio e corrida: preço, cupom, saldo, estado, replay e idempotência abusados em teste; race condition exercitada com requisições simultâneas onde há recurso disputado — APLICADA / N/A: ____
+- [ ] BP-06 Intruder e fuzzing: força bruta e credential stuffing com rate limit, lockout e MFA onde o risco pede; enumeração de usuário sem vazamento por mensagem ou tempo; fuzz com limite de tamanho, tipo e custo — APLICADA / N/A: ____
+- [ ] BP-07 Sessão e tokens: entropia medida, sem fixação, expiração, rotação, revogação e logout real; JWT com algoritmo fixado e claims validadas; OAuth/OIDC com redirect exato, state, PKCE e código sem replay; CSRF e cookies conferidos — APLICADA / N/A: ____
+- [ ] BP-08 Scanner e extensões como checklist de classes: scan passivo e ativo ou equivalente, Autorize, Turbo Intruder, Param Miner e DOM Invader traduzidos em teste; XSS refletido, armazenado e DOM, SSTI, prototype pollution, postMessage e DOM clobbering cobertos — APLICADA / N/A: ____
+- [ ] BP-09 Collaborator e OOB: SSRF, XXE e injeção cegos testados com callback controlado onde autorizado; webhook e callback validam origem e assinatura; sem autorização para OOB, declarado não testado — APLICADA / N/A: ____
+- [ ] BP-10 Cliente, segredos e isolamento: nada sensível no front, chave com escopo mínimo, RLS e tenant provados por teste cruzado, log sem segredo ou dado pessoal desnecessário, erro sem stack nem enumeração — APLICADA / N/A: ____
+- [ ] BP-11 Lógica matemática: invariante declarado por fluxo crítico e exercitado com property-based ou fuzz; matriz de autorização ator vezes ação vezes objeto testada nas combinações existentes; contagens conferidas contra a fonte — APLICADA / N/A: ____
+- [ ] BP-12 Fechamento por reteste: achado desta seção só fecha com reteste do payload original verde, regressão da classe inteira verde e evidência registrada; resíduo e não testado declarados, sem promessa de invulnerabilidade — APLICADA / N/A: ____
