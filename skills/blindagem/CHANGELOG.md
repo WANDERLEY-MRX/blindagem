@@ -1,5 +1,11 @@
 # CHANGELOG — blindagem
 
+## 6.4.0 (2026-12-26)
+
+- Correção só fecha com reteste: o caso que falhava roda de novo e não falha mais, a regressão completa do escopo afetado roda junto, e tirar de vista não é fechar de vez. Esconder sintoma, suprimir erro ou desativar teste não fecha achado.
+- Gate com 23 seções: a seção nova cobra reteste, regressão e evidência item a item (RT-01 a RT-08), e o validador do ciclo de vida exige `reteste` e `regressao` registrados para um achado virar `corrigido_validado`.
+- Cobertura conferível: 15 fontes, 90 referências, gate de 23 seções.
+
 ## 6.3.0 — padrões públicos de agências e promessas conferidas
 
 - **Ref. 89, padrões públicos:** NIST CSF 2.0, SP 800-53, SP 800-218 SSDF, SP 800-207 Zero Trust, CISA Secure by Design, CISA KEV, NSA IA/MCP, FBI/IC3, MITRE ATT&CK e ATLAS em síntese própria PT-BR, com URL oficial e limite honesto por fonte. Alegar endosso, selo, parceria ou certificação é proibido.

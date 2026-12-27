@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Version 6.3.0" src="https://img.shields.io/badge/vers%C3%A3o-6.3.0-0a1f44?style=for-the-badge">
+  <img alt="Version 6.4.0" src="https://img.shields.io/badge/vers%C3%A3o-6.4.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -81,6 +81,8 @@ With no scope in your request, the **STANDARD** profile applies: the whole proje
 - **Old guidance does not pass as current:** 31 anchors with a version, a primary source, and a review deadline.
 - **Fixes only with your authorization:** a small patch, a regression test, and a fresh scan until `corrigido_validado`.
 
+- **Out of sight is not fixed.** Every fix requires a retest of the failing case and a full regression of the affected scope. Hiding the symptom, suppressing an error, or disabling a test never closes a finding.
+
 ## Coverage
 
 Next.js, React, Vite, APIs, Supabase/RLS, Postgres/Neon, serverless, Vercel/Lovable, GitHub Actions, supply chain, secrets, authentication, object level authorization, uploads, LGPD, threat modeling, PR review, SCA with reachability, AI/LLM, and triage for cloud, IAM, containers, mobile, SOC, DFIR, and governance.
@@ -97,7 +99,7 @@ Request
   -> reconnaissance and coverage map
   -> hunt across the 15 sources
   -> adversarial validation of each finding
-  -> USO TOTAL gate with 22 sections
+  -> USO TOTAL gate with 23 sections
   -> report of what was proven and what still needs proof
 ```
 

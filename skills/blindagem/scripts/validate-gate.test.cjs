@@ -181,6 +181,16 @@ const CHECKLIST_COMPLETO = [
   "- [x] PA-08 padrão conferido — APLICADA",
   "- [x] PA-09 padrão conferido — APLICADA",
   "- [x] PA-10 padrão conferido — APLICADA",
+  "## 23. Reteste e fechamento (Ref. 90)",
+  "- [x] RT-01 Ref. 90 causa raiz nomeada — APLICADA",
+  "- [x] RT-02 caso que falhava reexecutado com saida registrada — APLICADA",
+  "- [x] RT-03 conferido — APLICADA",
+  "- [x] RT-04 regressão completa do escopo afetado executada — APLICADA",
+  "- [x] RT-05 conferido — APLICADA",
+  "- [x] RT-06 nada apenas tirado de vista, teste ativo — APLICADA",
+  "- [x] RT-07 conferido — APLICADA",
+  "- [x] RT-08 conferido — APLICADA",
+  "- [x] nenhum corrigido_validado sem reteste verde e evidencia — APLICADA",
   "",
 ].join("\n");
 

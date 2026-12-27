@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.3.0",
+  "version": "6.4.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -542,9 +542,24 @@
       ],
       "carregar": [
         "references/88-principios-e-mapa.md",
-        "references/89-padroes-publicos-agencias.md"
+        "references/89-padroes-publicos-agencias.md",
+        "references/90-reteste-correcao-provada.md"
       ],
-      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 22 seções"
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 23 seções"
+    }    ,
+    {
+      "id": "reteste-fechamento",
+      "quando": [
+        "correcao aplicada e achado para fechar",
+        "reteste regressao tirar de vista nao e fechar",
+        "publicacao feita conferir ao vivo"
+      ],
+      "carregar": [
+        "references/90-reteste-correcao-provada.md",
+        "references/50-correcao-provada-regressao-e-testes.md",
+        "references/60-correcao-validada-estilo-snyk-fix.md"
+      ],
+      "gate": "seção 23 do gate (RT-01 a RT-08); sem reteste e regressao registrados, achado nao vira corrigido_validado"
     }
   ]
 }

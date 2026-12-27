@@ -7,7 +7,7 @@
 // O que prova: o ciclo de vida é bem formado e coerente com os vereditos de findings.json —
 // fingerprints existem, não há duplicata, estados e transições são permitidos, o histórico é
 // encadeado (aberto → ... → estado final), risco aceito tem aprovador/justificativa/data_revisao
-// e corrigido_validado tem evidência. NÃO prova que a correção foi bem feita, nem que o
+// e corrigido_validado tem evidência, reteste do caso que falhava e regressão do escopo (Ref. 90). NÃO prova que a correção foi bem feita, nem que o
 // relatório está correto, nem que o projeto está seguro.
 // Segurança: usa somente fs/path; sem rede, sem exec, sem eval, sem env. Só lê os dois JSONs.
 "use strict";
@@ -191,6 +191,16 @@ function validarLifecycle(findings, registros) {
               `achados-lifecycle.json: ${rotulo} ${pos} transição não permitida de "${passo.de}" para "${passo.para}"`
             );
           }
+        }
+        if (passo.para === "corrigido_validado" && !textoPreenchido(passo.reteste, 5)) {
+          erros.push(
+            `achados-lifecycle.json: ${rotulo} ${pos} entra em "corrigido_validado" sem "reteste" preenchido (Ref. 90: reexecutar o caso que falhava e registrar o resultado; sem reteste, use "corrigido_nao_validado")`
+          );
+        }
+        if (passo.para === "corrigido_validado" && !textoPreenchido(passo.regressao, 5)) {
+          erros.push(
+            `achados-lifecycle.json: ${rotulo} ${pos} entra em "corrigido_validado" sem "regressao" preenchida (Ref. 90: testar tudo de novo no escopo afetado e registrar o resultado)`
+          );
         }
         if (passo.para === "corrigido_validado" && !textoPreenchido(passo.evidencia, 5)) {
           erros.push(

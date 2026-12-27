@@ -20,7 +20,9 @@
         "de": "em_correcao",
         "para": "corrigido_validado",
         "ator": "<quem-validou>",
-        "evidencia": "<teste A×B / re-scan / arquivo de evidência>"
+        "evidencia": "<teste A×B / re-scan / arquivo de evidência>",
+        "reteste": "<caso que falhava reexecutado depois da correção e resultado>",
+        "regressao": "<escopo afetado retestado por inteiro e resultado>"
       }
     ]
   },

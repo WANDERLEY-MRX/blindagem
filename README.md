@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Versão 6.3.0" src="https://img.shields.io/badge/vers%C3%A3o-6.3.0-0a1f44?style=for-the-badge">
+  <img alt="Versão 6.4.0" src="https://img.shields.io/badge/vers%C3%A3o-6.4.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -13,7 +13,7 @@
 
 **Você vai publicar. Antes, descubra que falha um atacante usaria, com prova do caminho do ataque.**
 
-A Blindagem é uma skill de auditoria de segurança para agentes de IA: 15 fontes de AppSec, 89 referências numeradas e um gate de 22 seções que reprova a própria auditoria se algo ficar em branco. Você recebe o que foi coberto, o que foi provado e o que falta verificar. Somente leitura: seu código só muda com a sua autorização.
+A Blindagem é uma skill de auditoria de segurança para agentes de IA: 15 fontes de AppSec, 90 referências numeradas e um gate de 23 seções que reprova a própria auditoria se algo ficar em branco. Você recebe o que foi coberto, o que foi provado e o que falta verificar. Somente leitura: seu código só muda com a sua autorização.
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Uso](docs/USAGE.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Fontes e licenças](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) · [Promessas e provas](docs/PROMESSAS-E-PROVAS.md) · [Governança](GOVERNANCE.md) · [Guia: auditar antes de publicar](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html)
 
@@ -79,7 +79,8 @@ Sem recorte no pedido, vale o perfil **STANDARD**: o projeto inteiro passa pelas
 - **Instrumento para medir os próprios erros.** Um benchmark com 5 alvos sintéticos e gabarito permite rodar auditoria cega e contar acerto e erro. Até um resultado cego ser publicado, nenhum número de precisão é prometido.
 - **Selo só com revisão independente,** evidências com SHA-256 e zero `critical` ou `high` confirmado em aberto.
 - **Regra velha não passa por atual:** 31 âncoras com versão, fonte primária e prazo de revisão.
-- **Correção só com a sua autorização:** patch pequeno, teste de regressão e nova varredura até `corrigido_validado`.
+- **Correção só com a sua autorização:** patch pequeno, reteste do caso que falhava e regressão do escopo afetado até `corrigido_validado`.
+- **Tirar de vista não é fechar de vez.** Toda correção pede um reteste e testar tudo de novo no escopo afetado. Esconder o sintoma, suprimir erro ou desativar teste não fecha achado: sem causa tratada, reteste verde e evidência registrada, ele continua aberto.
 
 ## Cobertura
 
@@ -97,7 +98,7 @@ Pedido
   -> reconhecimento e mapa de cobertura
   -> caça pelas 15 fontes
   -> validação adversarial de cada achado
-  -> gate USO TOTAL de 22 seções
+  -> gate USO TOTAL de 23 seções
   -> relatório com o que foi provado e o que falta provar
 ```
 

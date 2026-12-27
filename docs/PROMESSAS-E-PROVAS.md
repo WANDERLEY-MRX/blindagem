@@ -1,13 +1,13 @@
 # Promessas e provas
 
 Toda promessa pública da Blindagem confrontada com a prova que existe hoje,
-conferida em 26/12/2026. Promessa sem prova foi corrigida na v6.3.0 ou está
+conferida em 26/12/2026. Promessa sem prova foi corrigida na v6.4.0 ou está
 declarada aqui como limite. Esta página existe para você conferir, não para
 impressionar.
 
 | Promessa | Prova | Limite honesto |
 |---|---|---|
-| 15 fontes, 89 referências, gate de 22 seções | Contagem no repositório, conferida por `check-skill` e `validate-repo` no CI | As seções 0 e 0.1 do gate são identificação e gatilhos, fora da conta das 22 |
+| 15 fontes, 90 referências, gate de 23 seções | Contagem no repositório, conferida por `check-skill` e `validate-repo` no CI | As seções 0 e 0.1 do gate são identificação e gatilhos, fora da conta das 22 |
 | Linha em branco reprova a auditoria | `validate-gate.cjs` reprova checkbox vazio e N/A sem justificativa, com testes | Só reprova se o agente rodar o validador; nada força a execução |
 | Somente leitura, correção só com autorização | Regra dura da skill e template de autorização e escopo | É instrução ao agente, sem trava técnica; depende da obediência dele |
 | Achado confirmado só com traço do ataque | Regras duras, tentativa de refutação registrada, regra formal nas classes críticas | Método escrito; a execução é do agente que roda a skill |

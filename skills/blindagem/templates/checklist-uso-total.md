@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v6.3 (gate obrigatório, 22 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3)
+# Checklist USO TOTAL — blindagem v6.4 (gate obrigatório, 23 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 desde a v6.4)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas (na seção 19, só o bloco do seu perfil) e anexe ao relatório.
 Regra: cada linha é `APLICADA` ou `N/A` — N/A só vale com justificativa escrita ligada a uma evidência do projeto (ex.: "sem Supabase: nenhum `@supabase/*` em package.json nem import no código"). Linha em branco, linha sem justificativa ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página.
@@ -258,7 +258,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
 ### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–22 deste gate preenchidas por completo para o projeto inteiro
+- [ ] Seções 1–23 deste gate preenchidas por completo para o projeto inteiro
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas:
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa:
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
@@ -302,3 +302,15 @@ Síntese própria de documentos públicos de NIST, CISA, NSA, FBI/IC3 e MITRE. C
 - [ ] PA-09 MITRE ATT&CK: achado descrito pelo caminho do atacante e detecção testada (qual log acende, quem recebe) — APLICADA / N/A: ____
 - [ ] PA-10 MITRE ATLAS: threat model de IA com prompt injection, envenenamento de contexto e abuso de ferramenta; dado separado de instrução — APLICADA / N/A: ____
 - [ ] Nenhuma alegação de endosso, selo, parceria ou certificação de agência no relatório; fonte citada só como referência técnica pública
+
+## 23. Reteste e fechamento (Ref. 90 — obrigatória em qualquer perfil; marcadores RT-01 a RT-08)
+Princípio: toda correção pede um reteste; testar tudo de novo; tirar de vista não é fechar de vez. Vale para todo achado corrigido e para publicação. Sem correção nem publicação no escopo, cada linha é N/A justificado declarando isso, com evidência. Havendo correção, a linha é APLICADA com a evidência nomeada.
+- [ ] RT-01 Ref. 90 — causa raiz de cada achado corrigido nomeada no registro, não só o sintoma — APLICADA / N/A: ____
+- [ ] RT-02 Caso que falhava reexecutado depois da correção, nas mesmas condições, com comando ou passo, ambiente e saída registrados por achado — APLICADA / N/A: ____
+- [ ] RT-03 Resultado do reteste verde: o caso que falhava não falha mais; variante conhecida do mesmo root cause incluída no reteste — APLICADA / N/A: ____
+- [ ] RT-04 Regressão completa do escopo afetado executada (suíte e superfícies vizinhas que dependem da correção), com escopo declarado antes de rodar e resultado registrado — APLICADA / N/A: ____
+- [ ] RT-05 O que não foi retestado está declarado como não executado, com o motivo; nenhum item não executado foi dado como verde — APLICADA / N/A: ____
+- [ ] RT-06 Nada foi apenas tirado de vista: nenhum teste desativado ou pulado, nenhum erro/log/alerta suprimido, nenhum elemento só escondido da tela para fechar o achado — APLICADA / N/A: ____
+- [ ] RT-07 Evidência de reteste e regressão ligada ao `fingerprint` de cada achado no gate e no ciclo de vida; `validate-lifecycle.cjs` PASS quando houver `achados-lifecycle.json` — APLICADA / N/A: ____
+- [ ] RT-08 Publicação, se houve, conferida ao vivo como visitante depois de subir (página responde, números coerentes, links vivos), com evidência registrada — APLICADA / N/A: ____
+- [ ] Nenhum achado fechado como `corrigido_validado` sem causa tratada, reteste verde e evidência registrada; sem reteste, o estado é `corrigido_nao_validado` ou aberto, com o que falta nomeado

@@ -45,7 +45,7 @@ test("ciclo de vida válido com todos os estados finais → PASS", () => {
       historico: [
         { data: "2026-12-18", de: "aberto", para: "em_correcao", ator: "dev" },
         { data: "2026-12-19", de: "em_correcao", para: "corrigido_nao_validado", ator: "dev" },
-        { data: "2026-12-20", de: "corrigido_nao_validado", para: "corrigido_validado", ator: "auditor", evidencia: "teste A×B + re-scan PASS" },
+        { data: "2026-12-20", de: "corrigido_nao_validado", para: "corrigido_validado", ator: "auditor", evidencia: "teste A×B + re-scan PASS", reteste: "caso IDOR A para B reexecutado: antes 200, depois 403", regressao: "suite completa e rotas irmas retestadas, tudo verde" },
       ],
     }),
     reg({

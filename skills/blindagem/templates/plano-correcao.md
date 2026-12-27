@@ -2,7 +2,7 @@
 
 > **Regra:** o plano não cria achado nem muda severidade: cada linha vem de `findings.json`
 > (`confirmed`) e do estado em `achados-lifecycle.json`. "Corrigido" só vale com estado
-> `corrigido_validado` e evidência de teste/re-scan (Ref. 68). Remova todo `<...>` antes de entregar.
+> `corrigido_validado` e evidência de reteste do caso que falhava e regressão do escopo afetado (Refs. 68 e 90); tirar de vista não fecha achado. Remova todo `<...>` antes de entregar.
 > Correção só acontece no **modo correção**, com autorização explícita (Ref. 60).
 
 ## 1. Resumo da fila (só `confirmed`)

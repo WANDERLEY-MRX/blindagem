@@ -2,6 +2,13 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.4.0 (2026-12-26)
+
+- Correção só fecha com reteste: o caso que falhava roda de novo e não falha mais, e a regressão completa do escopo afetado roda junto. Testar tudo de novo, porque correção quebra vizinho.
+- Tirar de vista não é fechar de vez: esconder o sintoma, suprimir erro, log ou alerta, ou desativar teste não fecha achado. Sem causa tratada, reteste verde e evidência registrada, o achado continua aberto.
+- Gate com 23 seções: a seção nova cobra reteste e fechamento item a item (RT-01 a RT-08), e o validador do ciclo de vida exige `reteste` e `regressao` registrados para um achado virar `corrigido_validado`.
+- Cobertura conferível: 15 fontes, 90 referências, gate de 23 seções, 31 âncoras de frescor.
+
 ## 6.3.0 (2026-12-26)
 
 - Padrões públicos de agências traduzidos em regra de auditoria: NIST (CSF 2.0, SP 800-53, SSDF, Zero Trust), CISA (Secure by Design e catálogo KEV de vulnerabilidades exploradas), NSA (segurança de IA e MCP), FBI/IC3 (golpe, fraude e resposta) e MITRE (ATT&CK e ATLAS), cada um com fonte oficial e limite declarado. Referência técnica pública, sem endosso, selo ou parceria alegados.
