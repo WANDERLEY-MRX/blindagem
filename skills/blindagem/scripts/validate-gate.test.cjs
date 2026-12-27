@@ -467,7 +467,7 @@ test("reprova ponto da Fonte 13 ausente (F13-08)", () => {
   assert.equal(r.status, 1);
   assert.match(r.saida, /Fonte 13 F13-08/);
 });
-test("reprova livro da Fonte 14 ausente (F14-10)", () => {
+test("reprova linha da Fonte 14 ausente (F14-10)", () => {
   const checklist = CHECKLIST_COMPLETO.replace(/- \[x\] F14-10.*\n/, "");
   const r = rodarValidador(montarPasta({ checklist }));
   assert.equal(r.status, 1);

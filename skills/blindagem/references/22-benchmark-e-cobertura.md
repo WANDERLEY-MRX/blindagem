@@ -35,4 +35,4 @@ Fora de escopo declarado: execução ofensiva sem pentest autorizado e escopo es
 O catálogo `mukul975/Anthropic-Cybersecurity-Skills` deixou de ser apenas benchmark externo: o índice, o escopo e uma seleção AppSec foram vendorizados como **Fonte 7** (Ref. 58, Apache-2.0), e as Fontes 5 (Trail of Bits, CC-BY-SA-4.0) e 6 (getsentry, Anthropic, vibe-security e secfoo) entraram como gates/lentes de revisão. A comparação desta ref continua válida para o perfil STANDARD/DEEP: a blindagem segue mais profunda por auditoria; o catálogo passa a ser roteamento sob demanda, não importação de 818 skills.
 
 ## Atualização v6.2.0
-São 15 fontes, Refs. 01–88, gate de 21 seções e benchmark de 5 alvos. A prova lógica (Refs. 86–87, gate seção 21) cobra regra formal antes de `confirmed` de autorização, estado, corrida, limite ou cripto; os princípios e o mapa das fontes moram na Ref. 88.
+São 15 fontes, Refs. 01–92, gate de 25 seções e benchmark de 6 alvos. A prova lógica (Refs. 86–87, gate seção 21) cobra regra formal antes de `confirmed` de autorização, estado, corrida, limite ou cripto; os princípios e o mapa das fontes moram na Ref. 88.

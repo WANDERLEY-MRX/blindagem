@@ -2,12 +2,20 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.5.0 (2026-12-27)
+
+- A Fonte 14 trocou de natureza: saiu o cânone de 10 livros resumidos por capítulo, que não dá para testar, e entrou fonte primária conferida no alvo. OWASP WSTG/ASVS como método, CIS Benchmarks com valor esperado contra valor lido, MITRE ATT&CK/ATLAS com detecção testada, CISA KEV mandando na fila de correção e pesquisa pública defensiva com fonte nomeada.
+- Conceito de livro só entra virando regra com prova: Anderson, Shostack, Stuttard e Pinto, Erickson em conceito defensivo, Schneier, Google SRE e Sotiropoulos em IA adversarial, cada um com regra, exemplo e contraexemplo. Nada de resumo de capítulo.
+- Benchmark com 6 alvos: o alvo novo prova a camada nova, com preço decidido pelo cliente, cripto caseira, desvio de endurecimento sem dono e upload sem validação plantados.
+- Coerência corrigida nas superfícies secundárias e template de CI com Actions pinadas por SHA, do jeito que a própria skill cobra.
+- Cobertura conferível: 15 fontes, 92 referências, gate de 25 seções, 31 âncoras de frescor.
+
 ## 6.4.0 (2026-12-26)
 
 - Correção só fecha com reteste: o caso que falhava roda de novo e não falha mais, e a regressão completa do escopo afetado roda junto. Testar tudo de novo, porque correção quebra vizinho.
 - Tirar de vista não é fechar de vez: esconder o sintoma, suprimir erro, log ou alerta, ou desativar teste não fecha achado. Sem causa tratada, reteste verde e evidência registrada, o achado continua aberto.
 - Gate com 23 seções: a seção nova cobra reteste e fechamento item a item (RT-01 a RT-08), e o validador do ciclo de vida exige `reteste` e `regressao` registrados para um achado virar `corrigido_validado`.
-- Cobertura conferível: 15 fontes, 90 referências, gate de 23 seções, 31 âncoras de frescor.
+- Cobertura conferível: 15 fontes, 92 referências, gate de 25 seções, 31 âncoras de frescor.
 
 ## 6.3.0 (2026-12-26)
 

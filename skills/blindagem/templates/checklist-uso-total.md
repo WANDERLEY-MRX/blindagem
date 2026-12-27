@@ -199,18 +199,18 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] F13-08 Valores hardcoded (segredo/config/número mágico separados por classe) — APLICADA / N/A: ____
 - [ ] Relatório da Fonte 13 em seção própria, severidade de qualidade CRITICAL/HIGH/OK separada da taxonomia de segurança; cruzamento só vira achado de segurança com fronteira e dano provados; auditoria não modificou código
 
-## 15. Fonte 14 — cânone de livros aplicados (Refs. 81–83; CADA livro APLICADA ou N/A justificado, em qualquer perfil)
-- [ ] F14-01 Manual do Hacker — Pruteanu (13 de 13 capítulos, Ref. 82) — APLICADA / N/A: ____
-- [ ] F14-02 A Revolução da IA na Cibersegurança — Diógenes Augusto Junior (12 de 12 temas públicos; capítulos não confirmados, Ref. 82) — APLICADA / N/A: ____
-- [ ] F14-03 Black Hat Python, 2ª ed. — Seitz e Arnold (11 de 11 capítulos, Ref. 82) — APLICADA / N/A: ____
-- [ ] F14-04 Hacking: A Arte da Exploração — Erickson (8 de 8 capítulos, Ref. 82; frescor 2008 declarado) — APLICADA / N/A: ____
-- [ ] F14-05 A Arte da Invisibilidade — Mitnick com Vamosi (introdução + 16 de 16 capítulos, Ref. 82) — APLICADA / N/A: ____
-- [ ] F14-06 The Web Application Hacker's Handbook, 2ª ed. — Stuttard e Pinto (21 de 21 capítulos, Ref. 82; frescor 2011 + PortSwigger Academy/OWASP atuais) — APLICADA / N/A: ____
-- [ ] F14-07 Não Me Faça Pensar — Krug (13 de 13 capítulos, Ref. 83; lente de confiança/fricção) — APLICADA / N/A: ____
-- [ ] F14-08 O Design do Dia a Dia — Norman (7 de 7 capítulos, Ref. 83; lente de erro humano) — APLICADA / N/A: ____
-- [ ] F14-09 Sprint — Knapp com Zeratsky e Kowitz (7 de 7 partes, Ref. 83; validação do fluxo seguro com usuários) — APLICADA / N/A: ____
-- [ ] F14-10 Pentest em Aplicações Web — Daniel Moreno (3 de 3 seções; capítulos não confirmados, Ref. 83) — APLICADA / N/A: ____
-- [ ] Livro aplicado = checagens dos capítulos pertinentes ao perímetro passadas (Refs. 82–83); técnica ofensiva só com autorização/escopo escritos; achado de UX só vira achado de segurança com caminho de dano mostrado
+## 15. Fonte 14 — fontes primárias testáveis e conceitos que viram regra (Refs. 81–83; CADA linha APLICADA ou N/A justificado, em qualquer perfil)
+- [ ] F14-01 OWASP WSTG/ASVS como método: requisito com ID, versão, nível e prova; teste negativo por controle; cobertura e buracos declarados (FP-01 a FP-03, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-02 CIS Controls v8 e Benchmarks: inventário cruzado com exposição; valor esperado contra valor lido com versão/perfil; desvio com dono, motivo e vencimento (FP-04 a FP-06, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-03 MITRE ATT&CK/ATLAS: técnica relevante vira cenário de detecção testado; superfície de IA testada onde houver IA (FP-07 e FP-08, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-04 CISA KEV manda na fila de correção; NIST CSF/SSDF com evidência rastreável do commit ao artefato (FP-09 e FP-10, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-05 Pesquisa pública defensiva nomeada: classe nova vira busca no próprio escopo; causa raiz, variantes e reteste (FP-11 e FP-12, Ref. 82) — APLICADA / N/A: ____
+- [ ] F14-06 Anderson, Security Engineering: incentivo e atrito do controle; falha segura e erro honesto no modelo (LC-01 e LC-02, Ref. 83) — APLICADA / N/A: ____
+- [ ] F14-07 Shostack, Threat Modeling: quatro perguntas registradas; fronteira de confiança nomeada e testada (LC-03 e LC-04, Ref. 83) — APLICADA / N/A: ____
+- [ ] F14-08 WAHH como procedimento autorizado, mapa antes do teste e experimento controlado; Erickson em conceito defensivo, parser e privilégio mínimo (LC-05 a LC-08, Ref. 83) — APLICADA / N/A: ____
+- [ ] F14-09 Schneier, Applied Cryptography: cripto pública e biblioteca mantida; chave com ciclo de vida, dono e rotação (LC-09 e LC-10, Ref. 83) — APLICADA / N/A: ____
+- [ ] F14-10 Google SRE: indicador e objetivo ligados ao usuário, orçamento de erro que muda decisão; postmortem sem culpado, com ação, dono e prazo (LC-11 e LC-12); IA adversarial de Sotiropoulos: inventário de modelo/dado/documento/ferramenta com procedência, instrução separada de dado com teste de injeção direta e indireta, menor privilégio por ferramenta com aprovação humana antes de ação irreversível, saída validada, log sem dado sensível e plano de resposta (LC-13 a LC-16, Ref. 83) — APLICADA / N/A: ____
+- [ ] Fonte 14 aplicada = evidência no alvo por linha aplicada; citar fonte ou livro sem testar não conta; conceito não é certificado e pesquisa pública é só defensiva
 
 ## 16. Fonte 15 — Web Security Review, Luiz Siqueira (Refs. 84–85; CADA linha APLICADA ou N/A justificado, em qualquer perfil)
 - [ ] F15-01 Premissa código de IA não confiável, modos auditoria/PR/correção e ordem detectar→escanear→revisar→classificar→reportar→corrigir (nunca corrigir antes de reportar) — APLICADA / N/A: ____

@@ -157,7 +157,7 @@ Saídas possíveis do CLI:
 
 ## Limites
 
-- Os 5 alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions, autorização com herança de papel, corrida e limite) e cobrem
+- Os 6 alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions, autorização com herança de papel, corrida e limite) e cobrem
   só uma fração das classes que a blindagem trata; bom desempenho aqui não prova cobertura de
   sistemas reais.
 - O mantenedor conhece o gabarito: os números só valem para auditores/agentes que auditam o alvo

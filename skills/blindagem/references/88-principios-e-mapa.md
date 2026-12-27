@@ -148,7 +148,7 @@ Detalhe movido do `SKILL.md` na v6.2.0, sem perda de fato. Original vendorizado
 | 11 | Supabase oficial (MIT) | 76 e original completo | 61 arquivos inertes; vence em fato de plataforma, nunca em regra-mestra |
 | 12 | Agentes, skills e MCP | 77, 78 | Síntese mais catálogo; scanner executável não vira ferramenta ativa |
 | 13 | Auditoria de qualidade de código (MIT) | 79, 80 e original completo | 3 arquivos inertes; severidade de qualidade separada da de segurança |
-| 14 | Cânone de 10 livros aplicados | 81 a 83 | Capítulo a capítulo em síntese própria; 2 livros só em temas confirmados, exceção na Ref. 81 |
+| 14 | Fontes primárias testáveis e conceitos que viram regra | 81 a 83 | FP-01 a FP-12 e LC-01 a LC-12 em síntese própria; regra só com prova no alvo |
 | 15 | Web Security Review, Luiz Siqueira (MIT) | 84, 85 | Síntese própria item a item; código de IA como não confiável; scanner só se já existir e estiver autorizado |
 
 Camadas que não são fonte: prova, frescor e selo nas Refs. 66 a 69; prova lógica

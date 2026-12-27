@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.4.0",
+  "version": "6.5.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -480,8 +480,8 @@
         "canone de livros",
         "conceito de livro aplicado",
         "friccao e erro humano",
-        "Manual do Hacker",
-        "Black Hat Python",
+        "OWASP WSTG",
+        "CIS Benchmarks",
         "Web Application Hacker's Handbook",
         "Nao Me Faca Pensar",
         "Design do Dia a Dia",
@@ -493,9 +493,9 @@
       ],
       "gate": "seção 15 (F14-01 a F14-10); livro a livro, APLICADA ou N/A justificado",
       "carregar": [
-        "references/81-fonte14-livros-indice-e-status.md",
-        "references/82-fonte14-livros-seguranca.md",
-        "references/83-fonte14-livros-ux-e-pentest.md"
+        "references/81-fonte14-fontes-primarias-indice.md",
+        "references/82-fonte14-fontes-primarias-testaveis.md",
+        "references/83-fonte14-conceitos-livros-regra.md"
       ]
     },
     {

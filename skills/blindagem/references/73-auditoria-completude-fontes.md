@@ -19,7 +19,7 @@
 | 11 Supabase oficial | `supabase/agent-skills` (MIT) | `c9be0e931b7930f7d02126d04774d904c381e7d7` | 60 + symlink | 61 | **Completo inerte**, symlink materializado, 2 renomeações |
 | 12 Agentes/skills/MCP | NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Apache-2.0) | pinados na Ref. 77 | 1.955 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**, sem scanner ativo |
 | 13 Qualidade de código | `vulk-corp/audit-code-quality` (MIT) | `222811765d87062dc230aa36db46a55aacb87477` | 3 | 3 | **Completo inerte** |
-| 14 Cânone de 10 livros | livros dos autores/editoras (© deles) | — | 10 livros | síntese (Refs. 81–83) | **Síntese, sem cópia**; 2 exceções declaradas |
+| 14 Fontes primárias testáveis e conceitos | OWASP/CIS/MITRE/CISA/NIST + livros nomeados (© dos autores) | — | FP-01 a FP-12, LC-01 a LC-12 | síntese (Refs. 81–83) | **Síntese, sem cópia**; regra só com prova no alvo |
 | 15 Web Security Review | `security-review`, Luiz Siqueira (MIT) | `719a9bb2d6e2c24412aea6e5137d472dadc4e2d8` | 2 arquivos de texto | síntese (Refs. 84–85) | **Síntese completa item a item, sem cópia** |
 
 Hashes: `trailofbits-originais/MANIFEST.sha256` lista 1.663 arquivos (todos exceto ele mesmo); `seguranca-github-originais/MANIFEST.sha256` lista 1.371 (Fontes 6–13, todos exceto ele mesmo). `scripts/check-skill.cjs` confere os dois manifestos arquivo a arquivo a cada rodada.
@@ -100,24 +100,9 @@ Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 
 
 `vulk-corp/audit-code-quality` (MIT © Vulk), commit `222811765d87062dc230aa36db46a55aacb87477` (2026-05-19): 3 arquivos no original (`SKILL.md`, `README.md`, `LICENSE`), 3 na Blindagem em `seguranca-github-originais/audit-code-quality/`, cópia idêntica conferida por hash, só `.git/` fora, nenhuma exclusão nem renomeação. Idêntica byte a byte à skill separada já instalada localmente pelo mantenedor (enviada em 2026-11-23): nada mudou, nada falta. As skills irmãs da coleção production-audit citadas no README (audit-secrets, audit-access, audit-costs, audit-monitoring, audit-legal) não foram incorporadas — fora do pedido, temas já cobertos pelas Fontes 1–12. Síntese nas Refs. 79–80; alcançada: item 13 do mapa da Ref. 88 + seção 14 do gate (F13-01 a F13-08).
 
-### Fonte 14 — cânone de 10 livros aplicados (síntese, sem cópia)
+### Fonte 14 — fontes primárias testáveis e conceitos que viram regra (síntese, sem cópia)
 
-Livro não é vendorizado: direito autoral impede cópia, e o pedido foi conceitos/regras como fonte. Estrutura conferida em fonte pública legítima (editora/sumário público/biblioteca/página do autor) em 2026-12-18; detalhe e contagem por livro na Ref. 81, checagens capítulo a capítulo nas Refs. 82–83.
-
-| Livro | Estrutura pública conferida | Cobertura | Exceção declarada |
-|---|---|---|---|
-| Manual do Hacker (Pruteanu) | Sumário oficial Novatec | 13 de 13 capítulos | — |
-| A Revolução da IA na Cibersegurança (Diógenes Augusto Junior) | Sinopse/metadados Literare 2026 | 12 de 12 temas | Capítulos NÃO CONFIRMADOS em fonte pública |
-| Black Hat Python 2ª ed. (Seitz e Arnold) | Sumário público No Starch/distribuidor | 11 de 11 capítulos | — |
-| Hacking: A Arte da Exploração (Erickson) | Sumário público 2ª ed. | 8 de 8 capítulos | Frescor 2008 declarado |
-| A Arte da Invisibilidade (Mitnick com Vamosi) | Sumário público biblioteca/Open Library | Introdução + 16 de 16 capítulos | — |
-| WAHH 2ª ed. (Stuttard e Pinto) | Sumário público Wiley/biblioteca | 21 de 21 capítulos | Frescor 2011; sucessora PortSwigger Academy |
-| Não Me Faça Pensar (Krug) | Sumário oficial Pearson 3ª ed. | 13 de 13 capítulos | Sumário brasileiro não confirmado na editora |
-| O Design do Dia a Dia (Norman) | Sumário público do autor, ed. revisada | 7 de 7 capítulos | Sumário brasileiro não confirmado na editora |
-| Sprint (Knapp com Zeratsky e Kowitz) | Sumário público do original | 7 de 7 partes | Sumário brasileiro não confirmado na editora |
-| Pentest em Aplicações Web (Daniel Moreno) | Página Novatec: 3 seções e temas | 3 de 3 seções | Capítulos NÃO CONFIRMADOS em fonte pública |
-
-Total: 10 de 10 livros; nenhuma exceção além das declaradas acima. Completar F14-02/F14-10 capítulo a capítulo exige sumário oficial da editora ou exemplar físico — não foi inventado.
+Na v6.5.0 a Fonte 14 trocou de natureza: saiu o cânone de 10 livros resumidos por capítulo e entrou fonte primária com procedimento repetível (OWASP WSTG/ASVS, CIS Controls e Benchmarks, MITRE ATT&CK/ATLAS, CISA KEV, NIST CSF/SSDF, pesquisa pública defensiva nomeada) mais conceito de livro só quando vira regra verificável (Anderson, Shostack, Stuttard e Pinto, Erickson em conceito defensivo, Schneier, Google SRE). Síntese própria em português nas Refs. 81–83, URLs oficiais na Ref. 82, nenhum texto copiado e nenhum endosso alegado. Completude aqui significa: cada bloco FP/LC tem regra, exemplo, contraexemplo e linha no gate (F14-01 a F14-10); bloco sem evidência no alvo não conta como aplicado.
 
 ### Fonte 15 — Web Security Review, Luiz Siqueira (síntese completa, sem cópia)
 

@@ -184,7 +184,7 @@ const fonte13Dir = path.join(root, 'references/seguranca-github-originais/audit-
 const fonte13Arquivos = fs.existsSync(fonte13Dir) ? listarArquivos(fonte13Dir) : [];
 if (fonte13Arquivos.length !== 3) errors.push(`Fonte 13: audit-code-quality/ com ${fonte13Arquivos.length} arquivos, esperado 3`);
 if (!errors.some(e => e.startsWith('Fonte 13:'))) ok.push('Fonte 13 completa vendorizada: 3 arquivos, 1 skill, 8 pontos F13-01 a F13-08 presentes no gate');
-if (!errors.some(e => e.includes('linha F14'))) ok.push('Fonte 14 cânone de livros: 10 livros F14-01 a F14-10 presentes no gate (Refs. 81–83)');
+if (!errors.some(e => e.includes('linha F14'))) ok.push('Fonte 14 fontes primárias e conceitos: linhas F14-01 a F14-10 presentes no gate (Refs. 81–83)');
 if (!errors.some(e => e.includes('linha F15'))) ok.push('Fonte 15 Web Security Review (MIT, síntese própria): 18 linhas F15-01 a F15-18 presentes no gate (Refs. 84–85)');
 for (const solto of fs.readdirSync(root).filter(f => /^attack-coverage-detail-.*\.md$/.test(f))) {
   errors.push(`arquivo solto na raiz da skill (deve ficar em references/seguranca-github-originais/anthropic-cybersecurity-skills/): ${solto}`);

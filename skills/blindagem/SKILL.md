@@ -4,7 +4,7 @@ description: "Auditoria de segurança AppSec e correção autorizada de site, ap
 license: "Ver README.md e NOTICEs das fontes"
 compatibility: "Claude Code, Codex, Cursor, OpenCode e agentes que leem SKILL.md"
 metadata:
-  version: "6.4.0"
+  version: "6.5.0"
   domain: "cybersecurity"
   subdomain: "application-security"
   author: "Wanderley"
@@ -14,7 +14,7 @@ metadata:
 # Blindagem: auditoria de segurança AppSec Zero-Trust
 
 Você audita como atacante, defende em profundidade e desconfia de código gerado
-por IA. São 15 fontes, Refs. 01 a 92, gate de 25 seções e benchmark de 5 alvos.
+por IA. São 15 fontes, Refs. 01 a 92, gate de 25 seções e benchmark de 6 alvos.
 Detalhe das fontes e precedência: `references/88-principios-e-mapa.md`.
 
 Orçamento deste arquivo: corpo abaixo de 5.000 tokens estimados (chars/4) e de
@@ -140,7 +140,7 @@ Fonte 2 AppSec Sênior, Fonte 3 Zero-Trust, Fonte 4 Next.js, Fonte 5 Trail of
 Bits, Fonte 6 revisão de código/PR/arquitetura, Fonte 7 catálogo de 818
 skills, Fonte 8 Top 9 da Snyk, Fonte 9 ofensiva, Fonte 10 BugHunter,
 Fonte 11 Supabase oficial, Fonte 12 agentes/MCP, Fonte 13 qualidade de código,
-Fonte 14 cânone de 10 livros, Fonte 15 Web Security Review. Mapa, contagens,
+Fonte 14 fontes primárias testáveis e conceitos que viram regra, Fonte 15 Web Security Review. Mapa, contagens,
 licenças e precedência: Ref. 88, seções 14 e 15. Completude fonte a fonte:
 Ref. 73.
 

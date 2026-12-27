@@ -1,6 +1,6 @@
 # Instalação
 
-Um comando e o seu agente ganha a Blindagem inteira: método, 15 fontes, 89 referências, gate de 22 seções e validadores. Instale a pasta completa. Copiar só o `SKILL.md` deixa a auditoria sem as referências que ela precisa conferir, e o protocolo quebra.
+Um comando e o seu agente ganha a Blindagem inteira: método, 15 fontes, 92 referências, gate de 25 seções e validadores. Instale a pasta completa. Copiar só o `SKILL.md` deixa a auditoria sem as referências que ela precisa conferir, e o protocolo quebra.
 
 ## Um comando
 

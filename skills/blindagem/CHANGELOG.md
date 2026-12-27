@@ -1,5 +1,12 @@
 # CHANGELOG — blindagem
 
+## 6.5.0 (2026-12-27)
+
+- **Fonte 14 nova (Refs. 81–83):** saiu o cânone de 10 livros resumidos por capítulo. Entrou fonte primária testável (FP-01 a FP-12: OWASP WSTG/ASVS, CIS Controls e Benchmarks, MITRE ATT&CK/ATLAS, CISA KEV, NIST CSF/SSDF, pesquisa pública defensiva nomeada) e conceito de livro só quando vira regra verificável (LC-01 a LC-12: Anderson, Shostack, Stuttard e Pinto, Erickson defensivo, Schneier, Google SRE). Gate seção 15 reescrita, linhas F14-01 a F14-10 cobradas pelo validador.
+- **Benchmark de 6 alvos:** target-06-fontes-primarias prova a camada nova.
+- **Template de CI** com Actions pinadas por SHA.
+- **Números da versão:** 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.4.0 (2026-12-26)
 
 - Correção só fecha com reteste: o caso que falhava roda de novo e não falha mais, a regressão completa do escopo afetado roda junto, e tirar de vista não é fechar de vez. Esconder sintoma, suprimir erro ou desativar teste não fecha achado.

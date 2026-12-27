@@ -166,7 +166,7 @@ com a blindagem — sem baixar aplicações vulneráveis, sem executar alvo e se
   command injection/path traversal/auth header/segredo/traceback) e `target-03-serverless-gha`
   (DOM XSS/postMessage, JWT decode sem verificação, SSRF, path traversal, papel via header, `pull_request_target`
   + permissões amplas + segredo em env + dependência git HTTP), `target-04-autorizacao-heranca`
-  (autorização e herança de papel) e `target-05-corrida-limite` (corrida e limite) — 5 alvos
+  (autorização e herança de papel) e `target-05-corrida-limite` (corrida e limite) — 6 alvos
   desde a v6.2.0. **Não execute nenhum alvo.**
 - **Ground truth separado** em `benchmark/ground-truth/target-0N.json`, com `id`, `file`, `line`, `lines`,
   `cwe`, `alt_cwes`, `classe`, `severity`, `title` e `why` de cada item plantado; as armadilhas

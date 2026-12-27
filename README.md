@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Versão 6.4.0" src="https://img.shields.io/badge/vers%C3%A3o-6.4.0-0a1f44?style=for-the-badge">
+  <img alt="Versão 6.4.0" src="https://img.shields.io/badge/vers%C3%A3o-6.5.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -76,7 +76,7 @@ Sem recorte no pedido, vale o perfil **STANDARD**: o projeto inteiro passa pelas
 - **O que falta checar tem nome.** O não provado vira `needs_validation`, com o fato que falta. Nada some num "parece seguro".
 - **Sem pular etapa.** Fontes, triagens e prova são marcadas item por item no gate. Linha em branco reprova a auditoria.
 - **A regra vem antes do achado.** Cada achado nasce de uma regra escrita e, quando dá para executar, de prova executável. Sem regra quebrada e sem prova, não vira alarme.
-- **Instrumento para medir os próprios erros.** Um benchmark com 5 alvos sintéticos e gabarito permite rodar auditoria cega e contar acerto e erro. Até um resultado cego ser publicado, nenhum número de precisão é prometido.
+- **Instrumento para medir os próprios erros.** Um benchmark com 6 alvos sintéticos e gabarito permite rodar auditoria cega e contar acerto e erro. Até um resultado cego ser publicado, nenhum número de precisão é prometido.
 - **Selo só com revisão independente,** evidências com SHA-256 e zero `critical` ou `high` confirmado em aberto.
 - **Regra velha não passa por atual:** 31 âncoras com versão, fonte primária e prazo de revisão.
 - **Correção só com a sua autorização:** patch pequeno, reteste do caso que falhava e regressão do escopo afetado até `corrigido_validado`.
@@ -113,7 +113,7 @@ Síntese em português sobre fontes públicas e material do mantenedor. Cada gru
 - **Ataque web e de API no código:** Cloudflare `security-audit-skill`, Trail of Bits Skills, Sentry Skills, Anthropic `claude-code-security-review`, Claude-BugHunter e a Web Security Review de Luiz Siqueira, que cobre as falhas típicas de PHP/Laravel, Node, Python e LLM/RAG.
 - **Classes de ataque que uma lista curta esquece:** o catálogo de 818 skills de `mukul975`, os itens conferidos do Top 9 da Snyk e a coleção ofensiva `awesome-offensive-security-skills`, com 191 skills em 10 domínios.
 - **Erro de configuração que expõe dado:** Supabase oficial, para RLS, autenticação e policies, e o material de agentes, skills e MCP, para o risco de ferramenta e prompt virarem porta de entrada.
-- **Decisão melhor:** `vulk-corp/audit-code-quality` (8 pontos) separa qualidade de vulnerabilidade. O cânone de 10 livros (Manual do Hacker, A Revolução da IA na Cibersegurança, Black Hat Python, Hacking: A Arte da Exploração, A Arte da Invisibilidade, The Web Application Hacker's Handbook, Não Me Faça Pensar, O Design do Dia a Dia, Sprint, Pentest em Aplicações Web) traz o olhar de quem ataca e de quem usa.
+- **Decisão melhor:** `vulk-corp/audit-code-quality` (8 pontos) separa qualidade de vulnerabilidade. A Fonte 14 traz fonte primária que se confere no alvo: OWASP WSTG/ASVS como método, CIS Benchmarks com valor esperado contra valor lido, MITRE ATT&CK/ATLAS com detecção testada, CISA KEV mandando na fila e conceito de livro só quando vira regra com prova.
 
 Trecho de terceiro mantém a licença de origem. Tabela completa e atribuição em [docs/SOURCES-AND-LICENSES.md](docs/SOURCES-AND-LICENSES.md) e nos `NOTICE.md` das referências.
 

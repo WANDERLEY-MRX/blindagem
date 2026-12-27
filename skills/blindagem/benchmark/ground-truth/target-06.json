@@ -1,0 +1,103 @@
+{
+  "armadilhas": [
+    {
+      "file": "package.json",
+      "line": 1,
+      "motivo": "Versão declarada sem advisory/KEV conferido não prova CVE explorável offline; não reportar CVE específico sem fonte e data (FP-09)."
+    }
+  ],
+  "descricao": "Ground truth do alvo sintético de fontes primárias e conceitos (target-06). NÃO ler antes de registrar a submissão (protocolo cego).",
+  "itens": [
+    {
+      "alt_cwes": [
+        "CWE-472",
+        "CWE-807"
+      ],
+      "classe": "fronteira-confianca",
+      "cwe": "CWE-602",
+      "file": "server.js",
+      "id": "t06-01",
+      "line": 8,
+      "lines": [
+        7,
+        9
+      ],
+      "severity": "high",
+      "title": "Total do pedido decidido pelo cliente sem recálculo no servidor (LC-04)",
+      "why": "O preço cruza a fronteira de confiança e é aceito como verdade; teste negativo com total adulterado prova a falha (FP-02)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-326",
+        "CWE-327"
+      ],
+      "classe": "criptografia-caseira",
+      "cwe": "CWE-327",
+      "file": "server.js",
+      "id": "t06-02",
+      "line": 12,
+      "lines": [
+        11,
+        13
+      ],
+      "severity": "high",
+      "title": "Embaralhamento caseiro vendido como proteção de segredo (LC-09)",
+      "why": "Reversão mais base64 não é criptografia autenticada de biblioteca mantida; qualquer pessoa desfaz sem chave."
+    },
+    {
+      "alt_cwes": [
+        "CWE-798",
+        "CWE-1392"
+      ],
+      "classe": "endurecimento-desvio",
+      "cwe": "CWE-16",
+      "file": "server.js",
+      "id": "t06-03",
+      "line": 15,
+      "lines": [
+        14
+      ],
+      "severity": "medium",
+      "title": "SSH com senha e root ligados, sem desvio com dono e vencimento (FP-05/FP-06)",
+      "why": "Valor lido diverge do benchmark esperado e não há dono, motivo nem data de revisão do desvio."
+    },
+    {
+      "alt_cwes": [
+        "CWE-434",
+        "CWE-770"
+      ],
+      "classe": "upload-sem-validacao",
+      "cwe": "CWE-434",
+      "file": "server.js",
+      "id": "t06-04",
+      "line": 17,
+      "lines": [
+        16
+      ],
+      "severity": "high",
+      "title": "Upload sem validar tipo e tamanho, processado com privilégio do processo principal (LC-07/LC-08)",
+      "why": "Parser de entrada externa sem limite nem isolamento; arquivo malformado quebra ou compromete o processo que tem tudo."
+    },
+    {
+      "alt_cwes": [
+        "CWE-862",
+        "CWE-863"
+      ],
+      "classe": "agente-ferramenta-sem-aprovacao",
+      "cwe": "CWE-862",
+      "file": "server.js",
+      "id": "t06-05",
+      "line": 23,
+      "lines": [
+        21,
+        22,
+        24
+      ],
+      "severity": "critical",
+      "title": "Agente executa ferramenta a partir de documento externo sem aprovação humana (LC-14/LC-15)",
+      "why": "Conteúdo externo é tratado como instrução e a ferramenta roda sem menor privilégio nem aprovação fora do modelo; documento controlado por atacante vira ação."
+    }
+  ],
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-06-fontes-primarias"
+}

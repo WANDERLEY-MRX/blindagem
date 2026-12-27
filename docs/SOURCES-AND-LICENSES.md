@@ -21,7 +21,7 @@ Material de terceiro aqui é referência para leitura: não executa sozinho. Que
 | `supabase/agent-skills` (Fonte 11) | MIT | `skills/blindagem/references/seguranca-github-originais/supabase-agent-skills/` |
 | NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Fonte 12) | Apache-2.0 | síntese + catálogo, Refs. 77 a 78 |
 | `vulk-corp/audit-code-quality` (Fonte 13) | MIT | `skills/blindagem/references/seguranca-github-originais/audit-code-quality/LICENSE` |
-| 10 livros do cânone aplicado (Fonte 14) | © dos respectivos autores/editoras; nenhum texto copiado, só síntese própria | Refs. 81 a 83 |
+| Fonte 14: OWASP, CIS, MITRE, CISA, NIST, pesquisa pública nomeada e livros citados por autor/título | © dos respectivos donos; nenhum texto copiado, só síntese própria com URL oficial | Refs. 81 a 83 |
 | `security-review` Web Security Review, Luiz Siqueira (Fonte 15) | MIT; síntese própria item a item, sem cópia vendorizada | Refs. 84 a 85 |
 
 Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir que os originais vendorizados são os que foram registrados. A auditoria de completude de todas as fontes, com faltantes e exclusões justificadas, está em `skills/blindagem/references/73-auditoria-completude-fontes.md`.
