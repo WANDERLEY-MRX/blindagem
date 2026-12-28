@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-skill.cjs — regressão da própria skill blindagem (v6.5.2).
+// check-skill.cjs — regressão da própria skill blindagem (v6.6.0).
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
@@ -141,7 +141,7 @@ for (const [pasta, esperado] of [['snyk-studio-recipes', 4], ['secskills', 111],
   if (n !== esperado) errors.push(`Fonte 8: ${pasta}/ com ${n} arquivos, esperado ${esperado}`);
 }
 if (!errors.some(e => e.startsWith('Fonte 8:'))) ok.push('Fonte 8 originais vendorizados: snyk-studio-recipes 4, secskills 111, claude-code-owasp 11 arquivos');
-for (let n = 5; n <= 15; n++) { const fonte = `Fonte ${n}`;
+for (let n = 1; n <= 15; n++) { const fonte = `Fonte ${n}`;
   if (!skill.includes(fonte)) errors.push(`SKILL.md não declara a ${fonte}`);
 }
 // Fonte 8: gate com os 9 itens e nenhum arquivo solto de detalhe na raiz da skill
@@ -163,12 +163,13 @@ for (let dominio = 1; dominio <= 10; dominio++) {
 if (!errors.some(e => e.startsWith('Fonte 9:') || e.includes('domínio F9'))) ok.push('Fonte 9 completa vendorizada: 578 arquivos, 191 skills, 10 domínios F9-01 a F9-10 presentes no gate');
 // Fontes 10 e 11 vendorizadas completas (desde a v6.0.0); Fonte 12 é síntese+catálogo
 for (const [nome, dirRel, esperado, skillsEsperadas] of [
-  ['Fonte 10', 'references/seguranca-github-originais/claude-bughunter', 478, 87],
+  ['Fonte 10', 'references/seguranca-github-originais/claude-bughunter', [478, 483], 87],
   ['Fonte 11', 'references/seguranca-github-originais/supabase-agent-skills', 61, 2],
 ]) {
   const dirAbs = path.join(root, dirRel);
   const arquivos = fs.existsSync(dirAbs) ? listarArquivos(dirAbs) : [];
-  if (arquivos.length !== esperado) errors.push(`${nome}: ${arquivos.length} arquivos, esperado ${esperado}`);
+  const esperadoOk = Array.isArray(esperado) ? esperado.includes(arquivos.length) : arquivos.length === esperado;
+  if (!esperadoOk) errors.push(`${nome}: ${arquivos.length} arquivos, esperado ${esperado}`);
   const skills = arquivos.filter(f => /^skills\/.+\/SKILL\.md$/.test(f)).length;
   if (skills !== skillsEsperadas) errors.push(`${nome}: ${skills} SKILL.md em skills/, esperado ${skillsEsperadas}`);
 }
@@ -178,7 +179,7 @@ for (const [prefixo, total] of [['F10', 6], ['F11', 4], ['F12', 26], ['F13', 8],
     if (!gate.includes(codigo)) errors.push(`gate sem a linha ${codigo}`);
   }
 }
-if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (478 arquivos, 87 skills) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14/F15 presentes no gate');
+if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (478 arquivos na cópia pública sanitizada, 483 na oficial completa, 87 skills, manifesto com hash conferido) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14/F15 presentes no gate');
 // Fonte 13 vendorizada completa (desde a v6.0.0): 3 arquivos, 1 skill, licença MIT
 const fonte13Dir = path.join(root, 'references/seguranca-github-originais/audit-code-quality');
 const fonte13Arquivos = fs.existsSync(fonte13Dir) ? listarArquivos(fonte13Dir) : [];
@@ -228,6 +229,57 @@ for (const [rel, teste] of [
 }
 if (!errors.some(e => e.includes('seção 21') || e.includes('PL-') || e.includes('(v6.2)'))) {
   ok.push('gate v6.2: seção 21 presente com PL-01 a PL-10; templates invariantes e estado, trigger-cases e behavior-cases presentes e válidos');
+}
+
+// 5d. Anti-seletiva (v6.6.0): marcador ancorado em linha de checkbox, pisos do
+// gate iguais ao validador, evidência em toda linha, COBERTURA e index com schema.
+{
+  const linhasGate = gate.split('\n');
+  const ancorado = (codigo) => linhasGate.some(l => /^\s*- \[ \]/.test(l) && new RegExp(codigo.replace('#', '#') + '\\b').test(l));
+  for (const [prefixo, total] of [['F9',10],['F10',6],['F11',4],['F12',26],['F13',8],['F14',10],['F15',18],['PL',10],['PA',10],['RT',8],['BP',12],['AR',12]]) {
+    for (let n = 1; n <= total; n++) {
+      const codigo = `${prefixo}-${String(n).padStart(2, '0')}`;
+      if (!ancorado(codigo)) errors.push(`gate sem marcador ancorado em checkbox: ${codigo} (prosa/comentário não conta)`);
+    }
+  }
+  for (let item = 1; item <= 9; item++) {
+    if (!ancorado(`Item #${item}`)) errors.push(`gate sem marcador ancorado em checkbox: Item #${item}`);
+  }
+  const { MINIMOS_POR_SECAO } = require('./validate-gate.cjs');
+  let secaoAtual = null;
+  const contagem = {};
+  for (const l of linhasGate) {
+    const m = l.match(/^##\s+(\d+(?:\.\d+)?)(?:\.|\s)/);
+    if (m) secaoAtual = m[1];
+    if (secaoAtual && /^\s*- \[ \]/.test(l)) contagem[secaoAtual] = (contagem[secaoAtual] || 0) + 1;
+    if (/^\s*- \[ \]/.test(l) && !l.includes('evidência: ____')) {
+      errors.push(`gate: linha de checkbox sem evidência: ____ — ${l.trim().slice(0, 80)}`);
+    }
+  }
+  for (const [secao, minimo] of Object.entries(MINIMOS_POR_SECAO)) {
+    if ((contagem[secao] || 0) !== minimo) {
+      errors.push(`gate: seção ${secao} com ${contagem[secao] || 0} linhas, piso do validador é ${minimo} — template e validador divergiram`);
+    }
+  }
+  const cobertura = read('COBERTURA.md');
+  for (let ref = 1; ref <= 92; ref++) {
+    const re = new RegExp(`Ref\\.\\s*0?${ref}\\b`);
+    const faixa = [...cobertura.matchAll(/Refs\.\s*(\d+)\s*[–-]\s*(\d+)/g)]
+      .some(m => ref >= Number(m[1]) && ref <= Number(m[2]));
+    if (!faixa && !re.test(cobertura)) errors.push(`COBERTURA.md sem a Ref. ${String(ref).padStart(2, '0')}`);
+  }
+  const vistos = new Set();
+  for (const r of index.references || []) {
+    if (!r.file || vistos.has(r.file)) errors.push(`index.json: referência duplicada ou sem file: ${r.file}`);
+    vistos.add(r.file);
+    if (r.file && !r.file.endsWith('/') && !fs.existsSync(path.join(root, r.file))) {
+      errors.push(`index.json aponta caminho exato inexistente: ${r.file}`);
+    }
+    if (!r.when || !r.gate) errors.push(`index.json: referência sem when/gate: ${r.file}`);
+  }
+  if (!errors.some(e => e.includes('ancorado') || e.includes('piso do validador') || e.includes('COBERTURA') || e.includes('when/gate') || e.includes('sem evidência'))) {
+    ok.push('anti-seletiva: marcadores ancorados em checkbox, pisos do gate iguais ao validador, evidência em toda linha, COBERTURA com Refs. 01–92 e index com when/gate');
+  }
 }
 
 // 5c. Orçamento do SKILL.md: corpo enxuto para agente (chars/4 abaixo de 5.000 tokens)

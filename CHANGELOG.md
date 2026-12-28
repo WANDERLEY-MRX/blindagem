@@ -2,6 +2,13 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.6.0 (2026-12-28)
+
+- **Sem segurança seletiva:** o gate reprova omissão silenciosa em qualquer projeto. Apagar seção, fonte, referência ou linha reprova; tique sem evidência reprova; N/A copiado do template reprova; evidência repetida em bloco reprova. As 15 fontes e as Refs. 01–92 passam item por item, com um veredito e evidência com âncora por linha.
+- **Perfil, findings, ledger e estado amarrados:** gatilhos com SIM/NÃO escolhido, bloco único por perfil, ledger sem unidade planejada, achado sem cobertura reprova, estado com as 15 fontes passadas.
+- **Selo sem vácuo e rota da Fonte 14 corrigida:** estado e invariantes como evidência com hash, relatório citando perfil e cada achado confirmado, índice e manifesto apontando para os arquivos certos.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.2 (2026-12-28)
 
 - **Release publicada não é substituída:** o workflow de release não usa mais `--clobber`. Se a tag já tem release, ele falha e a correção sai em tag nova, para o ZIP e o SHA-256 conferidos por quem baixou continuarem valendo (INV-01).

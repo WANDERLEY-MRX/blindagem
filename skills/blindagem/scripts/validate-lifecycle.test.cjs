@@ -24,7 +24,14 @@ function reg(over = {}) {
   return { fingerprint: "fp-sql", estado: "aberto", historico: [], ...over };
 }
 
-function montarPasta({ findings = FINDINGS, registros = [reg()] } = {}) {
+const REGISTROS_TODOS = [
+  reg(),
+  reg({ fingerprint: "fp-idor" }),
+  reg({ fingerprint: "fp-cors" }),
+  reg({ fingerprint: "fp-hsts" }),
+  reg({ fingerprint: "fp-xss", estado: "descartado_nao_e_achado" }),
+];
+function montarPasta({ findings = FINDINGS, registros = REGISTROS_TODOS } = {}) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "blindagem-life-"));
   if (findings !== null) fs.writeFileSync(path.join(pasta, "findings.json"), typeof findings === "string" ? findings : JSON.stringify(findings), "utf8");
   if (registros !== null) fs.writeFileSync(path.join(pasta, "achados-lifecycle.json"), typeof registros === "string" ? registros : JSON.stringify(registros), "utf8");
@@ -182,10 +189,11 @@ test("coerência com veredito: rejected só descartado, needs_validation não vi
   assert.ok(r.erros.some((e) => e.includes('"confirmed"') && e.includes("descartado_nao_e_achado")));
 });
 
-test("findings sem registro são listados como implicitamente abertos; arquivos ausentes/JSON inválido → FAIL", () => {
+test("confirmed sem registro reprova; arquivos ausentes/JSON inválido → FAIL", () => {
   const r = validarLifecycle(FINDINGS, [reg()]);
-  assert.equal(r.ok, true, r.erros.join("\n"));
+  assert.equal(r.ok, false);
   assert.deepEqual(r.resumo.confirmadosSemRegistro, ["fp-idor", "fp-cors"]);
+  assert.ok(r.erros.some((e) => e.includes("sem registro de ciclo de vida")));
   const pastaSem = montarPasta({ registros: null });
   const r1 = validarLifecyclePasta(pastaSem);
   assert.equal(r1.ok, false);

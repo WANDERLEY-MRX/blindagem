@@ -226,6 +226,8 @@ function validarLifecycle(findings, registros) {
       }
       if (!dataValida(reg.data_revisao)) {
         erros.push(`achados-lifecycle.json: ${rotulo} em "risco_aceito_formal" sem "data_revisao" válida (YYYY-MM-DD)`);
+      } else if (reg.data_revisao < new Date().toISOString().slice(0, 10)) {
+        erros.push(`achados-lifecycle.json: ${rotulo} em "risco_aceito_formal" com data_revisao vencida (${reg.data_revisao}) — risco aceito expirado não fecha achado`);
       }
     }
 
@@ -249,7 +251,13 @@ function validarLifecycle(findings, registros) {
 
   const confirmadosSemRegistro = [];
   for (const [fp, veredito] of vereditoPorFingerprint) {
-    if (veredito === "confirmed" && !vistos.has(fp)) confirmadosSemRegistro.push(fp);
+    if (veredito === "confirmed" && !vistos.has(fp)) {
+      confirmadosSemRegistro.push(fp);
+      erros.push(`achados-lifecycle.json: confirmed "${fp}" sem registro de ciclo de vida — achado sem destino é omissão`);
+    }
+    if (!["confirmed", "needs_validation", "rejected"].includes(veredito)) {
+      erros.push(`findings.json: registro "${fp}" com verdict fora do enum: ${JSON.stringify(veredito)}`);
+    }
   }
 
   return {

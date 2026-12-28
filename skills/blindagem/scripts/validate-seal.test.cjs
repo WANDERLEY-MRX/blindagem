@@ -21,210 +21,21 @@ const {
   validarSelo,
 } = require("./validate-seal.cjs");
 
-const CHECKLIST = [
-  "# Checklist USO TOTAL — fixture fictícia",
-  "",
-  "## 1. Fonte 1",
-  "- [x] Ref. 01 lida e aplicada",
-  "",
-  "## 6. Fonte 5 — Trail of Bits",
-  "- [x] Ref. 43 SAST — N/A: fixture sem SAST instalado",
-  "",
-  "## 7. Fonte 6 — revisão de código/PR/arquitetura",
-  "- [x] Ref. 56 autorização por objeto — N/A: fixture sem endpoint com dado de usuário",
-  "",
-  "## 8. Fonte 7 — catálogo",
-  "- [x] `index.json` — N/A: nenhuma classe fora do catálogo nesta fixture",
-  "",
-  "## 9. Fonte 8 — Top 9 da Snyk",
-  "- [x] Item #1 Trail of Bits Code Audit — N/A: fixture sintética sem código real",
-  "- [x] Item #2 Trail of Bits YARA authoring — N/A: fixture sem detecção de malware",
-  "- [x] Item #3 Snyk Fix / correção validada em lote — N/A: fixture sem correção em lote",
-  "- [x] Item #4 SecSkills / pentest autorizado — N/A: fixture sem escopo ofensivo",
-  "- [x] Item #5 Claude Code OWASP / lente OWASP-ASVS — N/A: fixture sem código real",
-  "- [x] Item #6 Trail of Bits Building Secure Contracts — N/A: fixture sem contrato inteligente",
-  "- [x] Item #7 Snyk Learning Path — N/A: fixture não é pedido de trilha",
-  "- [x] Item #8 Awesome/SecLists, bug bounty e CTF — N/A: fixture sem escopo autorizado",
-  "- [x] Item #9 Agentic Framework / threat model e IAM — N/A: fixture sem mudança de arquitetura",
-  "",
-  "## 10. Fonte 9 — segurança ofensiva (Refs. 70–72)",
-  "- [x] F9-01 bug-hunting — N/A: fixture sintética sem superfície web real",
-  "- [x] F9-02 penetration-testing — N/A: fixture sem infraestrutura",
-  "- [x] F9-03 ai-red-teaming — N/A: fixture sem LLM ou agente",
-  "- [x] F9-04 red-teaming — N/A: fixture sem operação ofensiva autorizada",
-  "- [x] F9-05 incident-response — N/A: fixture sem incidente",
-  "- [x] F9-06 exploit-development — N/A: fixture sem binário nativo",
-  "- [x] F9-07 forensics-ir — N/A: fixture sem análise de memória",
-  "- [x] F9-08 malware-analysis — N/A: fixture sem arquivo suspeito",
-  "- [x] F9-09 osint — N/A: fixture sem reconhecimento externo autorizado",
-  "- [x] F9-10 reconnaissance — N/A: fixture sem reconhecimento externo autorizado",
-  "",
-  "## 11. Fonte 10",
-  "- [x] F10-01 APLICADA",
-  "- [x] F10-02 APLICADA",
-  "- [x] F10-03 APLICADA",
-  "- [x] F10-04 APLICADA",
-  "- [x] F10-05 APLICADA",
-  "- [x] F10-06 APLICADA",
-  "- [x] F11-01 APLICADA",
-  "- [x] F11-02 APLICADA",
-  "- [x] F11-03 APLICADA",
-  "- [x] F11-04 APLICADA",
-  "- [x] F12-01 APLICADA",
-  "- [x] F12-02 APLICADA",
-  "- [x] F12-03 APLICADA",
-  "- [x] F12-04 APLICADA",
-  "- [x] F12-05 APLICADA",
-  "- [x] F12-06 APLICADA",
-  "- [x] F12-07 APLICADA",
-  "- [x] F12-08 APLICADA",
-  "- [x] F12-09 APLICADA",
-  "- [x] F12-10 APLICADA",
-  "- [x] F12-11 APLICADA",
-  "- [x] F12-12 APLICADA",
-  "- [x] F12-13 APLICADA",
-  "- [x] F12-14 APLICADA",
-  "- [x] F12-15 APLICADA",
-  "- [x] F12-16 APLICADA",
-  "- [x] F12-17 APLICADA",
-  "- [x] F12-18 APLICADA",
-  "- [x] F12-19 APLICADA",
-  "- [x] F12-20 APLICADA",
-  "- [x] F12-21 APLICADA",
-  "- [x] F12-22 APLICADA",
-  "- [x] F12-23 APLICADA",
-  "- [x] F12-24 APLICADA",
-  "- [x] F12-25 APLICADA",
-  "- [x] F12-26 APLICADA",
-  "- [x] F13-01 APLICADA",
-  "- [x] F13-02 APLICADA",
-  "- [x] F13-03 APLICADA",
-  "- [x] F13-04 APLICADA",
-  "- [x] F13-05 APLICADA",
-  "- [x] F13-06 APLICADA",
-  "- [x] F13-07 APLICADA",
-  "- [x] F13-08 APLICADA",
-  "- [x] F14-01 APLICADA",
-  "- [x] F14-02 APLICADA",
-  "- [x] F14-03 APLICADA",
-  "- [x] F14-04 APLICADA",
-  "- [x] F14-05 APLICADA",
-  "- [x] F14-06 APLICADA",
-  "- [x] F14-07 APLICADA",
-  "- [x] F14-08 APLICADA",
-  "- [x] F14-09 APLICADA",
-  "- [x] F14-10 APLICADA",
-  "- [x] F15-01 APLICADA",
-  "- [x] F15-02 APLICADA",
-  "- [x] F15-03 APLICADA",
-  "- [x] F15-04 APLICADA",
-  "- [x] F15-05 APLICADA",
-  "- [x] F15-06 APLICADA",
-  "- [x] F15-07 APLICADA",
-  "- [x] F15-08 APLICADA",
-  "- [x] F15-09 APLICADA",
-  "- [x] F15-10 APLICADA",
-  "- [x] F15-11 APLICADA",
-  "- [x] F15-12 APLICADA",
-  "- [x] F15-13 APLICADA",
-  "- [x] F15-14 APLICADA",
-  "- [x] F15-15 APLICADA",
-  "- [x] F15-16 APLICADA",
-  "- [x] F15-17 APLICADA",
-  "- [x] F15-18 APLICADA",
-  "## 12. Fonte 11",
-  "## 13. Fonte 12",
-  "## 14. Fonte 13",
-  "## 15. Fonte 14",
-  "## 16. Fonte 15 — Web Security Review",
-  "## 17. Triagens Refs. 24–40",
-  "- [x] 33 Gestão de vulnerabilidades — N/A: fixture sintética sem projeto real",
-  "",
-  "## 12. Fechamento",
-  "- [x] Todo `needs_validation` tem fato exato e plano seguro",
-  "- [x] Nunca afirmar \"completamente seguro / anti qualquer ataque\": registrar risco residual",
-  "",
-  "## 13. Fechamento por perfil",
-  "",
-  "**Veredito do gate (projeto):** COMPLETA",
-  "",
-  "## 20. Prova, frescor e selo (v5.0.0)",
-  "- [x] Ref. 66 cânone lido e aplicado — N/A: fixture sintética sem lente de cânone",
-  "- [x] Ref. 67 estado da arte 2026 e `node scripts/freshness.cjs --date 2026-12-18` rodado — saída: 27 atuais",
-  "- [x] Ref. 68 prova e ciclo de vida: `node scripts/validate-lifecycle.cjs` rodado — PASS",
-  "- [x] Ref. 69 sandbox — N/A: nenhum código do alvo executado nesta fixture",
-  "- [x] Selo: `node scripts/validate-seal.cjs` — APLICADA: PASS colado no relatório da fixture",
-  "",
-  "## 21. Prova lógica (Refs. 86–87)",
-  "- [x] PL-01 Ref. 86 regra formal escrita por achado de autorização — APLICADA: regra registrada junto ao fingerprint nesta fixture",
-  "- [x] PL-02 Modelo usado por achado: grafo de permissão — APLICADA nesta fixture",
-  "- [x] PL-03 Contraexemplo procurado por achado — APLICADA: contraexemplo e resultado registrados nesta fixture",
-  "- [x] PL-04 Teste executado por achado — APLICADA: caso e saída registrados nesta fixture",
-  "- [x] PL-05 Regra dura: nenhum confirmed sem regra formal escrita; sem regra formal fica needs_validation com o motivo — APLICADA nesta fixture",
-  "- [x] PL-06 Invariantes: `node scripts/validate-invariants.cjs` — N/A: sem invariantes.json nesta fixture, nenhuma invariante formalizada",
-  "- [x] PL-07 Ref. 87 receita de propriedade — N/A: sem propriedade formalizável nesta fixture",
-  "- [x] PL-08 Ref. 87 receita de fuzz — N/A: sem parser ou fronteira de entrada nesta fixture",
-  "- [x] PL-09 Ref. 87 receita de concorrência — N/A: sem recurso disputado nesta fixture",
-  "- [x] PL-10 Ref. 87 receita diferencial — N/A: sem segunda implementação ou oráculo nesta fixture",
-  "## 22. Padrões públicos de agências (Ref. 89)",
-  "- [x] PA-01 padrão conferido — APLICADA",
-  "- [x] PA-02 padrão conferido — APLICADA",
-  "- [x] PA-03 padrão conferido — APLICADA",
-  "- [x] PA-04 padrão conferido — APLICADA",
-  "- [x] PA-05 padrão conferido — APLICADA",
-  "- [x] PA-06 padrão conferido — APLICADA",
-  "- [x] PA-07 padrão conferido — APLICADA",
-  "- [x] PA-08 padrão conferido — APLICADA",
-  "- [x] PA-09 padrão conferido — APLICADA",
-  "- [x] PA-10 padrão conferido — APLICADA",
-  "## 23. Reteste e fechamento (Ref. 90)",
-  "- [x] RT-01 Ref. 90 causa raiz nomeada — APLICADA",
-  "- [x] RT-02 caso que falhava reexecutado com saida registrada — APLICADA",
-  "- [x] RT-03 conferido — APLICADA",
-  "- [x] RT-04 regressão completa do escopo afetado executada — APLICADA",
-  "- [x] RT-05 conferido — APLICADA",
-  "- [x] RT-06 nada apenas tirado de vista, teste ativo — APLICADA",
-  "- [x] RT-07 conferido — APLICADA",
-  "- [x] RT-08 conferido — APLICADA",
-  "- [x] nenhum corrigido_validado sem reteste verde e evidencia — APLICADA",
-  "## 24. Prova contra Burp Suite e pentester profissional (Ref. 91)",
-  "- [x] BP-01 Ref. 91 recon e mapa de superficie — APLICADA",
-  "- [x] BP-02 conferido — APLICADA",
-  "- [x] BP-03 IDOR BOLA BFLA testados — APLICADA",
-  "- [x] BP-04 conferido — APLICADA",
-  "- [x] BP-05 conferido — APLICADA",
-  "- [x] BP-06 conferido — APLICADA",
-  "- [x] BP-07 conferido — APLICADA",
-  "- [x] BP-08 conferido — APLICADA",
-  "- [x] BP-09 OOB collaborator declarado — APLICADA",
-  "- [x] BP-10 conferido — APLICADA",
-  "- [x] BP-11 invariante e matriz de autorizacao — APLICADA",
-  "- [x] BP-12 reteste do payload original verde — APLICADA",
-  "## 25. Arquitetura de segurança avançada (Ref. 92)",
-  "- [x] AR-01 Ref. 92 governanca e inventario — APLICADA",
-  "- [x] AR-02 Zero Trust MFA resistente a phishing — APLICADA",
-  "- [x] AR-03 conferido — APLICADA",
-  "- [x] AR-04 conferido — APLICADA",
-  "- [x] AR-05 supply chain SLSA SBOM — APLICADA",
-  "- [x] AR-06 backup imutavel restauração testada — APLICADA",
-  "- [x] AR-07 conferido — APLICADA",
-  "- [x] AR-08 conferido — APLICADA",
-  "- [x] AR-09 conferido — APLICADA",
-  "- [x] AR-10 invariante exercitado property-based — APLICADA",
-  "- [x] AR-11 conferido — APLICADA",
-  "- [x] AR-12 conferido — APLICADA",
-  "",
-].join("\n");
+const { preencherTemplate } = require("./preenche-gate-fixture.cjs");
+const CHECKLIST = preencherTemplate("STANDARD");
 
 const FINDINGS_BASE = [
-  { verdict: "confirmed", fingerprint: "fp-sql", title: "SQLi", severity: { overall_severity: "critical" } },
-  { verdict: "confirmed", fingerprint: "fp-idor", title: "IDOR", severity: { overall_severity: "high" } },
-  { verdict: "confirmed", fingerprint: "fp-cors", title: "CORS", severity: { overall_severity: "medium" } },
-  { verdict: "needs_validation", fingerprint: "fp-hsts", title: "HSTS", blockers: ["Fato fora do repositório."] },
-  { verdict: "rejected", fingerprint: "fp-xss", title: "XSS", reason: "Saída escapada." },
+  { verdict: "confirmed", fingerprint: "fp-sql", title: "SQL injection no handler de busca", root_cause: "consulta montada com entrada do usuario sem parametrizacao", severity: { overall_severity: "critical" }, trace: [{ kind: "entrypoint", file: "src/busca.ts", line: 10, scope: "GET /busca", description: "entrada chega" }], evidence: [{ file: "src/busca.ts", line: 10, description: "sem parametrizacao" }] },
+  { verdict: "confirmed", fingerprint: "fp-idor", title: "IDOR em objeto de outro usuario", root_cause: "handler nao compara dono do objeto com identidade", severity: { overall_severity: "high" }, trace: [{ kind: "entrypoint", file: "src/obj.ts", line: 5, scope: "GET /obj/:id", description: "id trocado" }], evidence: [{ file: "src/obj.ts", line: 5, description: "sem dono" }] },
+  { verdict: "confirmed", fingerprint: "fp-cors", title: "CORS permissivo na API publica", root_cause: "origem refletida com credencial na configuracao", severity: { overall_severity: "medium" }, trace: [{ kind: "entrypoint", file: "src/cors.ts", line: 3, scope: "middleware", description: "origem refletida" }], evidence: [{ file: "src/cors.ts", line: 3, description: "reflete origem" }] },
+  { verdict: "needs_validation", fingerprint: "fp-hsts", title: "HSTS definido fora do repositorio", blockers: ["Fato fora do repositório."], validation_plan: { local: "revisar config de headers" } },
+  { verdict: "rejected", fingerprint: "fp-xss", title: "XSS alegado em texto escapado", reason: "Saída escapada pelo framework, sem sink de HTML." },
 ];
 
-const LEDGER_BASE = [{ coverage_id: "fixture::unidade-1", surface: "Rota fictícia", status: "covered" }];
+const LEDGER_BASE = [
+  { coverage_id: "fixture::unidade-1", surface: "Rota fictícia", status: "covered", reviewed_paths: ["src/busca.ts"], result_fingerprints: ["fp-sql", "fp-idor", "fp-cors"] },
+  { coverage_id: "fixture::unidade-2", surface: "Borda fictícia", status: "candidate", result_fingerprints: ["fp-hsts"] },
+];
 
 const LIFECYCLE_BASE = [
   {
@@ -257,9 +68,13 @@ const LIFECYCLE_BASE = [
 ];
 
 const RELATORIO_BASE = [
-  "# Relatório técnico — fixture",
+  "# Relatório técnico — fixture STANDARD",
   "",
-  "Achados confirmados com evidências e limites declarados. Risco residual registrado.",
+  "Auditoria STANDARD do projeto fixture, perímetro inteiro no commit abc1234.",
+  "Achados confirmados: fp-sql (critical, corrigido e retestado), fp-idor (high, risco aceito formal com revisão em 2027-06-30) e fp-cors (medium, aberto).",
+  "fp-hsts ficou needs_validation porque o fato mora fora do repositório; plano de validação registrado.",
+  "fp-xss foi rejeitado com motivo: saída escapada pelo framework, sem sink de HTML no caminho.",
+  "Limites: snapshot e perímetro declarados, evidências com hash, risco residual registrado e próximo passo nomeado para cada achado aberto.",
   "",
 ].join("\n");
 
@@ -275,6 +90,12 @@ function criarPasta(opcoes = {}) {
     "coverage-ledger.json": opcoes.ledger !== undefined ? opcoes.ledger : LEDGER_BASE,
     "achados-lifecycle.json": opcoes.lifecycle !== undefined ? opcoes.lifecycle : LIFECYCLE_BASE,
     "relatorio.md": opcoes.relatorio !== undefined ? opcoes.relatorio : RELATORIO_BASE,
+    "estado-auditoria.json": opcoes.estado !== undefined ? opcoes.estado : {
+      perfil: "STANDARD", versaoSkill: "6.6.0",
+      fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [],
+      escopo: { perimetro: "projeto fixture inteiro commit abc1234" },
+    },
+    "invariantes.json": opcoes.invariantes !== undefined ? opcoes.invariantes : { regras: [] },
   };
   for (const [nome, valor] of Object.entries(conteudo)) {
     if (valor === null) continue;
@@ -333,7 +154,7 @@ test("pasta válida (STANDARD) → PASS, exit 0, --json e resumo corretos", () =
   const r = validarSelo(pasta);
   assert.equal(r.ok, true, r.erros.join("\n"));
   assert.equal(r.resumo.perfil, "STANDARD");
-  assert.equal(r.resumo.evidencias, 5);
+  assert.equal(r.resumo.evidencias, 7);
   assert.equal(r.resumo.findings, 5);
   assert.equal(r.resumo.registrosLifecycle, 5);
   assert.ok(r.resumo.checkboxesMarcados > 0);
@@ -367,7 +188,9 @@ test("perfil DIFF exige a frase obrigatória; com a frase → PASS", () => {
   assert.match(cli.saida, /Limite:/);
 
   const comFrase = criarPasta({
-    relatorio: `${RELATORIO_BASE}\n${FRASE_DIFF}\n`,
+    checklist: preencherTemplate("DIFF"),
+    estado: { perfil: "DIFF", versaoSkill: "6.6.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [], escopo: { perimetro: "mudanca fixture commit abc1234" } },
+    relatorio: `${RELATORIO_BASE.replaceAll("STANDARD", "DIFF")}\n${FRASE_DIFF}\n`,
     selo: ({ seloPadrao }) => {
       seloPadrao.auditoria.perfil = "DIFF";
       return seloPadrao;
@@ -389,8 +212,8 @@ test("relatório com afirmação proibida (completamente seguro / anti qualquer 
     const r = validarSelo(pasta);
     assert.equal(r.ok, false, `esperava FAIL para: ${frase}`);
     assert.ok(
-      r.erros.some((e) => e.includes("afirmação proibida")),
-      `faltou erro de afirmação proibida para: ${frase}\n${r.erros.join("\n")}`
+      r.erros.some((e) => e.includes("afirmação absoluta proibida")),
+      `faltou erro de afirmação absoluta proibida para: ${frase}\n${r.erros.join("\n")}`
     );
   }
 });
@@ -508,7 +331,7 @@ test("evidências: vazia, obrigatória faltando, duplicada, paths inválidos, ar
     }),
   });
   r = validarSelo(duplicada.pasta);
-  assert.equal(r.erros.filter((e) => e.includes("evidência duplicada")).length, 5);
+  assert.equal(r.erros.filter((e) => e.includes("evidência duplicada")).length, 7);
 
   const invalidas = criarPasta({
     selo: ({ seloPadrao, pasta }) => {
@@ -549,7 +372,7 @@ test("evidências: vazia, obrigatória faltando, duplicada, paths inválidos, ar
   });
   r = validarSelo(extra.pasta);
   assert.equal(r.ok, true, r.erros.join("\n"));
-  assert.equal(r.resumo.evidencias, 6);
+  assert.equal(r.resumo.evidencias, 8);
 });
 
 test("zero critical/high confirmed em aberto: item omitido ou em estado aberto → FAIL; corrigido_validado/risco_aceito_formal → PASS", () => {

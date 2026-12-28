@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// validate-seal.cjs — valida o selo de prova (selo.json) de uma auditoria da blindagem v5.0.0.
+// validate-seal.cjs — valida o selo de prova (selo.json) de uma auditoria da blindagem v6.6.0.
 // Uso: node scripts/validate-seal.cjs <pasta-da-auditoria> [--json]
 //
 // A pasta deve conter: checklist-uso-total.md, findings.json, coverage-ledger.json,
@@ -30,6 +30,8 @@ const EVIDENCIAS_OBRIGATORIAS = [
   "coverage-ledger.json",
   "achados-lifecycle.json",
   "relatorio.md",
+  "estado-auditoria.json",
+  "invariantes.json",
 ];
 const FRASE_DIFF = "Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto.";
 const LIMITE =
@@ -166,14 +168,15 @@ function validarSelo(pasta) {
     if (!aud || typeof aud !== "object" || Array.isArray(aud)) {
       erros.push("selo.json: auditoria ausente ou inválida");
     } else {
-      if (!preenchido(aud.projeto, 2)) erros.push("selo.json: auditoria.projeto ausente/placeholder");
+      if (!preenchido(aud.projeto, 3)) erros.push("selo.json: auditoria.projeto ausente/placeholder");
       else projetoDeclarado = aud.projeto.trim();
-      if (!preenchido(aud.commit, 2)) erros.push("selo.json: auditoria.commit ausente/placeholder");
+      if (!preenchido(aud.commit, 7)) erros.push("selo.json: auditoria.commit ausente/placeholder");
       if (!PERFIS.includes(aud.perfil)) {
         erros.push(`selo.json: auditoria.perfil deve ser DIFF, STANDARD ou DEEP (recebido: ${JSON.stringify(aud.perfil)})`);
       } else perfilDeclarado = aud.perfil;
       if (!dataValida(aud.data)) erros.push("selo.json: auditoria.data ausente/inválida (use YYYY-MM-DD)");
-      if (!preenchido(aud.auditor, 3)) erros.push("selo.json: auditoria.auditor ausente/placeholder");
+      else if (aud.data > new Date().toISOString().slice(0, 10)) erros.push("selo.json: auditoria.data no futuro");
+      if (!preenchido(aud.auditor, 5)) erros.push("selo.json: auditoria.auditor ausente/placeholder");
       else auditorDeclarado = aud.auditor.trim();
     }
 
@@ -181,14 +184,18 @@ function validarSelo(pasta) {
     if (!rev || typeof rev !== "object" || Array.isArray(rev)) {
       erros.push("selo.json: revisao_independente ausente ou inválida");
     } else {
-      if (!preenchido(rev.revisor, 3)) erros.push("selo.json: revisao_independente.revisor ausente/placeholder");
+      if (!preenchido(rev.revisor, 5)) erros.push("selo.json: revisao_independente.revisor ausente/placeholder");
       if (rev.independente !== true) erros.push("selo.json: revisao_independente.independente deve ser true");
       if (!dataValida(rev.data)) erros.push("selo.json: revisao_independente.data ausente/inválida (use YYYY-MM-DD)");
-      if (!preenchido(rev.metodo, 5)) erros.push("selo.json: revisao_independente.metodo ausente/placeholder");
+      else {
+        if (rev.data > new Date().toISOString().slice(0, 10)) erros.push("selo.json: revisao_independente.data no futuro");
+        if (aud && dataValida(aud.data) && rev.data < aud.data) erros.push("selo.json: revisão independente anterior à auditoria");
+      }
+      if (!preenchido(rev.metodo, 20)) erros.push("selo.json: revisao_independente.metodo ausente/placeholder");
       if (rev.resultado !== "aprovado") {
         erros.push(`selo.json: revisao_independente.resultado deve ser "aprovado" (recebido: ${JSON.stringify(rev.resultado)})`);
       }
-      if (auditorDeclarado && preenchido(rev.revisor, 3)) {
+      if (auditorDeclarado && preenchido(rev.revisor, 5)) {
         const a = auditorDeclarado.toLowerCase().replace(/\s+/g, " ");
         const r = rev.revisor.trim().toLowerCase().replace(/\s+/g, " ");
         if (a === r) erros.push("selo.json: revisao_independente.revisor deve ser diferente do auditor");
@@ -293,14 +300,44 @@ function validarSelo(pasta) {
     });
   }
 
+  if (gate.resumo && gate.resumo.perfil && perfilDeclarado && gate.resumo.perfil !== perfilDeclarado) {
+    erros.push(`selo.json: perfil "${perfilDeclarado}" diverge do perfil do gate "${gate.resumo.perfil}"`);
+  }
+  if (findingsReais) {
+    const ordem = ["informational", "low", "medium", "high", "critical"];
+    for (const f of findingsReais) {
+      if (!f || f.verdict !== "confirmed" || !f.severity || typeof f.severity !== "object") continue;
+      const overall = ordem.indexOf(f.severity.overall_severity);
+      const partes = [f.severity.likelihood, f.severity.impact]
+        .map((x) => (x && typeof x === "object" ? ordem.indexOf(x.score) : -1));
+      const maior = Math.max(...partes);
+      if (overall >= 0 && maior - overall >= 2) {
+        erros.push(`findings.json: confirmed "${f.fingerprint}" com overall_severity dois ou mais degraus abaixo de likelihood/impact — severidade rebaixada sem prova`);
+      }
+    }
+  }
+
   // 4) Coerência de perfil e frases proibidas no relatório
   if (relatorio !== null) {
     if (perfilDeclarado === "DIFF" && !relatorio.includes(FRASE_DIFF)) {
       erros.push(`relatorio.md: perfil DIFF exige a frase obrigatória "${FRASE_DIFF}"`);
     }
     const relNormalizado = relatorio.toLowerCase().replace(/\s+/g, " ");
-    if (/completamente\s+segur[oa]/.test(relNormalizado) || /anti\s+qualquer\s+ataque/.test(relNormalizado)) {
-      erros.push('relatorio.md: contém afirmação proibida ("completamente seguro(a)" ou "anti qualquer ataque")');
+    if (/completamente\s+segur[oa]|anti\s+qualquer\s+ataque|invulner|100%\s+segur|sem\s+falhas|garantid[oa]\s+segur/.test(relNormalizado)) {
+      erros.push("relatorio.md: contém afirmação absoluta proibida (segurança absoluta não se promete)");
+    }
+    if (relatorio.trim().length < 400) {
+      erros.push("relatorio.md: relatório curto demais para selo (mínimo 400 caracteres com achados, limites e risco residual)");
+    }
+    if (perfilDeclarado && !relatorio.includes(perfilDeclarado)) {
+      erros.push(`relatorio.md: não cita o perfil declarado ${perfilDeclarado}`);
+    }
+    if (findingsReais) {
+      for (const f of findingsReais) {
+        if (f && f.verdict === "confirmed" && f.fingerprint && !relatorio.includes(f.fingerprint)) {
+          erros.push(`relatorio.md: confirmed "${f.fingerprint}" não citado no relatório — prosa divergindo dos registros`);
+        }
+      }
     }
   }
 

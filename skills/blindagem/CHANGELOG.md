@@ -1,5 +1,14 @@
 # CHANGELOG — blindagem
 
+## 6.6.0 (2026-12-28)
+
+- **Sem segurança seletiva:** o gate deixou de aceitar omissão silenciosa. Seções 0, 0.1 e 1–25 com piso de linhas por seção igual ao template, Fontes 1–15 nomeadas, Refs. 01–92 com linha cobrada, marcadores como checkbox dentro da própria seção, um veredito por linha e `evidência:` com âncora em toda linha. Apagar seção, fonte, referência ou linha reprova; tique sem evidência reprova; N/A copiado do template reprova; evidência repetida em bloco reprova.
+- **Perfil amarrado:** seção 0 (perfil, perímetro, sinais procurados, validate-retrieval PASS), gatilhos 0.1 com SIM/NÃO escolhido incluindo upload e admin, bloco único da seção 19 por perfil e estado-auditoria.json coerente (fontesPassadas 1–15, pendências vazias) conferidos pelo validador.
+- **Findings e ledger amarrados:** veredito fora do enum reprova, confirmed sem trace/evidence reprova, ledger vazio ou com unidade planned/in_progress/deferred reprova, confirmed e needs_validation sem unidade no ledger reprova, fingerprint fantasma reprova.
+- **Selo sem vácuo:** estado e invariantes viram evidência obrigatória com hash, datas coerentes, relatório citando perfil e cada confirmed, afirmação absoluta reprova, severidade rebaixada dois degraus reprova. Ciclo de vida: confirmed sem registro e risco aceito vencido reprovam.
+- **Rota da Fonte 14 corrigida** no índice e no manifesto (apontava para arquivos renomeados), tabela das 191 skills da Fonte 9 indexada, rotas obrigatórias e gate por rota cobrados no validate-retrieval, marcadores ancorados e pisos conferidos no check-skill.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.2 (2026-12-28)
 
 - **Template de CI** (`templates/github-actions-security.yml`) no padrão do repositório: Node 22, `persist-credentials: false` nos três checkouts, `timeout-minutes` nos três jobs e Actions pinadas por SHA.

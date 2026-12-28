@@ -16,10 +16,33 @@
     "hash_findings_revisados": "<sha256-de-findings.json>"
   },
   "evidencias": [
-    { "arquivo": "checklist-uso-total.md", "sha256": "<sha256>" },
-    { "arquivo": "findings.json", "sha256": "<sha256>" },
-    { "arquivo": "coverage-ledger.json", "sha256": "<sha256>" },
-    { "arquivo": "achados-lifecycle.json", "sha256": "<sha256>" },
-    { "arquivo": "relatorio.md", "sha256": "<sha256>" }
+    {
+      "arquivo": "checklist-uso-total.md",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "findings.json",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "coverage-ledger.json",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "achados-lifecycle.json",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "relatorio.md",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "estado-auditoria.json",
+      "sha256": "<sha256>"
+    },
+    {
+      "arquivo": "invariantes.json",
+      "sha256": "<sha256>"
+    }
   ]
 }
