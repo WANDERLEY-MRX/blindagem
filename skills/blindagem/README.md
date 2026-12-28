@@ -1,6 +1,6 @@
 # blindagem
 
-Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje com **15 fontes, Refs. 01–92** (v6.5.1) (gate formal de 25 seções, regra formal antes de achado confirmado, prova executável, selo com revisão independente, frescor datado, ciclo de vida de achados, sandbox e benchmark cego de 6 alvos):
+Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje com **15 fontes, Refs. 01–92** (v6.5.2) (gate formal de 25 seções, regra formal antes de achado confirmado, prova executável, selo com revisão independente, frescor datado, ciclo de vida de achados, sandbox e benchmark cego de 6 alvos):
 
 1. **Cloudflare `security-audit-skill`** — https://github.com/cloudflare/security-audit-skill (licença MIT, ver repositório original).
    Método das 6 fases (reconhecimento, caça por cobertura, validação adversarial, saída estruturada, verificação independente, relatório neutro), ledger de cobertura, vereditos `confirmed` / `needs_validation` / `rejected` e âncoras de severidade.
@@ -113,7 +113,7 @@ Peça, por exemplo: "auditoria de segurança neste projeto", "usa a skill blinda
 - **Scripts:** `check-skill.cjs` confere versão 4.0.0, refs 01–58, licenças/NOTICE e integridade SHA-256 dos dois manifestos; `preflight.cjs` inventaria também codeql, actionlint e trivy, sem executar nada; `cloudflare-validate.cjs` + `cloudflare-validator-shim.cjs` executam os validadores originais da Cloudflare no Windows (que não expõe `O_NOFOLLOW`/`O_NONBLOCK`) sem alterar os arquivos originais.
 - **Atribuição e licenças:** tabela abaixo e os dois `NOTICE.md`; o material do ToB é CC-BY-SA-4.0 (atribuição + share-alike), o `security-review` do getsentry deriva do OWASP Cheat Sheet Series (CC BY-SA 4.0), getsentry/catálogo são Apache-2.0 e anthropics/vibe/secfoo são MIT.
 
-## Licenças e atribuição (v6.5.1)
+## Licenças e atribuição (v6.5.2)
 | Fonte | Licença | Onde |
 |---|---|---|
 | Cloudflare security-audit-skill | MIT | `references/cloudflare-originais/LICENSE` |

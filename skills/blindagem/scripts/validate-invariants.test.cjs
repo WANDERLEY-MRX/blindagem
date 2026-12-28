@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// validate-invariants.test.cjs - Testes do scripts/validate-invariants.cjs (blindagem v6.5.1).
+// validate-invariants.test.cjs - Testes do scripts/validate-invariants.cjs (blindagem v6.5.2).
 // Rodar com: node scripts/validate-invariants.test.cjs
 // Dados fictícios, em memória e em arquivo temporário. Nada do projeto auditado é executado.
 "use strict";

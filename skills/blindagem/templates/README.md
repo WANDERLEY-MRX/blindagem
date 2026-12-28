@@ -1,4 +1,4 @@
-# templates/ — ativos prontos da blindagem (v6.5.1)
+# templates/ — ativos prontos da blindagem (v6.5.2)
 
 | Arquivo | Uso |
 |---|---|

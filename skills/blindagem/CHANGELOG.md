@@ -1,5 +1,12 @@
 # CHANGELOG — blindagem
 
+## 6.5.2 (2026-12-28)
+
+- **Template de CI** (`templates/github-actions-security.yml`) no padrão do repositório: Node 22, `persist-credentials: false` nos três checkouts, `timeout-minutes` nos três jobs e Actions pinadas por SHA.
+- **Release imutável:** workflow sem `--clobber`; tag com release existente falha e correção sai em tag nova (INV-01).
+- **Datas coerentes** nas superfícies públicas, travadas no `tools/validate-repo.cjs` contra a data da entrada atual do changelog.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.1 (2026-12-27)
 
 - **Coerência interna:** `versaoSkill` do template de estado, títulos de templates e benchmark e caso BH-02 alinhados a 6.5.1, gate de 25 seções e benchmark de 6 alvos. Exemplo DIFF rotulado histórico sem chamar gate velho de atual.
