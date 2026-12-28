@@ -560,3 +560,16 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .manifesto-side p{font-size:16px;line-height:1.5;color:rgba(230,237,243,.68)}
 /* sem JS, nada some: estado escondido só existe com script para revelar */
 @media (scripting:none){.reveal,.stagger-item,.h1-word,.check-line,.gate-line,.life-step{opacity:1;transform:none;filter:none}}
+
+/* ===== Refinamento de animação pelo modelo capturado (só movimento) ===== */
+:root{--ease-expo:cubic-bezier(.16,1,.3,1);--ease-quart:cubic-bezier(.25,1,.5,1)}
+.site-header{animation-duration:.8s;animation-timing-function:var(--ease-expo)}
+.hero .reveal{transition-timing-function:var(--ease-expo)}
+.h1-word{transform:translateY(38%) rotate(4deg);transform-origin:0 100%;transition-duration:.95s;transition-timing-function:var(--ease-expo)}
+.hero-glow{animation:hero-sunrise 1.4s var(--ease-expo) backwards,hero-breathe 9s ease-in-out 1.4s infinite alternate}
+@keyframes hero-sunrise{from{opacity:.2;transform:translateY(12%) scale(.82)}to{opacity:1;transform:none}}
+@keyframes hero-breathe{to{opacity:.86;transform:translate(2.5%,-3%) scale(1.07)}}
+.audit-panel.is-active{animation:tab-swap .34s var(--ease-quart) both}
+@keyframes tab-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reveal,.stagger-item{transition-timing-function:var(--ease-quart)}
+@media (prefers-reduced-motion:reduce){.hero-glow{animation:none}.h1-word{transform:none}}
