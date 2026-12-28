@@ -204,8 +204,9 @@
       if (stage) { stage.style.height = ''; stage.style.overflow = ''; }
       return;
     }
-    /* o painel antigo fica sólido embaixo e o novo entra por cima dele:
-       em nenhum frame o fundo do hero aparece através do painel */
+    /* slide na direção da aba: o novo desliza por cima e o antigo recua
+       embaixo, como no modelo. Sem frame com o fundo aparecendo */
+    stage.dataset.dir = panels.indexOf(next) > panels.indexOf(current) ? 'next' : 'back';
     const before = stage.offsetHeight;
     stage.style.height = `${before}px`;
     stage.style.overflow = 'hidden';
@@ -230,7 +231,7 @@
       stage.style.height = '';
       stage.style.overflow = '';
       updateHeroTilt();
-    }, 600);
+    }, 1150);
   });
 
   const installCommand = document.getElementById('install-command');
