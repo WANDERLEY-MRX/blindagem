@@ -2,7 +2,7 @@
   'use strict';
   const data = window.BLINDAGEM_DATA || {};
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const version = data.version ? `v${data.version}` : 'v6.2.0';
+  const version = data.version ? `v${data.version}` : '';
 
   /* título do hero palavra a palavra */
   const h1 = document.querySelector('.hero h1');
@@ -185,10 +185,24 @@
   }
 
   setupTabs('.hero-tabs', (tab) => {
-    document.querySelectorAll('[data-hero-panel]').forEach((panel) => {
-      const active = panel.dataset.heroPanel === tab.dataset.heroTab;
-      panel.hidden = !active;
-      panel.classList.toggle('is-active', active);
+    const stage = document.querySelector('.hero-stage');
+    const panels = [...document.querySelectorAll('[data-hero-panel]')];
+    const next = panels.find((panel) => panel.dataset.heroPanel === tab.dataset.heroTab);
+    const current = panels.find((panel) => !panel.hidden);
+    if (!next || next === current) return;
+    if (reduced || !stage || !current) {
+      panels.forEach((panel) => { const a = panel === next; panel.hidden = !a; panel.classList.toggle('is-active', a); });
+      return;
+    }
+    /* altura anima junto: sem pulo entre painéis de tamanhos diferentes */
+    const before = stage.offsetHeight;
+    stage.style.height = `${before}px`;
+    stage.style.overflow = 'hidden';
+    panels.forEach((panel) => { const a = panel === next; panel.hidden = !a; panel.classList.toggle('is-active', a); });
+    const after = next.offsetHeight;
+    requestAnimationFrame(() => {
+      stage.style.height = `${after}px`;
+      window.setTimeout(() => { stage.style.height = ''; stage.style.overflow = ''; updateHeroTilt(); }, 560);
     });
   });
 
