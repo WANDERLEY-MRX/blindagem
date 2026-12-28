@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-skill.cjs — regressão da própria skill blindagem (v6.2.0).
+// check-skill.cjs — regressão da própria skill blindagem (v6.5.1).
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
