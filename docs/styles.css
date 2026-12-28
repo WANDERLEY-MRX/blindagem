@@ -594,3 +594,18 @@ code,.command-box code{letter-spacing:-.01em}
 .audit-panel.is-active>*:nth-child(4){animation-delay:.15s}
 @keyframes tab-item-soft{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.audit-panel.is-active,.audit-panel.is-active>*{animation:none}.tab-indicator,.hero-stage{transition:none}}
+
+/* ===== Lapidação visual fina pelo modelo capturado (sem redesign) ===== */
+body{line-height:1.55}
+.section-lead,.hero-subtitle{line-height:1.55}
+.button{border-radius:13px;box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px -14px rgba(1,4,9,.55)}
+.command-box{border-radius:13px;box-shadow:inset 0 0 0 1px rgba(230,237,243,.08)}
+.feature-card,.install-card{border-radius:24px;box-shadow:inset 0 1px rgba(255,255,255,.05),var(--shadow-card)}
+.audit-panel{box-shadow:inset 0 1px rgba(255,255,255,.08),var(--shadow-deep)}
+.panel-topbar{letter-spacing:-.01em}
+.source-cell{padding:32px 30px 36px}
+.faq-grid article{padding:40px 44px}
+.hero-tabs{padding:5px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 32px -18px rgba(1,4,9,.7)}
+.tab-indicator{box-shadow:inset 0 1px rgba(255,255,255,.65),0 6px 18px -10px rgba(1,4,9,.55)}
+h3{line-height:1.18}
+@media (max-width:720px){.source-cell{padding:26px 22px 30px}.faq-grid article{padding:32px 26px}}
