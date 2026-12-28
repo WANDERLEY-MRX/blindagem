@@ -184,26 +184,53 @@
     });
   }
 
+  let heroSwap = 0;
   setupTabs('.hero-tabs', (tab) => {
     const stage = document.querySelector('.hero-stage');
     const panels = [...document.querySelectorAll('[data-hero-panel]')];
     const next = panels.find((panel) => panel.dataset.heroPanel === tab.dataset.heroTab);
-    const current = panels.find((panel) => !panel.hidden);
+    const current = panels.find((panel) => panel.classList.contains('is-active'))
+      || panels.find((panel) => !panel.hidden);
     if (!next || next === current) return;
+    const swap = ++heroSwap;
+    /* clique rápido no meio da troca: fecha a anterior na hora, sem resíduo */
+    panels.forEach((panel) => {
+      panel.classList.remove('is-leaving', 'is-entering');
+      panel.removeAttribute('aria-hidden');
+      if (panel !== current && panel !== next) panel.hidden = true;
+    });
     if (reduced || !stage || !current) {
       panels.forEach((panel) => { const a = panel === next; panel.hidden = !a; panel.classList.toggle('is-active', a); });
+      if (stage) { stage.style.height = ''; stage.style.overflow = ''; }
       return;
     }
-    /* altura anima junto: sem pulo entre painéis de tamanhos diferentes */
+    /* o painel antigo fica sólido embaixo e o novo entra por cima dele:
+       em nenhum frame o fundo do hero aparece através do painel */
     const before = stage.offsetHeight;
     stage.style.height = `${before}px`;
     stage.style.overflow = 'hidden';
-    panels.forEach((panel) => { const a = panel === next; panel.hidden = !a; panel.classList.toggle('is-active', a); });
+    current.classList.remove('is-active');
+    current.classList.add('is-leaving');
+    current.setAttribute('aria-hidden', 'true');
+    next.hidden = false;
+    next.classList.add('is-active', 'is-entering');
     const after = next.offsetHeight;
+    void stage.offsetHeight;
     requestAnimationFrame(() => {
+      if (swap !== heroSwap) return;
       stage.style.height = `${after}px`;
-      window.setTimeout(() => { stage.style.height = ''; stage.style.overflow = ''; updateHeroTilt(); }, 560);
     });
+    window.setTimeout(() => {
+      if (swap !== heroSwap) return;
+      heroSwap += 1;
+      current.hidden = true;
+      current.classList.remove('is-leaving');
+      current.removeAttribute('aria-hidden');
+      next.classList.remove('is-entering');
+      stage.style.height = '';
+      stage.style.overflow = '';
+      updateHeroTilt();
+    }, 600);
   });
 
   const installCommand = document.getElementById('install-command');
