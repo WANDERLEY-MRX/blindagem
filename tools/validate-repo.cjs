@@ -128,9 +128,102 @@ for (const file of ownFiles.filter((name) => name.endsWith('.md'))) {
   }
 }
 
+// Coerência de números atuais (trava da auditoria de 2026-12-27): superfície atual
+// declara a versão da skill, 92 referências, gate de 25 seções e benchmark de
+// 6 alvos. Changelog e linha histórica rotulada (desde/histórico/título de
+// versão antiga) são a única exceção. Referências do método e alvos
+// sintéticos do benchmark ficam fora: são conteúdo, não declaração atual.
+const versionMatch = fs.existsSync(skillPath)
+  ? fs.readFileSync(skillPath, 'utf8').match(/version:\s*"(\d+)\.(\d+)\.(\d+)"/)
+  : null;
+if (!versionMatch) {
+  errors.push('versão atual não encontrada no frontmatter da skill');
+} else {
+  const current = versionMatch.slice(1).map(Number);
+  const currentStr = current.join('.');
+  const older = (a) => a[0] < current[0]
+    || (a[0] === current[0] && (a[1] < current[1]
+    || (a[1] === current[1] && a[2] < current[2])));
+  const historical = /desde a v|desde v|históric|historico|introduzid|lançad[oa] na v|^#{1,3}\s+v\d+\.\d+\.\d+|^#{1,3}\s+.*\(v\d+\.\d+\.\d+\)\s*$/i;
+  const historicalScript = /\(v\d+\.\d+\)|gate v\d+\.\d+\b/i;
+  const stalePatterns = [
+    [/\b(88|89|90|91)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/, 'contagem de referências velha'],
+    [/\b01\s*[-–]\s*(?:88|89|90|91)\b/, 'intervalo de referências velho'],
+    [/\b(?:21|22|23|24)\s+(?:seções|secoes|sections?)\b/, 'gate com número de seções velho'],
+    [/\bgate de (?:21|22|23|24)\b/, 'gate com número de seções velho'],
+    [/\b(?:21|22|23|24)-section\b/, 'gate com número de seções velho'],
+    [/\b5 alvos\b/, 'benchmark com número de alvos velho']
+  ];
+  const coherenceSkip = (rel) => rel === 'CHANGELOG.md'
+    || rel === 'skills/blindagem/CHANGELOG.md'
+    || rel.startsWith('skills/blindagem/references/')
+    || rel.startsWith('skills/blindagem/benchmark/targets/')
+    || rel.startsWith('skills/blindagem/benchmark/ground-truth/')
+    || !/\.(md|txt|html|js|cjs|json|yml|yaml|svg|cff|css)$/.test(rel);
+  for (const file of [...new Set(ownFiles)]) {
+    const rel = path.relative(root, file).split(path.sep).join('/');
+    if (coherenceSkip(rel)) continue;
+    let text;
+    try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
+    const inScripts = rel.startsWith('skills/blindagem/scripts/');
+    text.split('\n').forEach((line, idx) => {
+      if (historical.test(line)) return;
+      if (inScripts && historicalScript.test(line)) return;
+      for (const [pattern, label] of stalePatterns) {
+        if (pattern.test(line)) errors.push(`${label} em ${rel}:${idx + 1}`);
+      }
+      for (const m of line.matchAll(/\bv?6\.(\d+)\.(\d+)\b/g)) {
+        if (older([6, Number(m[1]), Number(m[2])])) {
+          errors.push(`versão anterior à atual (${m[0]}, atual ${currentStr}) em ${rel}:${idx + 1}`);
+        }
+      }
+      for (const m of line.matchAll(/\bv6\.(\d+)\b(?!\.\d)/g)) {
+        if (Number(m[1]) < current[1]) {
+          errors.push(`versão anterior à atual (${m[0]}, atual ${currentStr}) em ${rel}:${idx + 1}`);
+        }
+      }
+    });
+  }
+  // Superfícies-chave declaram a versão atual e os números atuais, sem
+  // depender de JavaScript nem de leitura humana.
+  const mustContain = [
+    ['README.md', `alt="Versão ${currentStr}"`],
+    ['README.en.md', `alt="Version ${currentStr}"`],
+    ['docs/index.html', `"softwareVersion":"${currentStr}"`],
+    ['docs/index.html', '<span data-references>92</span>'],
+    ['assets/banner.svg', '92 referências'],
+    ['docs/assets/banner.svg', '92 referências'],
+    ['skills/blindagem/templates/estado-auditoria.json', `"versaoSkill":"${currentStr}"`],
+    ['skills/blindagem/benchmark/behavior-cases.json', `"version": "${currentStr}"`],
+    ['skills/blindagem/benchmark/trigger-cases.json', `"version": "${currentStr}"`],
+    ['llms.txt', `Versão atual: v${currentStr}`],
+    ['docs/llms.txt', `Versão atual: v${currentStr}`],
+    ['SECURITY.md', 'https://github.com/WANDERLEY-MRX/blindagem/security/advisories/new'],
+    ['.github/ISSUE_TEMPLATE/config.yml', 'blank_issues_enabled: false']
+  ];
+  for (const [rel, needle] of mustContain) {
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes(needle)) {
+      errors.push(`superfície atual sem "${needle}" em ${rel}`);
+    }
+  }
+  for (const rel of ['skills/blindagem/templates/checklist-uso-total.md',
+    'skills/blindagem/templates/README.md',
+    'skills/blindagem/benchmark/README.md']) {
+    const first = fs.readFileSync(path.join(root, rel), 'utf8').split('\n')[0];
+    if (!first.includes(`v${currentStr}`)) {
+      errors.push(`título sem a versão atual v${currentStr} em ${rel}`);
+    }
+  }
+  const security = fs.readFileSync(path.join(root, 'SECURITY.md'), 'utf8');
+  if (/se estiver habilitado/i.test(security)) {
+    errors.push('SECURITY.md com canal privado condicional ("se estiver habilitado")');
+  }
+}
+
 if (errors.length) {
   console.error('FAIL: validate-repo');
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log('PASS: validate-repo — estrutura, frontmatter, 92 referências, JSON, links e higiene pública conferidos.');
+console.log('PASS: validate-repo — estrutura, frontmatter, 92 referências, JSON, links, higiene pública e coerência de números atuais conferidos.');
