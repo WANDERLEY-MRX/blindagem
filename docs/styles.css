@@ -580,3 +580,17 @@ h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.02}
 h3{font-weight:620;letter-spacing:-.02em}
 .hero-subtitle,.section-lead{letter-spacing:-.012em;line-height:1.5}
 code,.command-box code{letter-spacing:-.01em}
+
+/* ===== Abas do hero suaves: crossfade longo, sem overshoot, altura sem pulo ===== */
+.hero-tabs button{transition:color .35s var(--ease-quart)}
+.hero-tabs button:active{transform:scale(.99)}
+.tab-indicator{transition:left .52s var(--ease-expo),width .52s var(--ease-expo)}
+.hero-stage{transition:height .52s var(--ease-expo)}
+.audit-panel.is-active{animation:tab-swap-soft .58s var(--ease-expo) backwards}
+@keyframes tab-swap-soft{from{opacity:.18;filter:blur(7px);transform:translateY(12px) scale(.996) rotateX(var(--hero-tilt,0deg))}60%{opacity:.92;filter:blur(1.5px)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1) rotateX(var(--hero-tilt,0deg))}}
+.audit-panel.is-active>*{animation:tab-item-soft .62s var(--ease-expo) backwards}
+.audit-panel.is-active>*:nth-child(2){animation-delay:.05s}
+.audit-panel.is-active>*:nth-child(3){animation-delay:.1s}
+.audit-panel.is-active>*:nth-child(4){animation-delay:.15s}
+@keyframes tab-item-soft{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.audit-panel.is-active,.audit-panel.is-active>*{animation:none}.tab-indicator,.hero-stage{transition:none}}
