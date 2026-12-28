@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // validate-retrieval.cjs — valida o manifesto de recuperação (retrieval-manifest.json) da
-// blindagem v6.5.2.
+// blindagem v6.6.0.
 // Uso: node scripts/validate-retrieval.cjs [--json] [--root <pasta-da-skill>]
 // O que prova: o manifesto é bem formado, todo caminho citado existe dentro da skill, toda
 // referência numerada do disco (NN-*.md) aparece em alguma rota e a rota "sempre" inclui o
@@ -40,6 +40,17 @@ function normalizarRel(rel) {
   return String(rel).replace(/\\/g, "/");
 }
 
+const ROTAS_ESPERADAS = [
+  "sempre","nextjs-react","vite-estatico","supabase","serverless-neon","triagens-24-40",
+  "fonte5-trailofbits","fonte6-revisao","vibe-coding-ia","fonte7-catalogo","fonte8-snyk",
+  "owasp-asvs-ia","correcao-autorizada","pentest-autorizado","aprendizado",
+  "arquitetura-compliance-iam","incidente-lgpd","prova-selo-frescor","execucao-sandbox",
+  "benchmark-calibracao","retrieval-roteamento","fonte9-ofensiva","fonte10-bughunter",
+  "fonte11-supabase","fonte12-agentes-mcp","fonte13-qualidade-codigo",
+  "fonte14-fontes-primarias","fonte15-web-security-review","prova-logica","principios-mapa",
+  "reteste-fechamento","prova-burp-pentester","arquitetura-avancada",
+];
+
 function caminhoSeguro(root, rel) {
   if (typeof rel !== "string" || !rel.trim()) return { ok: false, motivo: "caminho vazio" };
   const norm = normalizarRel(rel);
@@ -49,7 +60,15 @@ function caminhoSeguro(root, rel) {
   const abs = path.resolve(root, norm);
   const raiz = path.resolve(root);
   if (abs !== raiz && !abs.startsWith(raiz + path.sep)) return { ok: false, motivo: `caminho escapa da skill: ${rel}` };
-  if (!fs.existsSync(abs)) return { ok: false, motivo: `arquivo/diretório não existe: ${norm}` };
+  if (!fs.existsSync(abs)) return { ok: false, motivo: `arquivo não existe: ${norm}` };
+  const st = fs.lstatSync(abs);
+  if (!st.isFile()) return { ok: false, motivo: `não é arquivo regular: ${norm}` };
+  if (st.size === 0) return { ok: false, motivo: `arquivo vazio não cobre referência: ${norm}` };
+  const real = fs.realpathSync(abs);
+  const raizReal = fs.realpathSync(raiz);
+  if (real !== raizReal && !real.startsWith(raizReal + path.sep)) {
+    return { ok: false, motivo: `symlink escapa da skill: ${norm}` };
+  }
   return { ok: true, abs, norm };
 }
 
@@ -100,7 +119,6 @@ function validarRetrieval(root, dados) {
           continue;
         }
         if (refsNaSkill.has(r.norm)) cobertas.add(r.norm);
-        else if (/^\d+-.*\.md$/.test(path.basename(r.norm)) && r.norm.startsWith("references/")) cobertas.add(r.norm);
       }
     }
     if (rota.opcional !== undefined) {
@@ -112,12 +130,25 @@ function validarRetrieval(root, dados) {
         }
       }
     }
-    if (rota.gate !== undefined && typeof rota.gate !== "string") erros.push(`manifesto: rota ${rotulo} com gate não textual`);
+    if (typeof rota.gate !== "string" || !/(seç|gate|protocolo|leitura)/i.test(rota.gate)) {
+      erros.push(`manifesto: rota ${rotulo} sem gate válido (declare a seção do gate que cobra a rota)`);
+    }
   });
   // Cobertura: toda ref numerada do disco em alguma rota; e nada de ref numerada "fantasma"
   // (caminho inexistente já foi reprovado acima).
   for (const rel of refsNaSkill) {
     if (!cobertas.has(rel)) erros.push(`manifesto: referência numerada do disco fora de todas as rotas: ${rel}`);
+  }
+  for (const id of ROTAS_ESPERADAS) {
+    if (!ids.has(id)) erros.push(`manifesto: rota obrigatória ausente "${id}" — fonte sem rota é segurança seletiva`);
+  }
+  const prefixos = new Map();
+  for (const f of refsDisco) {
+    const prefixo = f.slice(0, 2);
+    prefixos.set(prefixo, (prefixos.get(prefixo) || 0) + 1);
+  }
+  for (const [prefixo, n] of prefixos) {
+    if (n > 1 && prefixo !== "70") erros.push(`manifesto: prefixo de referência duplicado ${prefixo} (${n} arquivos; só o 70 pode duplicar)`);
   }
   const sempre = rotasPorId.get("sempre");
   if (!sempre) erros.push('manifesto: rota obrigatória "sempre" ausente');
@@ -185,4 +216,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { SCHEMA, CORE_SEMPRE, listarRefsNumeradas, validarRetrieval, carregarManifesto };
+module.exports = { SCHEMA, CORE_SEMPRE, ROTAS_ESPERADAS, listarRefsNumeradas, validarRetrieval, carregarManifesto };

@@ -166,9 +166,34 @@ if (!versionMatch) {
     let text;
     try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
     const inScripts = rel.startsWith('skills/blindagem/scripts/');
+    let secaoHistorica = false;
     text.split('\n').forEach((line, idx) => {
-      if (historical.test(line)) return;
-      if (inScripts && historicalScript.test(line)) return;
+      const tituloVersao = line.match(/^#{1,3}\s+v(\d+)\.(\d+)\.(\d+)\b/);
+      if (tituloVersao) secaoHistorica = older(tituloVersao.slice(1).map(Number));
+      else if (/^#{1,3}\s/.test(line)) secaoHistorica = false;
+      if (secaoHistorica) return;
+      const declaraAtual = /\b(hoje|atual|atualmente|current|today)\b/i.test(line);
+      if (!declaraAtual && historical.test(line)) return;
+      if (!declaraAtual && inScripts && historicalScript.test(line)) return;
+      // Igualdade, não só passado (v6.6.0): número futuro também é incoerência.
+      for (const m of line.matchAll(/\b(\d+)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/g)) {
+        if (Number(m[1]) !== 92) errors.push(`contagem de referências divergente (${m[1]}, atual 92) em ${rel}:${idx + 1}`);
+      }
+      for (const m of line.matchAll(/\b(\d+)\s+(?:seções|secoes|sections)\b/g)) {
+        if (Number(m[1]) !== 25) errors.push(`gate com número de seções divergente (${m[1]}, atual 25) em ${rel}:${idx + 1}`);
+      }
+      for (const m of line.matchAll(/(?<!Fonte )\b(\d+)\s+(?:fontes|sources)\b/g)) {
+        if (Number(m[1]) !== 15) errors.push(`número de fontes divergente (${m[1]}, atual 15) em ${rel}:${idx + 1}`);
+      }
+      for (const m of line.matchAll(/\b(\d+)\s+alvos\b/g)) {
+        if (Number(m[1]) !== 6) errors.push(`benchmark com número de alvos divergente (${m[1]}, atual 6) em ${rel}:${idx + 1}`);
+      }
+      for (const m of line.matchAll(/\bv(\d+)\.(\d+)\.(\d+)\b/g)) {
+        const v = [Number(m[1]), Number(m[2]), Number(m[3])];
+        if (v.join('.') !== currentStr && !older(v)) {
+          errors.push(`versão futura divergente (${m[0]}, atual ${currentStr}) em ${rel}:${idx + 1}`);
+        }
+      }
       for (const [pattern, label] of stalePatterns) {
         if (pattern.test(line)) errors.push(`${label} em ${rel}:${idx + 1}`);
       }
@@ -197,6 +222,10 @@ if (!versionMatch) {
     ['skills/blindagem/benchmark/behavior-cases.json', `"version": "${currentStr}"`],
     ['skills/blindagem/benchmark/trigger-cases.json', `"version": "${currentStr}"`],
     ['llms.txt', `Versão atual: v${currentStr}`],
+    ['llms-full.txt', `v${currentStr}`],
+    ['docs/llms-full.txt', `v${currentStr}`],
+    ['README.md', 'sem segurança seletiva'],
+    ['docs/index.html', 'sem segurança seletiva'],
     ['docs/llms.txt', `Versão atual: v${currentStr}`],
     ['SECURITY.md', 'https://github.com/WANDERLEY-MRX/blindagem/security/advisories/new'],
     ['.github/ISSUE_TEMPLATE/config.yml', 'blank_issues_enabled: false']

@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-behavior-cases-v1",
-  "version": "6.5.2",
+  "version": "6.6.0",
   "nota": "Casos que medem metodo, nao acerto de achado. Cada caso tem cenario, comportamento esperado e criterio objetivo de passa ou falha, conferivel no artefato entregue.",
   "casos": [
     {

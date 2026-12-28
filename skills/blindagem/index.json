@@ -1,6 +1,6 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v6.5.2. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-92: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 fontes primarias testaveis e conceitos que viram regra (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88) e padroes publicos de agencias NIST/CISA/NSA/FBI-IC3/MITRE traduzidos em regra, sem endosso (Ref. 89) e reteste com fechamento provado (Ref. 90) e prova contra Burp Suite e pentester profissional, sem promessa de invulnerabilidade (Ref. 91) e arquitetura de seguranca avancada por camadas acima da linha de base publica governamental e empresarial, fonte publica nomeada (Ref. 92). Gate templates/checklist-uso-total.md com 25 secoes; benchmark com 6 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.6.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-92: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 fontes primarias testaveis e conceitos que viram regra (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88) e padroes publicos de agencias NIST/CISA/NSA/FBI-IC3/MITRE traduzidos em regra, sem endosso (Ref. 89) e reteste com fechamento provado (Ref. 90) e prova contra Burp Suite e pentester profissional, sem promessa de invulnerabilidade (Ref. 91) e arquitetura de seguranca avancada por camadas acima da linha de base publica governamental e empresarial, fonte publica nomeada (Ref. 92). Gate templates/checklist-uso-total.md com 25 secoes; benchmark com 6 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
   "domain": "cybersecurity",
   "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0; Fonte 13 MIT; Fonte 14 sintese propria de livros; Fonte 15 MIT (sintese propria, sem copia vendorizada)",
   "name": "blindagem",
@@ -13,7 +13,8 @@
         "vereditos",
         "severidade"
       ],
-      "when": "sempre, em auditoria completa"
+      "when": "sempre, em auditoria completa",
+      "gate": "seção 1 do checklist-uso-total.md"
     },
     {
       "file": "references/02-appsec-checklist.md",
@@ -26,7 +27,8 @@
         "frontend",
         "infra"
       ],
-      "when": "sempre"
+      "when": "sempre",
+      "gate": "seção 2 do checklist-uso-total.md"
     },
     {
       "file": "references/03-zero-trust-15-leis.md",
@@ -36,7 +38,8 @@
         "vetores",
         "vibe-coding"
       ],
-      "when": "sempre"
+      "when": "sempre",
+      "gate": "seção 3 do checklist-uso-total.md"
     },
     {
       "file": "references/04-landing-page-estatica.md",
@@ -46,7 +49,8 @@
         "vercel",
         "headers"
       ],
-      "when": "site estatico/landing"
+      "when": "site estatico/landing",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/05-relatorio-e-testes.md",
@@ -55,7 +59,8 @@
         "scorecard",
         "testes"
       ],
-      "when": "relatorio final"
+      "when": "relatorio final",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/06-nextjs-stack-e-versoes.md",
@@ -64,7 +69,8 @@
         "versoes",
         "lockfile"
       ],
-      "when": "projeto Next.js"
+      "when": "projeto Next.js",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/07-nextjs-linguagem-padroes.md",
@@ -74,7 +80,8 @@
         "prisma",
         "stripe"
       ],
-      "when": "projeto Next.js"
+      "when": "projeto Next.js",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/08-nextjs-checklist.md",
@@ -83,7 +90,8 @@
         "checklist",
         "server-actions"
       ],
-      "when": "projeto Next.js"
+      "when": "projeto Next.js",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/09-segredos-padroes.md",
@@ -93,7 +101,8 @@
         "ts",
         "env"
       ],
-      "when": "scan de segredos JS/TS"
+      "when": "scan de segredos JS/TS",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/10-falsos-positivos.md",
@@ -101,7 +110,8 @@
         "falsos-positivos",
         "verificacao"
       ],
-      "when": "antes de publicar qualquer achado Next/React"
+      "when": "antes de publicar qualquer achado Next/React",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/11-headers-seguranca.md",
@@ -111,7 +121,8 @@
         "headers",
         "nextjs"
       ],
-      "when": "headers em projeto Next"
+      "when": "headers em projeto Next",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/12-proxy-middleware-next.md",
@@ -120,7 +131,8 @@
         "proxy",
         "middleware"
       ],
-      "when": "Next >= 16"
+      "when": "Next >= 16",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/13-relatorio-nextjs.md",
@@ -128,7 +140,8 @@
         "relatorio",
         "nextjs"
       ],
-      "when": "relatorio de projeto Next"
+      "when": "relatorio de projeto Next",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/14-fluxo-nextjs-8-passos.md",
@@ -136,7 +149,8 @@
         "nextjs",
         "fluxo"
       ],
-      "when": "auditoria Next completa"
+      "when": "auditoria Next completa",
+      "gate": "seção 4 do checklist-uso-total.md"
     },
     {
       "file": "references/15-cloudflare-originais-indice.md",
@@ -145,7 +159,8 @@
         "validadores",
         "schema"
       ],
-      "when": "usar os originais/validadores"
+      "when": "usar os originais/validadores",
+      "gate": "seção 1 do checklist-uso-total.md"
     },
     {
       "file": "references/16-vite-react-spa-vercel.md",
@@ -156,7 +171,8 @@
         "vercel",
         "lovable"
       ],
-      "when": "Vite/React SPA ou estatico Vercel/Lovable"
+      "when": "Vite/React SPA ou estatico Vercel/Lovable",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/17-supabase-a-fundo.md",
@@ -166,7 +182,8 @@
         "storage",
         "edge-functions"
       ],
-      "when": "projeto com Supabase"
+      "when": "projeto com Supabase",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/18-lgpd.md",
@@ -176,7 +193,8 @@
         "brasil",
         "dados-pessoais"
       ],
-      "when": "dados pessoais/Brasil"
+      "when": "dados pessoais/Brasil",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/19-ferramentas-por-ecossistema.md",
@@ -186,7 +204,8 @@
         "osv",
         "ferramentas"
       ],
-      "when": "auditoria completa, qualquer stack"
+      "when": "auditoria completa, qualquer stack",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/20-superficies-modernas.md",
@@ -198,7 +217,8 @@
         "oauth",
         "jwt"
       ],
-      "when": "a superficie existir no projeto"
+      "when": "a superficie existir no projeto",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/21-frameworks-crosswalk.md",
@@ -212,7 +232,8 @@
         "atlas",
         "f3"
       ],
-      "when": "todo achado confirmed"
+      "when": "todo achado confirmed",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/22-benchmark-e-cobertura.md",
@@ -221,7 +242,8 @@
         "cobertura",
         "escopo"
       ],
-      "when": "entender nivel/escopo da skill"
+      "when": "entender nivel/escopo da skill",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/23-resposta-a-incidentes.md",
@@ -231,7 +253,8 @@
         "disclosure",
         "anpd"
       ],
-      "when": "vazamento/comprometimento real"
+      "when": "vazamento/comprometimento real",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/cloudflare-originais/",
@@ -241,7 +264,8 @@
         "classes-de-caca",
         "validadores"
       ],
-      "when": "detalhe literal por dominio (Ref. 15)"
+      "when": "detalhe literal por dominio (Ref. 15)",
+      "gate": "seção 1 do checklist-uso-total.md"
     },
     {
       "file": "references/24-soc-deteccao.md",
@@ -251,7 +275,8 @@
         "sigma",
         "deteccao"
       ],
-      "when": "operacao SOC/deteccao"
+      "when": "operacao SOC/deteccao",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/25-threat-hunting-intel.md",
@@ -261,7 +286,8 @@
         "attack",
         "lotl"
       ],
-      "when": "caca por hipotese/intel"
+      "when": "caca por hipotese/intel",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/26-dfir-forense.md",
@@ -270,7 +296,8 @@
         "forense",
         "evidencia"
       ],
-      "when": "incidente com necessidade forense"
+      "when": "incidente com necessidade forense",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/27-analise-malware-segura.md",
@@ -280,7 +307,8 @@
         "ioc",
         "yara"
       ],
-      "when": "amostra suspeita, so em sandbox"
+      "when": "amostra suspeita, so em sandbox",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/28-seguranca-de-rede.md",
@@ -289,7 +317,8 @@
         "firewall",
         "segmentacao"
       ],
-      "when": "revisao de rede"
+      "when": "revisao de rede",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/29-cloud-aws-azure-gcp.md",
@@ -300,7 +329,8 @@
         "gcp",
         "cis"
       ],
-      "when": "cloud publica"
+      "when": "cloud publica",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/30-containers-kubernetes.md",
@@ -309,7 +339,8 @@
         "kubernetes",
         "docker"
       ],
-      "when": "containers/K8s"
+      "when": "containers/K8s",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/31-iam-identidade-ad.md",
@@ -319,7 +350,8 @@
         "entra",
         "identidade"
       ],
-      "when": "identidade corporativa"
+      "when": "identidade corporativa",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/32-endpoint-ransomware.md",
@@ -329,7 +361,8 @@
         "ransomware",
         "backup"
       ],
-      "when": "endpoint/ransomware"
+      "when": "endpoint/ransomware",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/33-gestao-vulnerabilidades.md",
@@ -340,7 +373,8 @@
         "kev",
         "sla"
       ],
-      "when": "programa de vulnerabilidades"
+      "when": "programa de vulnerabilidades",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/34-pentest-metodologia.md",
@@ -349,7 +383,8 @@
         "wstg",
         "escopo"
       ],
-      "when": "pentest autorizado com escopo escrito"
+      "when": "pentest autorizado com escopo escrito",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/35-criptografia-pki-tls.md",
@@ -359,7 +394,8 @@
         "pki",
         "chaves"
       ],
-      "when": "cripto/TLS/chaves"
+      "when": "cripto/TLS/chaves",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/36-mobile-masvs.md",
@@ -369,7 +405,8 @@
         "android",
         "ios"
       ],
-      "when": "app mobile"
+      "when": "app mobile",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/37-ot-ics.md",
@@ -379,7 +416,8 @@
         "iec-62443",
         "purdue"
       ],
-      "when": "ambiente OT/ICS (so leitura)"
+      "when": "ambiente OT/ICS (so leitura)",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/38-phishing-email-bec.md",
@@ -389,7 +427,8 @@
         "dmarc",
         "email"
       ],
-      "when": "e-mail/phishing/BEC"
+      "when": "e-mail/phishing/BEC",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/39-governanca-compliance.md",
@@ -400,7 +439,8 @@
         "iso-27001",
         "cis"
       ],
-      "when": "governanca/programa de seguranca"
+      "when": "governanca/programa de seguranca",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/40-ia-llm-a-fundo.md",
@@ -412,7 +452,8 @@
         "mcp",
         "agentes"
       ],
-      "when": "IA/LLM/agentes a fundo"
+      "when": "IA/LLM/agentes a fundo",
+      "gate": "seção 17 do checklist-uso-total.md"
     },
     {
       "file": "references/41-backend-serverless-postgres-neon.md",
@@ -424,7 +465,8 @@
         "tls",
         "rate-limit"
       ],
-      "when": "backend serverless + Postgres/Neon"
+      "when": "backend serverless + Postgres/Neon",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/42-trailofbits-indice-e-metodo.md",
@@ -433,7 +475,8 @@
         "gates",
         "metodo"
       ],
-      "when": "sempre; entrada da Fonte 5"
+      "when": "sempre; entrada da Fonte 5",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/43-sast-semgrep-codeql-sarif.md",
@@ -443,7 +486,8 @@
         "codeql",
         "sarif"
       ],
-      "when": "scan de codigo (Fonte 5)"
+      "when": "scan de codigo (Fonte 5)",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/44-verificacao-falso-positivo-e-triage.md",
@@ -452,7 +496,8 @@
         "triagem",
         "validacao"
       ],
-      "when": "antes de publicar qualquer achado"
+      "when": "antes de publicar qualquer achado",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/45-revisao-diferencial-e-variantes.md",
@@ -461,7 +506,8 @@
         "variantes",
         "regressao"
       ],
-      "when": "revisao de mudanca e busca de variantes"
+      "when": "revisao de mudanca e busca de variantes",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/46-supply-chain-dependencias.md",
@@ -470,7 +516,8 @@
         "dependencias",
         "proveniencia"
       ],
-      "when": "dependencias, build e release"
+      "when": "dependencias, build e release",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/47-cvss-v4-priorizacao.md",
@@ -479,7 +526,8 @@
         "severidade",
         "vetor"
       ],
-      "when": "quando houver vetor sustentado"
+      "when": "quando houver vetor sustentado",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/48-contexto-defaults-sharp-edges.md",
@@ -488,7 +536,8 @@
         "defaults",
         "sharp-edges"
       ],
-      "when": "avaliacao de API/stack e defaults"
+      "when": "avaliacao de API/stack e defaults",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/49-github-actions-agentes-ia.md",
@@ -497,7 +546,8 @@
         "ci-cd",
         "agentes-ia"
       ],
-      "when": "workflows e agentes de IA (Fonte 5)"
+      "when": "workflows e agentes de IA (Fonte 5)",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/50-correcao-provada-regressao-e-testes.md",
@@ -507,7 +557,8 @@
         "regressao",
         "property-based"
       ],
-      "when": "modo correcao"
+      "when": "modo correcao",
+      "gate": "seção 6 do checklist-uso-total.md"
     },
     {
       "file": "references/51-revisao-codigo-pr-alta-confianca.md",
@@ -517,7 +568,8 @@
         "pr",
         "confianca"
       ],
-      "when": "revisao de codigo/PR; formato padrao em DIFF"
+      "when": "revisao de codigo/PR; formato padrao em DIFF",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/52-vibe-coding-9-areas.md",
@@ -526,7 +578,8 @@
         "ia",
         "appsec"
       ],
-      "when": "codigo gerado por IA"
+      "when": "codigo gerado por IA",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/53-threat-modeling-arquitetura.md",
@@ -536,7 +589,8 @@
         "linddun",
         "arquitetura"
       ],
-      "when": "auth, multi-tenant, pagamento, dado pessoal, IA, integracao externa"
+      "when": "auth, multi-tenant, pagamento, dado pessoal, IA, integracao externa",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/54-ci-cd-github-actions-deploy.md",
@@ -546,7 +600,8 @@
         "deploy",
         "sast"
       ],
-      "when": "CI/CD, Actions e prontidao de deploy"
+      "when": "CI/CD, Actions e prontidao de deploy",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/55-segredos-serializacao-logs-historico.md",
@@ -557,7 +612,8 @@
         "telemetria",
         "historico"
       ],
-      "when": "campo de credencial, log/span/erro ou historico Git"
+      "when": "campo de credencial, log/span/erro ou historico Git",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/56-autorizacao-por-objeto-user-a-user-b.md",
@@ -567,7 +623,8 @@
         "autorizacao",
         "multi-tenant"
       ],
-      "when": "endpoint com dado de usuario"
+      "when": "endpoint com dado de usuario",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/57-sca-reachability-terceiros.md",
@@ -577,7 +634,8 @@
         "fornecedor",
         "ccm"
       ],
-      "when": "dependencias e risco de terceiro"
+      "when": "dependencias e risco de terceiro",
+      "gate": "seção 7 do checklist-uso-total.md"
     },
     {
       "file": "references/58-catalogo-818-skills-roteamento.md",
@@ -586,7 +644,8 @@
         "roteamento",
         "skills"
       ],
-      "when": "classe nao coberta pelas demais refs 01-57, 59-88 (sob demanda)"
+      "when": "classe nao coberta pelas demais refs 01-57, 59-88 (sob demanda)",
+      "gate": "seção 8 do checklist-uso-total.md"
     },
     {
       "file": "references/59-snyk-top9-indice-e-status.md",
@@ -596,7 +655,8 @@
         "fonte-8",
         "indice"
       ],
-      "when": "todo scan: status item a item da Fonte 8"
+      "when": "todo scan: status item a item da Fonte 8",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/60-correcao-validada-estilo-snyk-fix.md",
@@ -606,7 +666,8 @@
         "sca",
         "re-scan"
       ],
-      "when": "modo correcao autorizado, lote codigo/SCA"
+      "when": "modo correcao autorizado, lote codigo/SCA",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/61-pentest-autorizado-secskills.md",
@@ -615,7 +676,8 @@
         "secskills",
         "julgamento"
       ],
-      "when": "pentest autorizado, CTF, lab"
+      "when": "pentest autorizado, CTF, lab",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/62-owasp-asvs-ia-agentiva-linguagens.md",
@@ -626,7 +688,8 @@
         "agentic",
         "linguagens"
       ],
-      "when": "todo scan com codigo: lente OWASP/ASVS"
+      "when": "todo scan com codigo: lente OWASP/ASVS",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/63-trilha-de-aprendizado-seguranca.md",
@@ -635,7 +698,8 @@
         "trilha",
         "treinamento"
       ],
-      "when": "pedido de aprender seguranca (sem veredito)"
+      "when": "pedido de aprender seguranca (sem veredito)",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/64-seclists-bug-bounty-ctf-roteamento.md",
@@ -644,7 +708,8 @@
         "bug-bounty",
         "ctf"
       ],
-      "when": "bug bounty/CTF/pentest autorizado, sem corpus"
+      "when": "bug bounty/CTF/pentest autorizado, sem corpus",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/65-threat-model-compliance-iam-defesa-profundidade.md",
@@ -654,7 +719,8 @@
         "iam",
         "defesa-em-profundidade"
       ],
-      "when": "arquitetura, compliance, IAM"
+      "when": "arquitetura, compliance, IAM",
+      "gate": "seção 9 do checklist-uso-total.md"
     },
     {
       "file": "references/66-canon-livros-autores-red-blue-team.md",
@@ -666,7 +732,8 @@
         "autores",
         "historia"
       ],
-      "when": "escolha de lente, estudo dirigido e lastro intelectual (nunca substitui prova no codigo)"
+      "when": "escolha de lente, estudo dirigido e lastro intelectual (nunca substitui prova no codigo)",
+      "gate": "seção 20 do checklist-uso-total.md"
     },
     {
       "file": "references/67-estado-da-arte-2026-e-frescor.md",
@@ -677,7 +744,8 @@
         "versoes",
         "ancoras"
       ],
-      "when": "edicao/prazo de framework, norma ou regulador; rodar scripts/freshness.cjs na Fase 1"
+      "when": "edicao/prazo de framework, norma ou regulador; rodar scripts/freshness.cjs na Fase 1",
+      "gate": "seção 20 do checklist-uso-total.md"
     },
     {
       "file": "references/68-selo-prova-executavel-ciclo-de-vida.md",
@@ -689,7 +757,8 @@
         "entregaveis",
         "revisao-independente"
       ],
-      "when": "selo declarado, ciclo de vida de achados, resumo executivo, plano de correcao, redacao/retencao, calibracao"
+      "when": "selo declarado, ciclo de vida de achados, resumo executivo, plano de correcao, redacao/retencao, calibracao",
+      "gate": "seção 20 do checklist-uso-total.md"
     },
     {
       "file": "references/69-sandbox-execucao-segura-receita.md",
@@ -700,7 +769,8 @@
         "autorizacao",
         "containers"
       ],
-      "when": "executar build/teste/servidor/fuzzer/binario/script do alvo (so com autorizacao escrita + sandbox)"
+      "when": "executar build/teste/servidor/fuzzer/binario/script do alvo (so com autorizacao escrita + sandbox)",
+      "gate": "seção 20 do checklist-uso-total.md"
     },
     {
       "file": "references/70-fonte9-indice-e-status.md",
@@ -712,7 +782,14 @@
         "10-dominios",
         "status"
       ],
-      "when": "sempre: cada dominio F9-01 a F9-10 marcado APLICADA ou N/A justificado no gate"
+      "when": "sempre: cada dominio F9-01 a F9-10 marcado APLICADA ou N/A justificado no gate",
+      "gate": "seção 10 do checklist-uso-total.md"
+    },
+    {
+      "file": "references/70-fonte9-tabela-191-skills.md",
+      "title": "Fonte 9 tabela das 191 skills",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 10",
+      "gate": "seção 10 do checklist-uso-total.md"
     },
     {
       "file": "references/71-fonte9-metodo-ofensivo-autorizado.md",
@@ -723,7 +800,8 @@
         "red-team",
         "limites"
       ],
-      "when": "uso da Fonte 9: modo lente defensiva ou modo operacao com escopo escrito"
+      "when": "uso da Fonte 9: modo lente defensiva ou modo operacao com escopo escrito",
+      "gate": "seção 10 do checklist-uso-total.md"
     },
     {
       "file": "references/72-fonte9-roteamento-por-classe.md",
@@ -735,7 +813,8 @@
         "bug-hunting",
         "ai-red-teaming"
       ],
-      "when": "chegar da superficie auditada ao dominio/skill da Fonte 9"
+      "when": "chegar da superficie auditada ao dominio/skill da Fonte 9",
+      "gate": "seção 10 do checklist-uso-total.md"
     },
     {
       "file": "references/73-auditoria-completude-fontes.md",
@@ -746,89 +825,125 @@
         "original",
         "exclusoes"
       ],
-      "when": "conferir o que cada fonte tem na Blindagem versus o original; atualizar fonte"
+      "when": "conferir o que cada fonte tem na Blindagem versus o original; atualizar fonte",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/74-fonte10-indice-e-status.md",
-      "title": "Fonte 10 indice e status"
+      "title": "Fonte 10 indice e status",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 11",
+      "gate": "seção 11 do checklist-uso-total.md"
     },
     {
       "file": "references/75-fonte10-metodo-bughunter.md",
-      "title": "Fonte 10 metodo"
+      "title": "Fonte 10 metodo",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 11",
+      "gate": "seção 11 do checklist-uso-total.md"
     },
     {
       "file": "references/76-fonte11-supabase-oficial.md",
-      "title": "Fonte 11 Supabase oficial"
+      "title": "Fonte 11 Supabase oficial",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 12",
+      "gate": "seção 12 do checklist-uso-total.md"
     },
     {
       "file": "references/77-fonte12-agentes-skills-mcp.md",
-      "title": "Fonte 12 agentes skills MCP"
+      "title": "Fonte 12 agentes skills MCP",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 13",
+      "gate": "seção 13 do checklist-uso-total.md"
     },
     {
       "file": "references/78-fonte12-catalogo-de-checagens.md",
-      "title": "Fonte 12 catalogo"
+      "title": "Fonte 12 catalogo",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 13",
+      "gate": "seção 13 do checklist-uso-total.md"
     },
     {
       "file": "references/79-fonte13-indice-e-status.md",
-      "title": "Fonte 13 indice e status"
+      "title": "Fonte 13 indice e status",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 14",
+      "gate": "seção 14 do checklist-uso-total.md"
     },
     {
       "file": "references/80-fonte13-auditoria-qualidade-codigo.md",
-      "title": "Fonte 13 auditoria de qualidade de codigo"
+      "title": "Fonte 13 auditoria de qualidade de codigo",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 14",
+      "gate": "seção 14 do checklist-uso-total.md"
     },
     {
       "file": "references/81-fonte14-fontes-primarias-indice.md",
-      "title": "Fonte 14 livros indice e status"
+      "title": "Fonte 14 livros indice e status",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 15",
+      "gate": "seção 15 do checklist-uso-total.md"
     },
     {
       "file": "references/82-fonte14-fontes-primarias-testaveis.md",
-      "title": "Fonte 14 livros de seguranca capitulo a capitulo"
+      "title": "Fonte 14 livros de seguranca capitulo a capitulo",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 15",
+      "gate": "seção 15 do checklist-uso-total.md"
     },
     {
       "file": "references/83-fonte14-conceitos-livros-regra.md",
-      "title": "Fonte 14 livros UX e pentest capitulo a capitulo"
+      "title": "Fonte 14 livros UX e pentest capitulo a capitulo",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 15",
+      "gate": "seção 15 do checklist-uso-total.md"
     },
     {
       "file": "references/84-fonte15-indice-e-status.md",
-      "title": "Fonte 15 Web Security Review indice status licenca MIT"
+      "title": "Fonte 15 Web Security Review indice status licenca MIT",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 16",
+      "gate": "seção 16 do checklist-uso-total.md"
     },
     {
       "file": "references/85-fonte15-metodo-web-security-review.md",
-      "title": "Fonte 15 metodo item a item PHP Laravel Node Python LLM RAG race condition LFI session fixation"
+      "title": "Fonte 15 metodo item a item PHP Laravel Node Python LLM RAG race condition LFI session fixation",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 16",
+      "gate": "seção 16 do checklist-uso-total.md"
     },
     {
       "file": "references/86-logica-matematica-seguranca.md",
-      "title": "Logica e matematica de seguranca invariante grafo maquina de estados limite regra formal"
+      "title": "Logica e matematica de seguranca invariante grafo maquina de estados limite regra formal",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 21",
+      "gate": "seção 21 do checklist-uso-total.md"
     },
     {
       "file": "references/87-prova-executavel-receitas.md",
-      "title": "Prova executavel receitas propriedade fuzz concorrencia diferencial por stack"
+      "title": "Prova executavel receitas propriedade fuzz concorrencia diferencial por stack",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 21",
+      "gate": "seção 21 do checklist-uso-total.md"
     },
     {
       "file": "references/88-principios-e-mapa.md",
-      "title": "Principios destilados CIA Zero Trust cripto identidade DevSecOps resiliencia e mapa das 15 fontes precedencia"
+      "title": "Principios destilados CIA Zero Trust cripto identidade DevSecOps resiliencia e mapa das 15 fontes precedencia",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 5",
+      "gate": "seção 5 do checklist-uso-total.md"
     },
     {
       "file": "references/89-padroes-publicos-agencias.md",
-      "title": "Padroes publicos NIST CSF SSDF Zero Trust CISA Secure by Design KEV NSA MCP FBI IC3 MITRE ATTACK ATLAS sem endosso"
+      "title": "Padroes publicos NIST CSF SSDF Zero Trust CISA Secure by Design KEV NSA MCP FBI IC3 MITRE ATTACK ATLAS sem endosso",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 22",
+      "gate": "seção 22 do checklist-uso-total.md"
     },
     {
       "ref": 90,
       "file": "references/90-reteste-correcao-provada.md",
       "title": "Reteste: correção só fecha provada de novo",
-      "gate": "seção 23, RT-01 a RT-08"
+      "gate": "seção 23 do checklist-uso-total.md",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 23"
     },
     {
       "ref": 91,
       "file": "references/91-prova-burp-pentester.md",
       "title": "Prova contra Burp Suite e pentester profissional",
-      "gate": "seção 24, BP-01 a BP-12"
+      "gate": "seção 24 do checklist-uso-total.md",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 24"
     },
     {
       "ref": 92,
       "file": "references/92-arquitetura-avancada.md",
       "title": "Arquitetura de segurança avançada, por camadas",
-      "gate": "seção 25, AR-01 a AR-12"
+      "gate": "seção 25 do checklist-uso-total.md",
+      "when": "sinal da superfície presente ou N/A justificado com evidência da ausência; gate seção 25"
     }
   ],
   "subdomain": "application-security",
@@ -850,26 +965,27 @@
     "templates/estado-auditoria.json",
     "templates/invariantes.json"
   ],
-  "version": "6.5.2",
+  "version": "6.6.0",
   "scripts": [
     "scripts/check-skill.cjs",
+    "scripts/check-trigger.cjs",
+    "scripts/check-trigger.test.cjs",
     "scripts/cloudflare-validate.cjs",
     "scripts/cloudflare-validator-shim.cjs",
     "scripts/freshness.cjs",
     "scripts/freshness.test.cjs",
+    "scripts/preenche-gate-fixture.cjs",
     "scripts/preflight.cjs",
     "scripts/validate-gate.cjs",
     "scripts/validate-gate.test.cjs",
+    "scripts/validate-invariants.cjs",
+    "scripts/validate-invariants.test.cjs",
     "scripts/validate-lifecycle.cjs",
     "scripts/validate-lifecycle.test.cjs",
     "scripts/validate-retrieval.cjs",
     "scripts/validate-retrieval.test.cjs",
     "scripts/validate-seal.cjs",
-    "scripts/validate-seal.test.cjs",
-    "scripts/check-trigger.cjs",
-    "scripts/check-trigger.test.cjs",
-    "scripts/validate-invariants.cjs",
-    "scripts/validate-invariants.test.cjs"
+    "scripts/validate-seal.test.cjs"
   ],
   "retrieval_manifest": "retrieval-manifest.json",
   "data": [
