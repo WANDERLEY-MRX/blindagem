@@ -569,8 +569,8 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .hero-glow{animation:hero-sunrise 1.4s var(--ease-expo) backwards,hero-breathe 9s ease-in-out 1.4s infinite alternate}
 @keyframes hero-sunrise{from{opacity:.2;transform:translateY(12%) scale(.82)}to{opacity:1;transform:none}}
 @keyframes hero-breathe{to{opacity:.86;transform:translate(2.5%,-3%) scale(1.07)}}
-.audit-panel.is-active{animation:tab-swap .34s var(--ease-quart) both}
-@keyframes tab-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.audit-panel.is-active{animation:tab-swap .34s var(--ease-quart) backwards}
+@keyframes tab-swap{from{opacity:0;transform:translateY(6px) rotateX(var(--hero-tilt,0deg))}to{opacity:1;transform:rotateX(var(--hero-tilt,0deg))}}
 .reveal,.stagger-item{transition-timing-function:var(--ease-quart)}
 @media (prefers-reduced-motion:reduce){.hero-glow{animation:none}.h1-word{transform:none}}
 
