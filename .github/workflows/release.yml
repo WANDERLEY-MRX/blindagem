@@ -74,7 +74,7 @@ jobs:
           Landing: https://wanderley-mrx.github.io/blindagem/
           Changelog: https://github.com/WANDERLEY-MRX/blindagem/blob/main/CHANGELOG.md"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --clobber
+            gh release upload "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256"
           else
             gh release create "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --title "Blindagem v${VERSION}" --notes "$NOTES"
           fi
