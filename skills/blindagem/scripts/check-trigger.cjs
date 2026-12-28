@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // check-trigger.cjs - confere se a description do SKILL.md cobre os termos dos
-// casos de gatilho em benchmark/trigger-cases.json (blindagem v6.6.0).
+// casos de gatilho em benchmark/trigger-cases.json (blindagem v6.7.0).
 // Uso: node scripts/check-trigger.cjs [--json] [--skill <SKILL.md>] [--cases <trigger-cases.json>]
 // Limite: isto prova cobertura de termos na description, nao prova que um agente
 // real vai acordar a skill. Quem decide o gatilho e o agente que le a description.

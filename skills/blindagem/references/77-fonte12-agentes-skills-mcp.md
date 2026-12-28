@@ -1,6 +1,6 @@
 # Ref. 77 — Fonte 12: segurança de agentes, skills e MCP
 
-> Síntese própria a partir de NVIDIA/SkillSpector (commit `c41a67a6e4a1832d0af964e4880f3f930863f602`, 2026-12-18, Apache-2.0, 645 arquivos), Cisco skill-scanner (`86d13d3c8d77e8fbf7f1d9890dbc31528ecdb5b7`, 2026-12-07, Apache-2.0, 815 arquivos) e Cisco mcp-scanner (`2c9f29a2265ae99c6e6d56f761adca0eba9b64bc`, 2026-12-15, Apache-2.0, 495 arquivos). Padrão da fonte: síntese + catálogo (Ref. 78); scanner executável não entra como ferramenta ativa, nenhuma dependência é baixada, nenhuma chave é usada e nada é enviado a provedor.
+> Síntese própria a partir de NVIDIA/SkillSpector (commit `94770978f4a3d2301cc5aced8063e926f143a0b7`, Apache-2.0, 645 arquivos), Cisco skill-scanner (`8ca4e5a880ac2b284870ea0470a352650c274d2c`, Apache-2.0, 817 arquivos) e Cisco mcp-scanner (`f792cb7e9d24ef3600f853c6ccc2a23323f84437`, Apache-2.0, 498 arquivos), pins atualizados em 2026-12-28. Padrão da fonte: síntese + catálogo (Ref. 78); scanner executável não entra como ferramenta ativa, nenhuma dependência é baixada, nenhuma chave é usada e nada é enviado a provedor.
 
 ## Princípios convergentes das três fontes
 
@@ -12,6 +12,10 @@
 6. **Memória e contexto são alvo:** envenenamento de memória, vazamento de system prompt e gatilhos de ativação entram no modelo de ameaça.
 7. **Supply chain de skill:** origem, pinagem, hash, dependência e redirecionamento de fonte fazem parte da auditoria.
 8. **Supressão auditável:** exceção registrada com dono e prazo; supressão silenciosa é achado.
+
+9. **Superfície escondida por nome:** hooks e settings em variante de caixa ou normalização Unicode, plugin aninhado ou nomeado em marketplace e settings que desligam sandbox são superfície de execução, não detalhe de formatação.
+10. **Achado mapeado ou declarado:** taxonomia com código válido ou declaração de não mapeado. Código inventado é pior que ausência de código.
+11. **Evasão de regra:** código ANSI, espaço sósia e alternativa morta em regra de detecção são defeito da regra, tratado como cobertura incompleta.
 
 ## Aplicação na Blindagem
 

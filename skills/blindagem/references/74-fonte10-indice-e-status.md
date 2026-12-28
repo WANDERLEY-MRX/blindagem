@@ -1,10 +1,10 @@
 # Ref. 74 — Fonte 10: Claude-BugHunter — índice e status
 
-> Original inerte em `seguranca-github-originais/claude-bughunter/` (478 arquivos, commit `224ed6eeb34408612d5e83971088cb7fc0d136a0`, 2026-12-18). Código MIT; conteúdo/metodologia CC BY 4.0 (atribuição em NOTICE). Nada executa: sem Burp MCP, sem script, sem payload ativo. SKILL.md da Blindagem manda.
+> Original inerte em `seguranca-github-originais/claude-bughunter/` (483 arquivos, commit `7d9dee9660c4427ffa3c9bf9fe3f19b5b051e11b`, atualizado em 2026-12-28). Código MIT; conteúdo/metodologia CC BY 4.0 (atribuição em NOTICE). Nada executa: sem Burp MCP, sem script, sem payload ativo. SKILL.md da Blindagem manda.
 
 ## Inventário provado
 
-- 87 skills (58 `hunt-*` por classe + 29 de metodologia/enterprise/red-team), 17 comandos, 681 padrões de relatórios divulgados declarados (633 citados individualmente) em 24 classes — afirmação do README, registrada como declaração do upstream.
+- 88 skills (59 `hunt-*` por classe, incluindo `hunt-crypto` de criptografia de aplicação não-JWT, + 29 de metodologia/enterprise/red-team), 17 comandos, 681 padrões de relatórios divulgados declarados (633 citados individualmente) em 24 classes — afirmação do README, registrada como declaração do upstream.
 - Tipos: 211 .md, 193 .py, 17 .yml, 14 .svg, 10 .json, 5 .sh, 3 .ps1, imagens e 1 fonte .woff2; sem executável compilado.
 - Estrutura: `skills/` 109 arquivos, `commands/` 17, `engine/` 98, `docs/` 95, `tests/` 54, `scripts/` 22, `eval/` 16, `research/` 10, `cbh/` 4, `mcp/` 2, raiz e assets.
 - Padrões de segredo em exemplos/fixtures são material de detecção, nunca credencial utilizável.
@@ -13,14 +13,14 @@
 
 | Linha | Grupo | Itens |
 |---|---|---:|
-| F10-01 | Skills `hunt-*` por classe | 58 |
+| F10-01 | Skills `hunt-*` por classe | 59 |
 | F10-02 | Metodologia, triagem, relatório e evidência | parte das 29 |
 | F10-03 | Enterprise/identidade/infraestrutura | parte das 29 |
 | F10-04 | Red-team, mobile, web3 e OSINT | parte das 29 |
 | F10-05 | Comandos e fluxo de engajamento | 17 |
 | F10-06 | Padrões de relatórios divulgados e cadeias | 681 declarados |
 
-## Skills (87)
+## Skills (88)
 
 | Skill | Caminho no original | Grupo |
 |---|---|---|
@@ -46,6 +46,7 @@
 | `hunt-cicd` | `skills/hunt-cicd/SKILL.md` | hunt por classe |
 | `hunt-clickjacking` | `skills/hunt-clickjacking/SKILL.md` | hunt por classe |
 | `hunt-cloud-misconfig` | `skills/hunt-cloud-misconfig/SKILL.md` | hunt por classe |
+| `hunt-crypto` | `skills/hunt-crypto/SKILL.md` | hunt por classe |
 | `hunt-cors` | `skills/hunt-cors/SKILL.md` | hunt por classe |
 | `hunt-csrf` | `skills/hunt-csrf/SKILL.md` | hunt por classe |
 | `hunt-deserialization` | `skills/hunt-deserialization/SKILL.md` | hunt por classe |

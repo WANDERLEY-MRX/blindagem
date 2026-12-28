@@ -6,7 +6,7 @@
 
 | Fonte | Original | Commit pinado | Arquivos no original | Arquivos na Blindagem | Estado |
 |---|---|---|---:|---:|---|
-| 1 Cloudflare | `cloudflare/security-audit-skill` (MIT) | conferido em 2026-12-02 | 22 | 22 em `cloudflare-originais/` | **Completo** (3 renomeações declaradas) |
+| 1 Cloudflare | `cloudflare/security-audit-skill` (MIT) | `ff8913ca900023b4b50b7d0db54fb9c321d7d29f` | 85 na skill + LICENSE/README da raiz | 87 em `cloudflare-originais/` | **Completo** (renomeações declaradas, manifesto SHA-256) |
 | 2 AppSec Sênior | prompt fornecido pelo usuário (sem repo upstream) | — | — | Refs. 02 (§1–§12) + 04 | **Integral na síntese** |
 | 3 Zero-Trust v3 | prompt fornecido pelo usuário (sem repo upstream) | — | — | Refs. 03 (15 leis, 12 vetores, A1–A10) + 05 | **Integral na síntese** |
 | 4 Next.js security-audit | skill enviada pelo usuário (sem repo upstream público) | — | SKILL + README + 8 refs | Refs. 06–14 (9 refs) | **Integral remapeado** |
@@ -15,20 +15,20 @@
 | 7 Catálogo mukul975 | `mukul975/Anthropic-Cybersecurity-Skills` (Apache-2.0) | `87435c9b130524649ac81fbc06a886d074600ba5` | 4.532 | 10 (índice, mapas, escopo, seleção) | **Catálogo completo; corpos fora por decisão** |
 | 8 Top 9 Snyk | artigo + 6 repos conferidos | ver Ref. 59 | ver Ref. 59 | 4 + 111 + 11 vendorizados + síntese Refs. 59–65 | **9/9 itens tratados**; #7/#8/#9 só síntese (licença/acesso) |
 | 9 Ofensiva | `akashrpatil/awesome-offensive-security-skills` (Apache-2.0) | `529e1f36ec42d2c5f5d81f1f499a640ddbfad92b` | 578 | 578 em `seguranca-github-originais/awesome-offensive-security-skills/` | **Completo** (só `.git/` fora) |
-| 10 Claude-BugHunter | `elementalsouls/Claude-BugHunter` (MIT + CC BY 4.0) | `224ed6eeb34408612d5e83971088cb7fc0d136a0` | 478 | 478 | **Completo inerte** (só `.git/` fora) |
+| 10 Claude-BugHunter | `elementalsouls/Claude-BugHunter` (MIT + CC BY 4.0) | `7d9dee9660c4427ffa3c9bf9fe3f19b5b051e11b` | 483 | 483 | **Completo inerte** (só `.git/` fora), 88 skills |
 | 11 Supabase oficial | `supabase/agent-skills` (MIT) | `c9be0e931b7930f7d02126d04774d904c381e7d7` | 60 + symlink | 61 | **Completo inerte**, symlink materializado, 2 renomeações |
-| 12 Agentes/skills/MCP | NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Apache-2.0) | pinados na Ref. 77 | 1.955 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**, sem scanner ativo |
+| 12 Agentes/skills/MCP | NVIDIA/SkillSpector, Cisco skill-scanner/mcp-scanner (Apache-2.0) | pinados na Ref. 77 | 1.960 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**, sem scanner ativo |
 | 13 Qualidade de código | `vulk-corp/audit-code-quality` (MIT) | `222811765d87062dc230aa36db46a55aacb87477` | 3 | 3 | **Completo inerte** |
-| 14 Fontes primárias testáveis e conceitos | OWASP/CIS/MITRE/CISA/NIST + livros nomeados (© dos autores) | — | FP-01 a FP-12, LC-01 a LC-12 | síntese (Refs. 81–83) | **Síntese, sem cópia**; regra só com prova no alvo |
+| 14 Fontes primárias testáveis e conceitos | OWASP/CIS/MITRE/CISA/NIST + livros nomeados (© dos autores) | — | FP-01 a FP-12, LC-01 a LC-16 | síntese (Refs. 81–83) | **Síntese, sem cópia**; regra só com prova no alvo |
 | 15 Web Security Review | `security-review`, Luiz Siqueira (MIT) | `719a9bb2d6e2c24412aea6e5137d472dadc4e2d8` | 2 arquivos de texto | síntese (Refs. 84–85) | **Síntese completa item a item, sem cópia** |
 
 Hashes: `trailofbits-originais/MANIFEST.sha256` lista 1.663 arquivos (todos exceto ele mesmo); `seguranca-github-originais/MANIFEST.sha256` lista 1.371 (Fontes 6–13, todos exceto ele mesmo). `scripts/check-skill.cjs` confere os dois manifestos arquivo a arquivo a cada rodada.
 
 ## Fonte a fonte
 
-### Fonte 1 — Cloudflare (completa)
+### Fonte 1 — Cloudflare (completa, atualizada em 2026-12-28)
 
-22 arquivos: 14 `.md` de domínio, SKILL original, README original, `report-schema.json`, 2 validadores `.cjs`, 2 testes `.test.cjs` e LICENSE. Renomeações declaradas para não registrar skill duplicada nem auto-carregar: `SKILL.md` → `SKILL-original-cloudflare.md`, `README.md` → `README-original-cloudflare.md`, `LICENSE` → `LICENSE-cloudflare.txt`. Índice e revisão estática dos validadores na Ref. 15. Alcançada no USO TOTAL: item 1 do mapa da Ref. 88 + seção 1 do gate (originais um a um + 2 validadores rodados).
+87 arquivos no commit `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`: 85 da skill `skills/security-audit/` com subpastas, mais LICENSE e README da raiz renomeados. Manifesto SHA-256 conferido pelo `check-skill.cjs`. Registro anterior, até a v6.7.0: 22 arquivos: 14 `.md` de domínio, SKILL original, README original, `report-schema.json`, 2 validadores `.cjs`, 2 testes `.test.cjs` e LICENSE. Renomeações declaradas para não registrar skill duplicada nem auto-carregar: `SKILL.md` → `SKILL-original-cloudflare.md`, `README.md` → `README-original-cloudflare.md`, `LICENSE` → `LICENSE-cloudflare.txt`. Índice e revisão estática dos validadores na Ref. 15. Alcançada no USO TOTAL: item 1 do mapa da Ref. 88 + seção 1 do gate (originais um a um + 2 validadores rodados).
 
 ### Fontes 2 e 3 — prompts do usuário (sem upstream)
 
@@ -82,15 +82,15 @@ Continua coerente: cânone (66) e frescor (67) escolhem lentes e prazos, não cr
 
 | Fonte | Original | Commit | Arquivos no original | Na Blindagem | Estado |
 |---|---|---|---:|---:|---|
-| 10 Claude-BugHunter | `elementalsouls/Claude-BugHunter` (MIT + CC BY 4.0) | `224ed6eeb34408612d5e83971088cb7fc0d136a0` | 478 | 478 | **Completo inerte**, só `.git/` fora; cópia idêntica conferida |
+| 10 Claude-BugHunter | `elementalsouls/Claude-BugHunter` (MIT + CC BY 4.0) | `7d9dee9660c4427ffa3c9bf9fe3f19b5b051e11b` | 483 | 483 | **Completo inerte**, só `.git/` fora, 88 skills; cópia idêntica conferida |
 | 11 Supabase oficial | `supabase/agent-skills` (MIT) | `c9be0e931b7930f7d02126d04774d904c381e7d7` | 60 + symlink | 61 | **Completo inerte**, symlink CLAUDE.md materializado, 2 renomeações declaradas (`AGENTS/CLAUDE-original-supabase.md`) |
-| 12 Agentes/skills/MCP | NVIDIA/SkillSpector (645), Cisco skill-scanner (815), Cisco mcp-scanner (495), Apache-2.0 | pinados na Ref. 77 | 1.955 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**: scanner executável não entra como ferramenta ativa; sem chave, sem dependência, sem envio a provedor |
+| 12 Agentes/skills/MCP | NVIDIA/SkillSpector (645), Cisco skill-scanner (817), Cisco mcp-scanner (498), Apache-2.0 | pinados na Ref. 77 | 1.960 | síntese + catálogo (Refs. 77–78) | **Síntese por desenho**: scanner executável não entra como ferramenta ativa; sem chave, sem dependência, sem envio a provedor |
 
-Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..26). Camada de prova Refs. 66–69 segue coerente, agora na seção 20 do gate (Fonte 13 na seção 14, Fonte 14 na seção 15, Fonte 15 na seção 16).
+Alcançadas: Fonte 10 item 10 da lista + seção 11 do gate (F10-01..06); Fonte 11 item 11 + seção 12 (F11-01..04); Fonte 12 item 12 + seção 13 (F12-01..30). Camada de prova Refs. 66–69 segue coerente, agora na seção 20 do gate (Fonte 13 na seção 14, Fonte 14 na seção 15, Fonte 15 na seção 16).
 
 ### Conferência × upstream atual (2026-12-18, somente leitura)
 
-- **Fonte 1 desatualizada vs HEAD:** a cópia local (22 arquivos, sem commit pinado registrado) era íntegra na incorporação; o HEAD atual `ff8913ca900023b4b50b7d0db54fb9c321d7d29f` (2026-12-17) tem 637 arquivos, a skill vive em `skills/security-audit/` com 85 arquivos (65 novos sem correspondente local) e 20 dos 22 arquivos locais divergem de conteúdo (cresceram upstream); só LICENSE e `report-schema.json` conferem exatos. Atualizar a Fonte 1 é decisão pendente do mantenedor — não foi feito nesta rodada.
+- **Fonte 1 atualizada em 2026-12-28** para o HEAD então vigente, com recópia, manifesto e linhas novas no gate. Registro anterior: **Fonte 1 desatualizada vs HEAD:** a cópia local (22 arquivos, sem commit pinado registrado) era íntegra na incorporação; o HEAD atual `ff8913ca900023b4b50b7d0db54fb9c321d7d29f` (2026-12-17) tem 637 arquivos, a skill vive em `skills/security-audit/` com 85 arquivos (65 novos sem correspondente local) e 20 dos 22 arquivos locais divergem de conteúdo (cresceram upstream); só LICENSE e `report-schema.json` conferem exatos. Atualizar a Fonte 1 é decisão pendente do mantenedor — não foi feito nesta rodada.
 - **Fonte 5 íntegra no pin, HEAD andou pouco:** 0 divergências reais no commit pinado; HEAD `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5` adiciona o plugin `migrate-orjson-to-meteorjson` (3 arquivos) e modifica 3 arquivos.
 - **CRLF nas Fontes 5/6:** conteúdo idêntico ao upstream após normalizar CRLF→LF (1.651 arquivos na Fonte 5; 112 na Fonte 6); hash bruto difere do upstream nesses arquivos. Fontes 8–11 estão em LF e conferem no hash bruto.
 - **Fonte 6/8 conferem:** getsentry 45/45, anthropics 42/42, raroque 15/15, secfoo 11/11 (repo migrou para `secfoo-com/secfoo`), Snyk 4/4, SecSkills 111/111, OWASP 6 exatos + 1 editado pelo mantenedor + 4 refs próprias.

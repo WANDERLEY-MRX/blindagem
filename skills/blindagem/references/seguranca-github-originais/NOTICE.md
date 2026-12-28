@@ -141,9 +141,9 @@ A blindagem, como obra agregada, mantém cada trecho sob sua licença de origem 
 ## 10. elementalsouls/Claude-BugHunter (Fonte 10)
 
 - **URL:** https://github.com/elementalsouls/Claude-BugHunter
-- **Commit copiado:** `224ed6eeb34408612d5e83971088cb7fc0d136a0` (2026-12-18)
+- **Commit copiado:** `7d9dee9660c4427ffa3c9bf9fe3f19b5b051e11b` (atualizado em 2026-12-28)
 - **Licenças:** código MIT (`claude-bughunter/LICENSE`); conteúdo/metodologia CC BY 4.0 (`claude-bughunter/LICENSE-CONTENT`), atribuição ao autor Sachin Sharma e contribuidores.
-- **Copiado:** repositório completo, exceto `.git/` (478 arquivos, 87 skills, 17 comandos), inerte: sem Burp MCP, sem script, sem payload ativo.
+- **Copiado:** repositório completo, exceto `.git/` (483 arquivos, 88 skills, 17 comandos), inerte: sem Burp MCP, sem script, sem payload ativo.
 - **Alterações:** nenhuma.
 
 ## 11. supabase/agent-skills (Fonte 11)

@@ -135,7 +135,7 @@ Detalhe movido do `SKILL.md` na v6.2.0, sem perda de fato. Original vendorizado
 
 | Fonte | O que é | Refs. | Fato que não pode sumir |
 |---|---|---|---|
-| 1 | Cloudflare `security-audit-skill` (MIT) | 01, 15 e originais | Repositório completo em `references/cloudflare-originais/` (22 arquivos), validadores revisados como texto antes de executar |
+| 1 | Cloudflare `security-audit-skill` (MIT) | 01, 15 e originais | Repositório completo em `references/cloudflare-originais/` (87 arquivos), validadores revisados como texto antes de executar |
 | 2 | Prompt AppSec Sênior (PT) | 02, 04 | Checklist operacional por área e modo landing estática |
 | 3 | Zero-Trust Universal v3 | 03, 05 | 15 leis, 12 vetores, A1 a A10, relatório em 3 fases com scorecard |
 | 4 | Especialização Next.js/React | 06 a 14 | Obrigatória em stack Next/React/TS; versões instaladas no lockfile, nunca latest; Next 16 usa `proxy.ts` |
@@ -144,11 +144,11 @@ Detalhe movido do `SKILL.md` na v6.2.0, sem perda de fato. Original vendorizado
 | 7 | Catálogo de 818 skills (Apache-2.0) | 58 e índice | Catálogo de roteamento sob demanda; corpo das 818 não é importado nem executado |
 | 8 | Top 9 da Snyk, item a item | 59 a 65 e originais MIT/Apache | Itens 1, 2 e 6 já estavam na Fonte 5 e não foram duplicados; itens sem licença ou acesso ficam só em síntese |
 | 9 | Segurança ofensiva, 191 skills em 10 domínios (Apache-2.0) | 70 a 72 e original completo | 578 arquivos inertes; lente defensiva no fluxo padrão, operação só com escopo escrito |
-| 10 | Claude-BugHunter, 87 skills | 74, 75 e original completo | 478 arquivos inertes; sem Burp MCP, sem script, sem payload ativo |
+| 10 | Claude-BugHunter, 88 skills | 74, 75 e original completo | 483 arquivos inertes; sem Burp MCP, sem script, sem payload ativo |
 | 11 | Supabase oficial (MIT) | 76 e original completo | 61 arquivos inertes; vence em fato de plataforma, nunca em regra-mestra |
 | 12 | Agentes, skills e MCP | 77, 78 | Síntese mais catálogo; scanner executável não vira ferramenta ativa |
 | 13 | Auditoria de qualidade de código (MIT) | 79, 80 e original completo | 3 arquivos inertes; severidade de qualidade separada da de segurança |
-| 14 | Fontes primárias testáveis e conceitos que viram regra | 81 a 83 | FP-01 a FP-12 e LC-01 a LC-12 em síntese própria; regra só com prova no alvo |
+| 14 | Fontes primárias testáveis e conceitos que viram regra | 81 a 83 | FP-01 a FP-12 e LC-01 a LC-16 em síntese própria; regra só com prova no alvo |
 | 15 | Web Security Review, Luiz Siqueira (MIT) | 84, 85 | Síntese própria item a item; código de IA como não confiável; scanner só se já existir e estiver autorizado |
 
 Camadas que não são fonte: prova, frescor e selo nas Refs. 66 a 69; prova lógica

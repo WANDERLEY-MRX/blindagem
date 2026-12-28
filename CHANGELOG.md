@@ -2,6 +2,12 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.7.0 (2026-12-28)
+
+- **Fontes atualizadas contra os repositórios oficiais.** Fonte 1 Cloudflare recopiada no commit atual: 87 arquivos originais inertes com subpastas e manifesto SHA-256 conferido, textos novos de delegação, revisão de diff, defaults de framework, contexto da organização, threat model e revisão por unidade com linha própria no gate. Fonte 10 Claude-BugHunter recopiada: 483 arquivos, 88 skills, incluindo `hunt-crypto`. Fonte 12 com pins novos dos três scanners e quatro checagens novas no gate (F12-27 a F12-30): hooks/settings escondidos por nome, sandbox desligado em settings, taxonomia Cisco 2.2.0 e evasão em regra YARA de MCP.
+- **Gate sem omissão:** pisos das seções 1 e 13 subiram com as linhas novas. Apagar linha nova reprova como qualquer outra.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.6.0 (2026-12-28)
 
 - **Sem segurança seletiva:** o gate reprova omissão silenciosa em qualquer projeto. Apagar seção, fonte, referência ou linha reprova; tique sem evidência reprova; N/A copiado do template reprova; evidência repetida em bloco reprova. As 15 fontes e as Refs. 01–92 passam item por item, com um veredito e evidência com âncora por linha.

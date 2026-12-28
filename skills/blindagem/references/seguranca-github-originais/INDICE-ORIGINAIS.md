@@ -185,7 +185,7 @@ Excluído: apenas `.git/`. Inventário completo, status por domínio e tabela da
 
 
 ### claude-bughunter (Fonte 10, completo)
-478 arquivos: 87 skills (58 hunt-*), 17 comandos, engine/docs/tests/scripts inertes. Síntese: Refs. 74–75.
+483 arquivos: 88 skills (59 hunt-*), 17 comandos, engine/docs/tests/scripts inertes. Síntese: Refs. 74–75.
 
 ### supabase-agent-skills (Fonte 11, completo)
 61 arquivos (60 do original + symlink CLAUDE.md materializado): 2 skills oficiais Supabase/Postgres. Síntese: Ref. 76.

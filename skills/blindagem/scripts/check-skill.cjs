@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// check-skill.cjs — regressão da própria skill blindagem (v6.6.0).
+// check-skill.cjs — regressão da própria skill blindagem (v6.7.0).
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
 //  2. as Refs. 01–92 existem no disco (92 ou 93 arquivos, prefixo 70 pode vir duplicado) e todas estão no index.json;
 //  3. contagem de arquivos em references/cloudflare-originais/ bate com o declarado no SKILL.md;
 //  4. licenças, NOTICE, índice e MANIFEST das Fontes 5–13 (originais MIT/Apache das Fontes 8–11 e 13 incluídos) e declaração das Fontes 8–15 (Refs. 59–65, 70–72, 74–85) existem e o manifesto bate arquivo a arquivo;
-//  5. o gate traz os 9 itens da Fonte 8, os 10 domínios da Fonte 9 (F9-01 a F9-10), Fonte 10 (F10-01 a F10-06), Fonte 11 (F11-01 a F11-04), Fonte 12 (F12-01 a F12-26), Fonte 13 (F13-01 a F13-08), Fonte 14 (F14-01 a F14-10), Fonte 15 (F15-01 a F15-18), a seção 20 (prova, frescor e selo), a seção 21 (prova lógica, PL-01 a PL-10), a seção 22 (padrões públicos, PA-01 a PA-10) a seção 23 (reteste, RT-01 a RT-08) a seção 24 (prova Burp, BP-01 a BP-12) e a seção 25 (arquitetura avançada, AR-01 a AR-12);
+//  5. o gate traz os 9 itens da Fonte 8, os 10 domínios da Fonte 9 (F9-01 a F9-10), Fonte 10 (F10-01 a F10-06), Fonte 11 (F11-01 a F11-04), Fonte 12 (F12-01 a F12-30), Fonte 13 (F13-01 a F13-08), Fonte 14 (F14-01 a F14-10), Fonte 15 (F15-01 a F15-18), a seção 20 (prova, frescor e selo), a seção 21 (prova lógica, PL-01 a PL-10), a seção 22 (padrões públicos, PA-01 a PA-10) a seção 23 (reteste, RT-01 a RT-08) a seção 24 (prova Burp, BP-01 a BP-12) e a seção 25 (arquitetura avançada, AR-01 a AR-12);
 //  6. index.json cobre todos os arquivos de templates/, scripts/ e benchmark/, e os artefatos da camada de prova existem;
 //  7. os 2 validadores Cloudflare PASS sobre os templates; retrieval, freshness e trigger PASS; as suítes de teste internas PASS (freshness, retrieval, lifecycle, seal, gate, invariants, trigger, benchmark); orçamento do SKILL.md (menos de 5.000 tokens estimados, menos de 500 linhas, description até 1024 caracteres).
 // Limite declarado: isto prova consistência, formato e testes da skill — não prova que uma
@@ -30,6 +30,28 @@ function listarArquivos(dirAbs, base = dirAbs) {
     else if (entrada.isFile()) saida.push(path.relative(base, abs).split(path.sep).join('/'));
   }
   return saida;
+}
+
+
+function checarManifestoCf() {
+  const dirAbs = path.join(root, 'references', 'cloudflare-originais');
+  const manifesto = path.join(dirAbs, 'MANIFEST.sha256');
+  if (!fs.existsSync(manifesto)) { errors.push('Fonte 1: MANIFEST.sha256 ausente'); return; }
+  const listados = new Map();
+  for (const linha of fs.readFileSync(manifesto, 'utf8').split(/\r?\n/).filter(Boolean)) {
+    const m = linha.match(/^([0-9a-f]{64})\s{2}(.+)$/);
+    if (!m) { errors.push('Fonte 1: linha inválida no MANIFEST.sha256'); continue; }
+    listados.set(m[2], m[1]);
+  }
+  for (const [rel, hash] of listados) {
+    const abs = path.join(dirAbs, rel);
+    if (!fs.existsSync(abs)) { errors.push(`Fonte 1: arquivo do manifesto não existe: ${rel}`); continue; }
+    if (crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex') !== hash) errors.push(`Fonte 1: hash divergente: ${rel}`);
+  }
+  for (const rel of listarArquivos(dirAbs)) {
+    if (rel !== 'MANIFEST.sha256' && !listados.has(rel)) errors.push(`Fonte 1: arquivo fora do manifesto: ${rel}`);
+  }
+  if (!errors.some(e => e.startsWith('Fonte 1:'))) ok.push(`Fonte 1: manifesto com ${listados.size} hashes conferidos`);
 }
 
 function rodarNode(rel, args) {
@@ -66,9 +88,10 @@ if (refFiles.length < 92 || refFiles.length > 93) errors.push(`esperados 92 ou 9
 if (!errors.some(e => e.includes('index.json') || e.includes('referência'))) ok.push(`referências consistentes: ${refFiles.length} arquivos numerados, prefixos 01–92${refFiles.length === 93 ? ' (70 duplicado)' : ''}, todos no index.json`);
 
 // 3. Contagem Cloudflare
-const cfCount = fs.readdirSync(path.join(root, 'references', 'cloudflare-originais')).length;
+const cfCount = listarArquivos(path.join(root, 'references', 'cloudflare-originais')).filter(f => f !== 'MANIFEST.sha256').length;
 if (!skill.includes(`${cfCount} arquivos`)) errors.push(`contagem Cloudflare divergente: disco=${cfCount}, SKILL.md não declara "${cfCount} arquivos"`);
 else ok.push(`originais Cloudflare: ${cfCount} arquivos, contagem bate com o SKILL.md`);
+checarManifestoCf();
 
 // 4. Fontes 5–13: atribuição, licenças e integridade dos manifestos
 function checarManifesto(relDir, nome) {
@@ -163,7 +186,7 @@ for (let dominio = 1; dominio <= 10; dominio++) {
 if (!errors.some(e => e.startsWith('Fonte 9:') || e.includes('domínio F9'))) ok.push('Fonte 9 completa vendorizada: 578 arquivos, 191 skills, 10 domínios F9-01 a F9-10 presentes no gate');
 // Fontes 10 e 11 vendorizadas completas (desde a v6.0.0); Fonte 12 é síntese+catálogo
 for (const [nome, dirRel, esperado, skillsEsperadas] of [
-  ['Fonte 10', 'references/seguranca-github-originais/claude-bughunter', [478, 483], 87],
+  ['Fonte 10', 'references/seguranca-github-originais/claude-bughunter', 483, 88],
   ['Fonte 11', 'references/seguranca-github-originais/supabase-agent-skills', 61, 2],
 ]) {
   const dirAbs = path.join(root, dirRel);
@@ -173,13 +196,13 @@ for (const [nome, dirRel, esperado, skillsEsperadas] of [
   const skills = arquivos.filter(f => /^skills\/.+\/SKILL\.md$/.test(f)).length;
   if (skills !== skillsEsperadas) errors.push(`${nome}: ${skills} SKILL.md em skills/, esperado ${skillsEsperadas}`);
 }
-for (const [prefixo, total] of [['F10', 6], ['F11', 4], ['F12', 26], ['F13', 8], ['F14', 10], ['F15', 18]]) {
+for (const [prefixo, total] of [['F10', 6], ['F11', 4], ['F12', 30], ['F13', 8], ['F14', 10], ['F15', 18]]) {
   for (let n = 1; n <= total; n++) {
     const codigo = `${prefixo}-${String(n).padStart(2, '0')}`;
     if (!gate.includes(codigo)) errors.push(`gate sem a linha ${codigo}`);
   }
 }
-if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (478 arquivos na cópia pública sanitizada, 483 na oficial completa, 87 skills, manifesto com hash conferido) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14/F15 presentes no gate');
+if (!errors.some(e => e.startsWith('Fonte 10:') || e.startsWith('Fonte 11:') || e.includes('linha F1'))) ok.push('Fontes 10 (483 arquivos, 88 skills, manifesto com hash conferido) e 11 (61 arquivos (60 do original + symlink CLAUDE.md materializado), 2 skills) completas; linhas F10/F11/F12/F13/F14/F15 presentes no gate');
 // Fonte 13 vendorizada completa (desde a v6.0.0): 3 arquivos, 1 skill, licença MIT
 const fonte13Dir = path.join(root, 'references/seguranca-github-originais/audit-code-quality');
 const fonte13Arquivos = fs.existsSync(fonte13Dir) ? listarArquivos(fonte13Dir) : [];
@@ -231,7 +254,7 @@ if (!errors.some(e => e.includes('seção 21') || e.includes('PL-') || e.include
   ok.push('gate v6.2: seção 21 presente com PL-01 a PL-10; templates invariantes e estado, trigger-cases e behavior-cases presentes e válidos');
 }
 
-// 5d. Anti-seletiva (v6.6.0): marcador ancorado em linha de checkbox, pisos do
+// 5d. Anti-seletiva (v6.7.0): marcador ancorado em linha de checkbox, pisos do
 // gate iguais ao validador, evidência em toda linha, COBERTURA e index com schema.
 {
   const linhasGate = gate.split('\n');
