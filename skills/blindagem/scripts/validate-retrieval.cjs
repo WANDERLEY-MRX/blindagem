@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // validate-retrieval.cjs — valida o manifesto de recuperação (retrieval-manifest.json) da
-// blindagem v6.2.0.
+// blindagem v6.5.1.
 // Uso: node scripts/validate-retrieval.cjs [--json] [--root <pasta-da-skill>]
 // O que prova: o manifesto é bem formado, todo caminho citado existe dentro da skill, toda
 // referência numerada do disco (NN-*.md) aparece em alguma rota e a rota "sempre" inclui o

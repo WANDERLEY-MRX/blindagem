@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Version 6.4.0" src="https://img.shields.io/badge/vers%C3%A3o-6.4.0-0a1f44?style=for-the-badge">
+  <img alt="Version 6.5.1" src="https://img.shields.io/badge/vers%C3%A3o-6.5.1-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -13,7 +13,7 @@
 
 **You are about to ship. First, find the flaw an attacker would use, with proof of the attack path.**
 
-Blindagem is a security audit skill for AI agents: 15 AppSec sources, 88 numbered references, and a 21 section gate that can fail the audit itself if anything is left blank. You get what was covered, what was proven, and what still needs checking. Read only: your code changes only with your authorization.
+Blindagem is a security audit skill for AI agents: 15 AppSec sources, 92 numbered references, and a 25-section gate that can fail the audit itself if anything is left blank. You get what was covered, what was proven, and what still needs checking. Read only: your code changes only with your authorization.
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [Português](README.md) · [Installation](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources and licenses](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) (in Portuguese) · [Guide: audit before release](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html) (in Portuguese)
 

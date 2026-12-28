@@ -2,6 +2,13 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.5.1 (2026-12-27)
+
+- **Coerência provada, não só prometida:** números e versão velhos saíram das superfícies atuais (landing sem JavaScript, banners, READMEs, arquitetura, templates e benchmark) e o validador do repositório passou a reprovar número velho fora de histórico rotulado. Plantar 88 referências, gate de 21 seções ou versão anterior em superfície atual agora falha no CI.
+- **Canal privado de vulnerabilidade** escrito sem condicional, com link direto, e issue em branco desligada: relato de falha não cai em issue pública por acidente.
+- **Limite do GitHub Pages declarado** na página de validação: header HTTP e `frame-ancestors` não são configuráveis ali; a CSP vai via meta e o site não tem login nem formulário.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.0 (2026-12-27)
 
 - A Fonte 14 trocou de natureza: saiu o cânone de 10 livros resumidos por capítulo, que não dá para testar, e entrou fonte primária conferida no alvo. OWASP WSTG/ASVS como método, CIS Benchmarks com valor esperado contra valor lido, MITRE ATT&CK/ATLAS com detecção testada, CISA KEV mandando na fila de correção e pesquisa pública defensiva com fonte nomeada.

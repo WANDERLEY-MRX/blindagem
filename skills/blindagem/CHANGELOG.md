@@ -1,5 +1,11 @@
 # CHANGELOG — blindagem
 
+## 6.5.1 (2026-12-27)
+
+- **Coerência interna:** `versaoSkill` do template de estado, títulos de templates e benchmark e caso BH-02 alinhados a 6.5.1, gate de 25 seções e benchmark de 6 alvos. Exemplo DIFF rotulado histórico sem chamar gate velho de atual.
+- **Trava no CI:** `tools/validate-repo.cjs` reprova 88/89/90/91 referências, gate de 21/22/23/24 seções, benchmark de 5 alvos e versão anterior à atual fora de changelog e de linha histórica rotulada (desde/histórico).
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.0 (2026-12-27)
 
 - **Fonte 14 nova (Refs. 81–83):** saiu o cânone de 10 livros resumidos por capítulo. Entrou fonte primária testável (FP-01 a FP-12: OWASP WSTG/ASVS, CIS Controls e Benchmarks, MITRE ATT&CK/ATLAS, CISA KEV, NIST CSF/SSDF, pesquisa pública defensiva nomeada) e conceito de livro só quando vira regra verificável (LC-01 a LC-12: Anderson, Shostack, Stuttard e Pinto, Erickson defensivo, Schneier, Google SRE). Gate seção 15 reescrita, linhas F14-01 a F14-10 cobradas pelo validador.

@@ -2,7 +2,7 @@
 
 > **Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto.**
 
-Modelo de **forma** para o perfil DIFF, com a tabela-resumo recortada nas Fontes 5–7 (exemplo de 2026-12-10). Projeto, commit e achados são fictícios. No gate atual (v6.2.0, 21 seções), as 15 fontes são passadas e marcadas; esta tabela não substitui o gate completo.
+Modelo de **forma** para o perfil DIFF, com a tabela-resumo recortada nas Fontes 5–7 (exemplo de 2026-12-10). Projeto, commit e achados são fictícios. No gate da época do exemplo (histórico: v6.2.0, 21 seções), as 15 fontes eram passadas e marcadas; esta tabela não substitui o gate completo.
 
 **Projeto:** Painel Exemplo (Next.js 16 + Prisma/Postgres + Vercel) · **Perfil:** DIFF · **Perímetro:** PR #42, commit `abc1234`, 6 arquivos · **Modo:** auditoria (somente leitura) · **Data:** 2026-12-10
 
