@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.6.0).
+ * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.7.0).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json,
  * coverage-ledger.json e estado-auditoria.json.
  *
- * O que ele prova (desde a v6.6.0, fechando a segurança seletiva):
+ * O que ele prova (desde a v6.7.0, fechando a segurança seletiva):
  * - seções 0, 0.1 e 1–25 presentes, na ordem, com piso de linhas marcadas por
  *   seção igual ao template: apagar seção, fonte ou linha reprova;
  * - Fontes 1–15 nomeadas nas suas seções e Refs. 01–92 citadas em linha de
@@ -34,16 +34,16 @@
 const fs = require("fs");
 const path = require("path");
 
-const VERSAO_SKILL = "6.6.0";
+const VERSAO_SKILL = "6.7.0";
 const LIMITE =
   "Limite: este validador prova consistência e completude dos registros e reprova omissão silenciosa; " +
   "não prova que a caça foi bem feita, não substitui a validação adversarial e não prova que o projeto está seguro.";
 
-// Piso de linhas marcadas por seção, igual ao template v6.6.0.
+// Piso de linhas marcadas por seção, igual ao template v6.7.0.
 // scripts/check-skill.cjs confere o template contra este mapa.
 const MINIMOS_POR_SECAO = {
-  "0.1": 8, "1": 24, "2": 12, "3": 5, "4": 9, "5": 14, "6": 10, "7": 8,
-  "8": 2, "9": 10, "10": 11, "11": 7, "12": 4, "13": 27, "14": 9, "15": 11,
+  "0.1": 8, "1": 32, "2": 12, "3": 5, "4": 9, "5": 14, "6": 10, "7": 8,
+  "8": 2, "9": 10, "10": 11, "11": 7, "12": 4, "13": 31, "14": 9, "15": 11,
   "16": 19, "17": 17, "18": 9, "20": 5, "21": 11, "22": 11, "23": 9,
   "24": 12, "25": 12,
 };
@@ -132,7 +132,7 @@ function validarGate(pasta) {
     const posicoes = new Map();
     for (const [chave, regex, nome] of SECOES) {
       const idx = linhas.findIndex((l) => regex.test(l));
-      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.6).`);
+      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.7).`);
       else posicoes.set(chave, idx);
     }
     const ordem = SECOES.map(([c]) => c).filter((c) => posicoes.has(c));

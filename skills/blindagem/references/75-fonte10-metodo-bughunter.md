@@ -10,6 +10,8 @@
 4. **Cadeia antes de severidade:** achado fraco que encadeia com outro muda de classe; registrar a cadeia no ledger.
 5. **Higiene de evidência:** prova mínima, sem exfiltrar dado real, sem persistência, sem degradar o alvo.
 
+6. **Criptografia de aplicação (`hunt-crypto`, nova no pin atual):** ECB, padding oracle, extensão de comprimento e IV/chave fixa só viram achado com artefato forjado, texto recuperado ou decriptação provada. "Parece cripto fraca" não é achado.
+
 ## Regras da Blindagem sobre a Fonte 10
 
 - Sem autorização escrita: só leitura do código do alvo e lente defensiva (o que um caçador procuraria aqui?).

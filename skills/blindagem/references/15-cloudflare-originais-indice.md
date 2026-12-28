@@ -2,7 +2,13 @@
 
 Incorporados em 2026-12-02, após autorização explícita do mantenedor, na pasta `references/cloudflare-originais/`. Fonte: https://github.com/cloudflare/security-audit-skill (MIT — ver `LICENSE-cloudflare.txt` na mesma pasta).
 
-## Conteúdo (22 arquivos originais — repositório completo, sem falta)
+## Conteúdo (87 arquivos originais)
+
+Atualizado em 2026-12-28 para o commit `ff8913ca900023b4b50b7d0db54fb9c321d7d29f` do repo oficial: a skill vive em `skills/security-audit/` com 85 arquivos, copiados inertes com a estrutura de subpastas (`delegate/`, `diff-review/`, `unit-review/`, `deps/`, `examples/`), mais `LICENSE-cloudflare.txt` e `README-original-cloudflare.md` da raiz. `SKILL.md` renomeado para `SKILL-original-cloudflare.md`. Integridade em `MANIFEST.sha256`, conferida pelo `check-skill.cjs`. Nada de terceiro executa sozinho: validadores, delegação e scripts de revisão são referência; rodar qualquer um exige autorização e sandbox da Ref. 01.
+
+Novos textos de domínio nesta atualização: `DELEGATION.md`, `DIFF-REVIEW.md`, `FRAMEWORK-DEFAULTS.md`, `ORG-CONTEXT-TEMPLATE.md`, `THREAT-MODEL.md`, `UNIT-REVIEW.md` e `prompt-parts.md`, todos com linha própria na seção 1 do gate.
+
+## Conteúdo anterior (22 arquivos, até a v6.7.0)
 Atualização 2026-12-02, a pedido expresso do mantenedor ("coloque tudo, sem falta"): entraram também os últimos 3 que faltavam — `validate-findings.test.cjs`, `validate-coverage-ledger.test.cjs` e o `README-original-cloudflare.md` (README da raiz do repo). A integridade das cópias anteriores foi conferida arquivo a arquivo contra o original (idênticas).
 - **16 textos `.md` (14 de domínio + o SKILL original + o README original da raiz)**: `RECONNAISSANCE.md`, `HUNTING.md`, `ATTACK-CLASSES.md`, `MEMORY-SAFETY-AND-BINARY.md`, `AI-AND-LLM.md`, `WEB-PROTOCOL-AND-AUTH.md`, `CLIENT-SIDE.md`, `SUPPLY-CHAIN-AND-RELEASE.md`, `CLOUD-AND-DEPLOYMENT.md`, `PROTOCOLS-RPC-AND-MESSAGING.md`, `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md`, `DATA-ISOLATION-AND-LIFECYCLE.md`, `DESKTOP-MOBILE-AND-LOCAL-IPC.md`, `VALIDATION-AND-REPORTING.md` e o SKILL original, renomeado para `SKILL-original-cloudflare.md` para não registrar uma segunda skill no ambiente.
 - **`report-schema.json`** — schema dos registros `confirmed` / `needs_validation` / `rejected` em `findings.json`.

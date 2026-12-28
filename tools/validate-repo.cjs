@@ -175,7 +175,7 @@ if (!versionMatch) {
       const declaraAtual = /\b(hoje|atual|atualmente|current|today)\b/i.test(line);
       if (!declaraAtual && historical.test(line)) return;
       if (!declaraAtual && inScripts && historicalScript.test(line)) return;
-      // Igualdade, não só passado (v6.6.0): número futuro também é incoerência.
+      // Igualdade, não só passado (v6.7.0): número futuro também é incoerência.
       for (const m of line.matchAll(/\b(\d+)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/g)) {
         if (Number(m[1]) !== 92) errors.push(`contagem de referências divergente (${m[1]}, atual 92) em ${rel}:${idx + 1}`);
       }

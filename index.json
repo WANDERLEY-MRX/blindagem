@@ -1,6 +1,6 @@
 {
   "name": "blindagem",
-  "version": "6.6.0",
+  "version": "6.7.0",
   "description": "Auditoria de segurança AppSec para agentes de IA, com 15 fontes, 92 referências, gate de 25 seções e prova executável.",
   "author": "Wanderley",
   "repository": "https://github.com/WANDERLEY-MRX/blindagem",
@@ -9,7 +9,7 @@
       "name": "blindagem",
       "path": "skills/blindagem",
       "entry": "skills/blindagem/SKILL.md",
-      "version": "6.6.0"
+      "version": "6.7.0"
     }
   ],
   "topics": [

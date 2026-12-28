@@ -43,6 +43,15 @@
 | F12-25 | Prontidão estática (timeouts, retries, erros) e schema de ferramenta |
 | F12-26 | Comportamental de código-fonte do servidor MCP |
 
+## Atualização de pin (2026-12-28)
+
+| Linha | Checagem nova |
+|---|---|
+| F12-27 | Hooks/settings embutidos em variante de caixa/Unicode, plugin aninhado ou de marketplace (SkillSpector) |
+| F12-28 | Settings que desligam sandbox ou isolamento de arquivos (SkillSpector) |
+| F12-29 | Taxonomia Cisco 2.2.0: 19 objetivos, 41 técnicas, 115 subtécnicas; achado mapeado ou declarado não mapeado (skill-scanner) |
+| F12-30 | Evasão em YARA de MCP: código ANSI, espaço sósia, alternativa morta (mcp-scanner) |
+
 ## Regra de uso
 
 Marcar cada linha APLICADA ou N/A justificado no gate. Linha que depende de serviço externo (F12-24) é sempre N/A com justificativa de privacidade, salvo ordem expressa do usuário fora da Blindagem.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.6.0).
+ * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.7.0).
  * A fixture completa nasce do template real preenchido (preenche-gate-fixture.cjs);
  * cada teste planta uma omissão e exige FAIL. Nenhum dado real.
  */
@@ -26,7 +26,7 @@ const LEDGER = [
   { coverage_id: "fixture::u2", surface: "borda fixture", status: "candidate", result_fingerprints: ["fixture-a-validar"] },
 ];
 function estado(perfil) {
-  return { perfil, versaoSkill: "6.6.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  return { perfil, versaoSkill: "6.7.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
     pendencias: [], escopo: { perimetro: "projeto fixture inteiro commit 0000000" } };
 }
 function montar({ perfil = "STANDARD", checklist, findings = FINDINGS, ledger = LEDGER, estadoObj } = {}) {

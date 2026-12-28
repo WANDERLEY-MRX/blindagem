@@ -91,7 +91,7 @@ function criarPasta(opcoes = {}) {
     "achados-lifecycle.json": opcoes.lifecycle !== undefined ? opcoes.lifecycle : LIFECYCLE_BASE,
     "relatorio.md": opcoes.relatorio !== undefined ? opcoes.relatorio : RELATORIO_BASE,
     "estado-auditoria.json": opcoes.estado !== undefined ? opcoes.estado : {
-      perfil: "STANDARD", versaoSkill: "6.6.0",
+      perfil: "STANDARD", versaoSkill: "6.7.0",
       fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [],
       escopo: { perimetro: "projeto fixture inteiro commit abc1234" },
     },
@@ -189,7 +189,7 @@ test("perfil DIFF exige a frase obrigatória; com a frase → PASS", () => {
 
   const comFrase = criarPasta({
     checklist: preencherTemplate("DIFF"),
-    estado: { perfil: "DIFF", versaoSkill: "6.6.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [], escopo: { perimetro: "mudanca fixture commit abc1234" } },
+    estado: { perfil: "DIFF", versaoSkill: "6.7.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [], escopo: { perimetro: "mudanca fixture commit abc1234" } },
     relatorio: `${RELATORIO_BASE.replaceAll("STANDARD", "DIFF")}\n${FRASE_DIFF}\n`,
     selo: ({ seloPadrao }) => {
       seloPadrao.auditoria.perfil = "DIFF";

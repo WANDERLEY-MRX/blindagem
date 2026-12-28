@@ -19,7 +19,7 @@
     "selected_companion_blocks": [],
     "excluded_blocks": [
       {
-        "block": "WEB-PROTOCOL-AND-AUTH.md#Cache behavior",
+        "block": "WEB-PROTOCOL-AND-AUTH.md#Web cache poisoning through unkeyed input",
         "reason": "A rota de exemplo nao e cacheada."
       }
     ],

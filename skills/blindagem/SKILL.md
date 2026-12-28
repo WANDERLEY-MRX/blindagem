@@ -4,7 +4,7 @@ description: "Auditoria de segurança AppSec e correção autorizada de site, ap
 license: "Ver README.md e NOTICEs das fontes"
 compatibility: "Claude Code, Codex, Cursor, OpenCode e agentes que leem SKILL.md"
 metadata:
-  version: "6.6.0"
+  version: "6.7.0"
   domain: "cybersecurity"
   subdomain: "application-security"
   author: "Wanderley"
@@ -141,7 +141,7 @@ do gate; rota quebrada para a auditoria até corrigir. Roteamento completo:
 | Pentester, Burp Suite, superfície web/API exposta | Ref. 91 | Gate seção 24, BP-01 a BP-12: recon, repeater, intruder, sessão, OOB, invariantes |
 | Arquitetura, Zero Trust, padrão governamental/empresarial | Ref. 92 | Gate seção 25, AR-01 a AR-12: camadas com prova e reteste |
 
-Fontes em uma linha: Fonte 1 Cloudflare (22 arquivos originais inertes),
+Fontes em uma linha: Fonte 1 Cloudflare (87 arquivos originais inertes),
 Fonte 2 AppSec Sênior, Fonte 3 Zero-Trust, Fonte 4 Next.js, Fonte 5 Trail of
 Bits, Fonte 6 revisão de código/PR/arquitetura, Fonte 7 catálogo de 818
 skills, Fonte 8 Top 9 da Snyk, Fonte 9 ofensiva, Fonte 10 BugHunter,

@@ -1,4 +1,4 @@
-# Checklist USO TOTAL — blindagem v6.6.0 (gate obrigatório, 25 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 e arquitetura avançada Ref. 92 na seção 25 desde a v6.4)
+# Checklist USO TOTAL — blindagem v6.7.0 (gate obrigatório, 25 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 e arquitetura avançada Ref. 92 na seção 25 desde a v6.4)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas e anexe ao relatório. Na seção 19, apague o bloco do perfil que não é o seu.
 Regra anti-seletiva: cada linha termina com UM veredito escolhido (`APLICADA` ou `N/A`, apague o termo não escolhido) e `evidência:` preenchida com âncora conferível do projeto (arquivo:linha, comando e saída, fingerprint, busca negativa com onde procurou). N/A exige justificativa própria do perímetro mais a evidência da ausência; justificativa copiada do template não vale. Placeholder `____`, evidência repetida em bloco, linha apagada, seção apagada ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página. O sinal decide ordem e profundidade da leitura, nunca se a fonte entra: as 15 fontes e as Refs. 01–92 passam pelo gate em qualquer perfil.
@@ -45,6 +45,14 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
   - [ ] MEMORY-SAFETY-AND-BINARY.md — evidência: ____
   - [ ] VALIDATION-AND-REPORTING.md — evidência: ____
   - [ ] SKILL-original-cloudflare.md — evidência: ____
+  - [ ] DELEGATION.md — evidência: ____
+  - [ ] DIFF-REVIEW.md — evidência: ____
+  - [ ] FRAMEWORK-DEFAULTS.md — evidência: ____
+  - [ ] ORG-CONTEXT-TEMPLATE.md — evidência: ____
+  - [ ] THREAT-MODEL.md — evidência: ____
+  - [ ] UNIT-REVIEW.md — evidência: ____
+  - [ ] prompt-parts.md — evidência: ____
+  - [ ] Subpastas dos originais (delegate/, diff-review/, unit-review/, deps/, examples/) consultadas quando o perfil pede; nada executado sem autorização — evidência: ____
 - [ ] `node scripts/cloudflare-validate.cjs ledger coverage-ledger.json` rodado — saída colada no relatório: — evidência: ____
 - [ ] `findings.json` escrito no formato de `report-schema.json` (array no topo, registros ordenados por `fingerprint`) — evidência: ____
 - [ ] `node scripts/cloudflare-validate.cjs findings findings.json` rodado — saída colada no relatório: — evidência: ____
@@ -152,7 +160,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 
 
 ## 11. Fonte 10 — Claude-BugHunter (Refs. 74–75; CADA grupo APLICADA ou N/A justificado, em qualquer perfil)
-- [ ] F10-01 Refs. 74–75 Skills hunt-* por classe (58) — APLICADA / N/A: ____ — evidência: ____
+- [ ] F10-01 Refs. 74–75 Skills hunt-* por classe (59, incl. hunt-crypto) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F10-02 Metodologia, triagem, relatório e evidência — APLICADA / N/A: ____ — evidência: ____
 - [ ] F10-03 Enterprise/identidade/infraestrutura — APLICADA / N/A: ____ — evidência: ____
 - [ ] F10-04 Red-team, mobile, web3 e OSINT — APLICADA / N/A: ____ — evidência: ____
@@ -193,6 +201,10 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] F12-24 Ref. 78 Cisco MCP API externa (nunca pela Blindagem; serviço externo fora do escopo) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F12-25 Ref. 78 Cisco MCP prontidão estática e schema — APLICADA / N/A: ____ — evidência: ____
 - [ ] F12-26 Ref. 78 Cisco MCP comportamental do servidor — APLICADA / N/A: ____ — evidência: ____
+- [ ] F12-27 Ref. 78 Hooks/settings embutidos, variante de caixa/Unicode e plugin aninhado ou de marketplace — APLICADA / N/A: ____ — evidência: ____
+- [ ] F12-28 Ref. 78 Settings que desligam sandbox ou isolamento de arquivos — APLICADA / N/A: ____ — evidência: ____
+- [ ] F12-29 Ref. 78 Taxonomia Cisco 2.2.0: achado mapeado ou declarado não mapeado, sem código inventado — APLICADA / N/A: ____ — evidência: ____
+- [ ] F12-30 Ref. 78 Evasão em regra YARA de MCP: código ANSI, espaço sósia e alternativa morta — APLICADA / N/A: ____ — evidência: ____
 - [ ] Nenhum scanner de terceiro executado, nenhuma chave usada, nada enviado a provedor pela Fonte 12 — evidência: ____
 
 ## 14. Fonte 13 — auditoria de qualidade de código (Refs. 79–80; CADA ponto APLICADA ou N/A justificado, em qualquer perfil)

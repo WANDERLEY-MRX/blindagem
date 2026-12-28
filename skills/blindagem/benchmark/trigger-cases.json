@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-trigger-cases-v1",
-  "version": "6.6.0",
+  "version": "6.7.0",
   "nota": "Frases reais em PT-BR. devemAcordar: cada caso lista termos que precisam estar na description do SKILL.md para o agente reconhecer o pedido. naoDevemAcordar: pedidos fora do escopo, com termos que a description nao deve prometer.",
   "devemAcordar": [
     {
