@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// validate-invariants.cjs - Valida um arquivo de invariantes de segurança (blindagem v6.2.0, Ref. 86).
+// validate-invariants.cjs - Valida um arquivo de invariantes de segurança (blindagem v6.5.1, Ref. 86).
 //
 // Uso:
 //   node scripts/validate-invariants.cjs <arquivo.json>
