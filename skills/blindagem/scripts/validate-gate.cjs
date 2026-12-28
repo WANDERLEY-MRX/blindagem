@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.2.0).
+ * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.5.1).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json e
@@ -12,7 +12,7 @@
  * linha, nenhum needs_validation com severidade, as seções obrigatórias das
  * Fontes 5–15, a seção 20 (prova, frescor e selo) com as linhas
  * Ref. 66–69 e validate-seal.cjs e a seção 21 (prova lógica, Refs. 86–87;
- * gate de 25 seções desde a v6.2.0) com os marcadores PL-01 a PL-10 e as
+ * gate de 25 seções desde a v6.5.1) com os marcadores PL-01 a PL-10 e as
  * linhas obrigatórias (Ref. 86, Ref. 87, invariantes.json,
  * validate-invariants.cjs, regra dura needs_validation, contraexemplo e as
  * receitas propriedade/fuzz/concorrência/diferencial) como checkbox dentro
@@ -136,7 +136,7 @@ function validarGate(pasta) {
     ];
     for (const [nome, regex] of secoesObrigatorias) {
       if (!regex.test(checklist)) {
-        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.4).`);
+        erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.5).`);
       }
     }
     // Fonte 8 item por item: os 9 itens precisam existir como linhas do gate;
@@ -144,7 +144,7 @@ function validarGate(pasta) {
     for (let item = 1; item <= 9; item++) {
       const reItem = new RegExp(`Item #${item}\\b`);
       if (!reItem.test(checklist)) {
-        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.4).`);
+        erros.push(`checklist-uso-total.md: item obrigatório ausente — Fonte 8 item #${item} (marque APLICADA ou N/A justificado; use o template v6.5).`);
       }
     }
     // Fonte 9 domínio a domínio (desde a v5.1.0): os 10 códigos F9-01..F9-10 precisam
@@ -154,7 +154,7 @@ function validarGate(pasta) {
       const codigo = `F9-${String(dominio).padStart(2, "0")}`;
       const reDominio = new RegExp(`${codigo}\\b`);
       if (!reDominio.test(checklist)) {
-        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4).`);
+        erros.push(`checklist-uso-total.md: domínio obrigatório ausente — Fonte 9 ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5).`);
       }
     }
     // Fontes 10-15 linha a linha: F10-01..06, F11-01..04, F12-01..26, F13-01..08, F14-01..10, F15-01..18.
@@ -162,7 +162,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= total; n++) {
         const codigo = `${prefixo}-${String(n).padStart(2, "0")}`;
         if (!new RegExp(`${codigo}\\b`).test(checklist)) {
-          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4).`);
+          erros.push(`checklist-uso-total.md: linha obrigatória ausente — ${nome} ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5).`);
         }
       }
     }
@@ -194,12 +194,12 @@ function validarGate(pasta) {
       for (const [nome, regex] of itens13) {
         if (!linhas13.some((l) => regex.test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 20 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox).`
+            `checklist-uso-total.md: seção 20 sem a linha obrigatória — ${nome} (use o template v6.5; a linha precisa ser checkbox).`
           );
         }
       }
     }
-    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.2.0; gate de 25 seções):
+    // Seção 21 (prova lógica, Refs. 86–87, desde a v6.5.1; gate de 25 seções):
     // marcadores PL-01 a PL-10 (PL = prova lógica, mesmo padrão dos marcadores
     // F9/F10 das fontes) e linhas de conteúdo obrigatórias, todos como checkbox
     // DENTRO da seção 21 — citar o termo em prosa ou em outra seção não basta.
@@ -220,7 +220,7 @@ function validarGate(pasta) {
         const codigo = `PL-${String(n).padStart(2, "0")}`;
         if (!linhas21.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 21 sem o marcador obrigatório — prova lógica ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 21).`
+            `checklist-uso-total.md: seção 21 sem o marcador obrigatório — prova lógica ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5; a linha precisa ser checkbox dentro da seção 21).`
           );
         }
       }
@@ -243,7 +243,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= 10; n++) {
         const codigo = `PA-${String(n).padStart(2, "0")}`;
         if (!linhas22.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
-          erros.push(`checklist-uso-total.md: seção 22 sem o marcador obrigatório — padrões públicos ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 22).`);
+          erros.push(`checklist-uso-total.md: seção 22 sem o marcador obrigatório — padrões públicos ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5; a linha precisa ser checkbox dentro da seção 22).`);
         }
       }
     }
@@ -254,7 +254,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= 8; n++) {
         const codigo = `RT-${String(n).padStart(2, "0")}`;
         if (!linhas23.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
-          erros.push(`checklist-uso-total.md: seção 23 sem o marcador obrigatório — reteste ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 23).`);
+          erros.push(`checklist-uso-total.md: seção 23 sem o marcador obrigatório — reteste ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5; a linha precisa ser checkbox dentro da seção 23).`);
         }
       }
       const itens23 = [
@@ -266,7 +266,7 @@ function validarGate(pasta) {
       ];
       for (const [nome, regex] of itens23) {
         if (!linhas23.some((l) => regex.test(l))) {
-          erros.push(`checklist-uso-total.md: seção 23 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 23).`);
+          erros.push(`checklist-uso-total.md: seção 23 sem a linha obrigatória — ${nome} (use o template v6.5; a linha precisa ser checkbox dentro da seção 23).`);
         }
       }
     }
@@ -277,7 +277,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= 12; n++) {
         const codigo = `BP-${String(n).padStart(2, "0")}`;
         if (!linhas24.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
-          erros.push(`checklist-uso-total.md: seção 24 sem o marcador obrigatório — prova Burp ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 24).`);
+          erros.push(`checklist-uso-total.md: seção 24 sem o marcador obrigatório — prova Burp ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5; a linha precisa ser checkbox dentro da seção 24).`);
         }
       }
       const itens24 = [
@@ -290,7 +290,7 @@ function validarGate(pasta) {
       ];
       for (const [nome, regex] of itens24) {
         if (!linhas24.some((l) => regex.test(l))) {
-          erros.push(`checklist-uso-total.md: seção 24 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 24).`);
+          erros.push(`checklist-uso-total.md: seção 24 sem a linha obrigatória — ${nome} (use o template v6.5; a linha precisa ser checkbox dentro da seção 24).`);
         }
       }
     }
@@ -300,7 +300,7 @@ function validarGate(pasta) {
       for (let n = 1; n <= 12; n++) {
         const codigo = `AR-${String(n).padStart(2, "0")}`;
         if (!linhas25.some((l) => new RegExp(`${codigo}\\b`).test(l))) {
-          erros.push(`checklist-uso-total.md: seção 25 sem o marcador obrigatório — arquitetura ${codigo} (marque APLICADA ou N/A justificado; use o template v6.4; a linha precisa ser checkbox dentro da seção 25).`);
+          erros.push(`checklist-uso-total.md: seção 25 sem o marcador obrigatório — arquitetura ${codigo} (marque APLICADA ou N/A justificado; use o template v6.5; a linha precisa ser checkbox dentro da seção 25).`);
         }
       }
       const itens25 = [
@@ -312,14 +312,14 @@ function validarGate(pasta) {
       ];
       for (const [nome, regex] of itens25) {
         if (!linhas25.some((l) => regex.test(l))) {
-          erros.push(`checklist-uso-total.md: seção 25 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 25).`);
+          erros.push(`checklist-uso-total.md: seção 25 sem a linha obrigatória — ${nome} (use o template v6.5; a linha precisa ser checkbox dentro da seção 25).`);
         }
       }
     }
       for (const [nome, regex] of itens21) {
         if (!linhas21.some((l) => regex.test(l))) {
           erros.push(
-            `checklist-uso-total.md: seção 21 sem a linha obrigatória — ${nome} (use o template v6.4; a linha precisa ser checkbox dentro da seção 21).`
+            `checklist-uso-total.md: seção 21 sem a linha obrigatória — ${nome} (use o template v6.5; a linha precisa ser checkbox dentro da seção 21).`
           );
         }
       }
