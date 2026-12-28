@@ -573,3 +573,10 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 @keyframes tab-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .reveal,.stagger-item{transition-timing-function:var(--ease-quart)}
 @media (prefers-reduced-motion:reduce){.hero-glow{animation:none}.h1-word{transform:none}}
+
+/* ===== Refinamento tipográfico pelo modelo capturado ===== */
+body{letter-spacing:-.01em}
+h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.02}
+h3{font-weight:620;letter-spacing:-.02em}
+.hero-subtitle,.section-lead{letter-spacing:-.012em;line-height:1.5}
+code,.command-box code{letter-spacing:-.01em}
