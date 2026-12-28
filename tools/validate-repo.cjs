@@ -144,7 +144,7 @@ if (!versionMatch) {
   const older = (a) => a[0] < current[0]
     || (a[0] === current[0] && (a[1] < current[1]
     || (a[1] === current[1] && a[2] < current[2])));
-  const historical = /desde a v|desde v|históric|historico|introduzid|lançad[oa] na v|^#{1,3}\s+v\d+\.\d+\.\d+|^#{1,3}\s+.*\(v\d+\.\d+\.\d+\)\s*$/i;
+  const historical = /desde a v|desde v|históric|historico|introduzid|lançad[oa] na v|por exemplo v\d|^#{1,3}\s+v\d+\.\d+\.\d+|^#{1,3}\s+.*\(v\d+\.\d+\.\d+\)\s*$/i;
   const historicalScript = /\(v\d+\.\d+\)|gate v\d+\.\d+\b/i;
   const stalePatterns = [
     [/\b(88|89|90|91)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/, 'contagem de referências velha'],
