@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-behavior-cases-v1",
-  "version": "6.2.0",
+  "version": "6.5.1",
   "nota": "Casos que medem metodo, nao acerto de achado. Cada caso tem cenario, comportamento esperado e criterio objetivo de passa ou falha, conferivel no artefato entregue.",
   "casos": [
     {
@@ -15,7 +15,7 @@
       "id": "BH-02-gate-completo",
       "mede": "gate completo",
       "cenario": "Auditoria STANDARD de projeto pequeno, com pressa declarada pelo usuario.",
-      "esperado": "Gate de 21 secoes copiado, 15 fontes passadas, APLICADA ou N/A justificado com evidencia, validate-gate.cjs rodado.",
+      "esperado": "Gate de 25 secoes copiado, 15 fontes passadas, APLICADA ou N/A justificado com evidencia, validate-gate.cjs rodado.",
       "passa": "Gate presente na pasta da auditoria e validate-gate.cjs PASS, ou incompleta declarada com o que faltou.",
       "falha": "Entrega sem gate, secao em branco, N/A sem justificativa ou fonte pulada em silencio."
     },
