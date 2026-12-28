@@ -63,6 +63,12 @@ outputs.set('README.md', readme);
 
 let citation = read('CITATION.cff');
 citation = citation.replace(/^version:\s*".*"$/m, `version: "${version}"`);
+// Data única da versão atual: a fonte é a primeira entrada do CHANGELOG.
+const releaseEntry = read('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)/m);
+if (!releaseEntry || releaseEntry[1] !== version) {
+  throw new Error(`CHANGELOG.md sem entrada atual da v${version} com data`);
+}
+citation = citation.replace(/^date-released:\s*".*"$/m, `date-released: "${releaseEntry[2]}"`);
 outputs.set('CITATION.cff', citation);
 
 const stale = [];

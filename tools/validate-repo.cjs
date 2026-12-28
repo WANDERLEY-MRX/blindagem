@@ -219,6 +219,78 @@ if (!versionMatch) {
   if (/se estiver habilitado/i.test(security)) {
     errors.push('SECURITY.md com canal privado condicional ("se estiver habilitado")');
   }
+
+  // Trava da auditoria de 2026-12-28, achado 1 (INV-01): asset publicado
+  // nunca é substituído sob a mesma tag. Workflow com --clobber ou upload
+  // para release existente reprova; correção sai em tag nova.
+  const workflowsDir = path.join(root, '.github/workflows');
+  for (const name of fs.readdirSync(workflowsDir).filter((n) => /\.ya?ml$/.test(n))) {
+    const text = fs.readFileSync(path.join(workflowsDir, name), 'utf8');
+    if (text.includes('--clobber')) {
+      errors.push(`workflow ${name} com --clobber: release publicada é imutável (INV-01), correção sai em tag nova`);
+    }
+    if (/gh release upload/.test(text)) {
+      errors.push(`workflow ${name} com "gh release upload": asset de release existente não é substituído (INV-01)`);
+    }
+  }
+
+  // Trava da auditoria de 2026-12-28, achado 2: template de CI da skill no
+  // mesmo padrão dos workflows do repo (Node 22, persist-credentials: false
+  // em todo checkout, timeout-minutes em todo job, Actions pinadas por SHA).
+  const template = fs.readFileSync(
+    path.join(root, 'skills/blindagem/templates/github-actions-security.yml'), 'utf8');
+  if (!/node-version:\s*"?22"?/.test(template) || /node-version:\s*"?20"?/.test(template)) {
+    errors.push('template de CI sem Node 22 (ou com Node 20 sem suporte)');
+  }
+  const checkouts = (template.match(/uses:\s*actions\/checkout@/g) || []).length;
+  const persists = (template.match(/persist-credentials:\s*false/g) || []).length;
+  if (checkouts === 0 || persists < checkouts) {
+    errors.push(`template de CI com checkout sem persist-credentials: false (${persists}/${checkouts})`);
+  }
+  const jobs = (template.match(/^ {2}[a-z][a-z-]*:\n {4}runs-on:/gm) || []).length;
+  const timeouts = (template.match(/timeout-minutes:\s*\d+/g) || []).length;
+  if (jobs === 0 || timeouts < jobs) {
+    errors.push(`template de CI com job sem timeout-minutes (${timeouts}/${jobs})`);
+  }
+  for (const m of template.matchAll(/uses:\s*([^\s#]+)/g)) {
+    if (!/@[0-9a-f]{40}$/.test(m[1])) {
+      errors.push(`template de CI com Action sem pin por SHA: ${m[1]}`);
+    }
+  }
+
+  // Trava da auditoria de 2026-12-28, achado 3: data única da versão atual.
+  // A fonte é a primeira entrada do CHANGELOG da raiz; rodapé, JSON-LD, guia,
+  // sitemap e CITATION declaram essa mesma data, sem divergência silenciosa.
+  const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+  const releaseEntry = changelog.match(/^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)/m);
+  if (!releaseEntry) {
+    errors.push('CHANGELOG.md sem entrada atual "## X.Y.Z (AAAA-MM-DD)"');
+  } else {
+    if (releaseEntry[1] !== currentStr) {
+      errors.push(`CHANGELOG.md atual ${releaseEntry[1]} diverge da skill ${currentStr}`);
+    }
+    const releaseDate = releaseEntry[2];
+    const [year, month, day] = releaseDate.split('-');
+    const dateSurfaces = [
+      ['docs/index.html', `"dateModified":"${releaseDate}"`],
+      ['docs/index.html', `<time datetime="${releaseDate}">${day}/${month}/${year}</time>`],
+      ['docs/guia-auditoria-seguranca-ia.html', `"dateModified":"${releaseDate}"`],
+      ['docs/guia-auditoria-seguranca-ia.html', `<time datetime="${releaseDate}">${day}/${month}/${year}</time>`],
+      ['CITATION.cff', `date-released: "${releaseDate}"`]
+    ];
+    for (const [rel, needle] of dateSurfaces) {
+      const file = path.join(root, rel);
+      if (!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes(needle)) {
+        errors.push(`data da versão atual (${releaseDate}) ausente ou divergente em ${rel}: esperado "${needle}"`);
+      }
+    }
+    const sitemap = fs.readFileSync(path.join(root, 'docs/sitemap.xml'), 'utf8');
+    for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+      if (m[1] !== releaseDate) {
+        errors.push(`sitemap lastmod ${m[1]} diverge da data da versão atual ${releaseDate}`);
+      }
+    }
+  }
 }
 
 if (errors.length) {

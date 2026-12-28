@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.5.1).
+ * validate-gate.cjs — Validador formal do gate USO TOTAL (blindagem, v6.5.2).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json e

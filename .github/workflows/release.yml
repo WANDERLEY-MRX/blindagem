@@ -74,7 +74,8 @@ jobs:
           Landing: https://wanderley-mrx.github.io/blindagem/
           Changelog: https://github.com/WANDERLEY-MRX/blindagem/blob/main/CHANGELOG.md"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --clobber
+            echo "::error:: Release $TAG já existe — asset não é substituído sob a mesma tag (INV-01). Publique uma nova versão."
+            exit 1
           else
             gh release create "$TAG" "dist/blindagem-v${VERSION}.zip" "dist/blindagem-v${VERSION}.zip.sha256" --title "Blindagem v${VERSION}" --notes "$NOTES"
           fi

@@ -2,6 +2,13 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.5.2 (2026-12-28)
+
+- **Release publicada não é substituída:** o workflow de release não usa mais `--clobber`. Se a tag já tem release, ele falha e a correção sai em tag nova, para o ZIP e o SHA-256 conferidos por quem baixou continuarem valendo (INV-01).
+- **Template de CI no mesmo padrão do repositório:** Node 22, `persist-credentials: false` nos checkouts e `timeout-minutes` em cada job, com Actions pinadas por SHA. Quem copia o template não nasce mais fraco que o exemplo.
+- **Data única da versão:** rodapé, JSON-LD, guia, sitemap e CITATION alinhados à data real da versão atual, com trava no validador do repositório para a divergência não voltar em silêncio.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 6 alvos.
+
 ## 6.5.1 (2026-12-27)
 
 - **Coerência provada, não só prometida:** números e versão velhos saíram das superfícies atuais (landing sem JavaScript, banners, READMEs, arquitetura, templates e benchmark) e o validador do repositório passou a reprovar número velho fora de histórico rotulado. Plantar 88 referências, gate de 21 seções ou versão anterior em superfície atual agora falha no CI.
