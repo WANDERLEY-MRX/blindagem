@@ -1,7 +1,7 @@
 # Promessas e provas
 
 Toda promessa pública da Blindagem confrontada com a prova que existe hoje,
-conferida em 27/12/2026. Promessa sem prova foi corrigida até a v6.5.0 ou está
+conferida em 27/12/2026. Promessa sem prova foi corrigida até a v6.5.1 ou está
 declarada aqui como limite. Esta página existe para você conferir, não para
 impressionar.
 
@@ -14,7 +14,7 @@ impressionar.
 | Regra formal antes do achado | Ref. 86, gate seção 21, validador de invariantes com testes | O validador confere a coerência da regra escrita, não o momento em que foi escrita |
 | Prova executável | Receitas da Ref. 87 por stack, com comando e critério de falha | Executar exige autorização e sandbox; receita não executada fica declarada |
 | Selo com revisão independente | `validate-seal.cjs` confere hash da evidência, zero crítico/alto aberto e revisor diferente | Independência é autodeclarada no registro; o script não prova quem revisou |
-| Benchmark de 5 alvos com gabarito | Alvos, gabaritos e harness com testes no repositório | Instrumento para medir; nenhum resultado de auditoria cega publicado ainda, nenhum número de precisão prometido |
+| Benchmark de 6 alvos com gabarito | Alvos, gabaritos e harness com testes no repositório | Instrumento para medir; nenhum resultado de auditoria cega publicado ainda, nenhum número de precisão prometido |
 | Âncoras de frescor com fonte e prazo | Matriz com 31 âncoras e `freshness.cjs` no CI | Prova o frescor da matriz, não a leitura correta de cada fonte |
 | Grátis e público | Repositório público, preço zero | Material original sem licença aberta escolhida: baixar é grátis, reutilizar não é livre |
 | Formato aberto Agent Skills | SKILL.md padrão e comando de instalação por agente | Teste real publicado por agente ainda não existe |
