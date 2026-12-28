@@ -4,7 +4,7 @@ description: "Auditoria de segurança AppSec e correção autorizada de site, ap
 license: "Ver README.md e NOTICEs das fontes"
 compatibility: "Claude Code, Codex, Cursor, OpenCode e agentes que leem SKILL.md"
 metadata:
-  version: "6.5.0"
+  version: "6.5.1"
   domain: "cybersecurity"
   subdomain: "application-security"
   author: "Wanderley"
@@ -183,7 +183,7 @@ diferente de zero. Saída `--json` curta onde o script a oferece.
 | `scripts/freshness.cjs` | Âncoras de versão e data dentro do prazo |
 | `scripts/check-trigger.cjs` | Frases de gatilho cobertas pela description |
 | `scripts/check-skill.cjs` | Consistência interna da própria skill |
-| `benchmark/run-benchmark.cjs` | Benchmark cego de 5 alvos, sem executar alvo |
+| `benchmark/run-benchmark.cjs` | Benchmark cego de 6 alvos, sem executar alvo |
 
 ## Compatibilidade
 
