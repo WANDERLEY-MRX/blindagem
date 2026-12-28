@@ -581,19 +581,20 @@ h3{font-weight:620;letter-spacing:-.02em}
 .hero-subtitle,.section-lead{letter-spacing:-.012em;line-height:1.5}
 code,.command-box code{letter-spacing:-.01em}
 
-/* ===== Abas do hero suaves: crossfade longo, sem overshoot, altura sem pulo ===== */
+/* ===== Abas do hero sem piscar: painel novo entra sobre o antigo sólido =====
+   O antigo fica visível e opaco embaixo até o novo completar a entrada.
+   Sem blur, sem cascata nos filhos e sem o fundo do hero aparecer através
+   do painel, que era o piscar. Altura anima junto, sem pulo. */
 .hero-tabs button{transition:color .35s var(--ease-quart)}
 .hero-tabs button:active{transform:scale(.99)}
-.tab-indicator{transition:left .52s var(--ease-expo),width .52s var(--ease-expo)}
-.hero-stage{transition:height .52s var(--ease-expo)}
-.audit-panel.is-active{animation:tab-swap-soft .58s var(--ease-expo) backwards}
-@keyframes tab-swap-soft{from{opacity:.18;filter:blur(7px);transform:translateY(12px) scale(.996) rotateX(var(--hero-tilt,0deg))}60%{opacity:.92;filter:blur(1.5px)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1) rotateX(var(--hero-tilt,0deg))}}
-.audit-panel.is-active>*{animation:tab-item-soft .62s var(--ease-expo) backwards}
-.audit-panel.is-active>*:nth-child(2){animation-delay:.05s}
-.audit-panel.is-active>*:nth-child(3){animation-delay:.1s}
-.audit-panel.is-active>*:nth-child(4){animation-delay:.15s}
-@keyframes tab-item-soft{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.audit-panel.is-active,.audit-panel.is-active>*{animation:none}.tab-indicator,.hero-stage{transition:none}}
+.tab-indicator{transition:left .55s cubic-bezier(.4,0,.2,1),width .55s cubic-bezier(.4,0,.2,1)}
+.hero-stage{position:relative;transition:height .55s cubic-bezier(.4,0,.2,1)}
+.hero-inner>.hero-stage{transition-delay:0s}
+.audit-panel.is-active{animation:none}
+.audit-panel.is-leaving{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none}
+.audit-panel.is-entering{position:relative;z-index:2;animation:tab-enter .55s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes tab-enter{from{opacity:0;transform:translateY(10px) rotateX(var(--hero-tilt,0deg))}to{opacity:1;transform:translateY(0) rotateX(var(--hero-tilt,0deg))}}
+@media (prefers-reduced-motion:reduce){.audit-panel.is-entering{animation:none}.tab-indicator,.hero-stage{transition:none}}
 
 /* ===== Lapidação visual fina pelo modelo capturado (sem redesign) ===== */
 body{line-height:1.55}
