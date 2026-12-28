@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.test.cjs — Testes do scripts/validate-gate.cjs (blindagem, v6.2.0).
+ * validate-gate.test.cjs — Testes do scripts/validate-gate.cjs (blindagem, v6.5.1).
  *
  * Uso: node scripts/validate-gate.test.cjs   (ou: node --test scripts/validate-gate.test.cjs)
  *
