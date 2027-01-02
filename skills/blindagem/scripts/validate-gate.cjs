@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.8.0).
+ * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.8.1).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json,
@@ -37,12 +37,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const VERSAO_SKILL = "6.8.0";
+const VERSAO_SKILL = "6.8.1";
 const LIMITE =
   "Limite: este validador prova consistência e completude dos registros e reprova omissão silenciosa; " +
   "não prova que a caça foi bem feita, não substitui a validação adversarial e não prova que o projeto está seguro.";
 
-// Piso de linhas marcadas por seção, igual ao template v6.8.0.
+// Piso de linhas marcadas por seção, igual ao template v6.8.1.
 // scripts/check-skill.cjs confere o template contra este mapa.
 const MINIMOS_POR_SECAO = {
   "0.1": 8, "1": 32, "2": 12, "3": 5, "4": 9, "5": 14, "6": 10, "7": 8,
@@ -123,6 +123,7 @@ function textoUtil(s) {
 // Itens do checklist de metodologia web (templates/checklist-metodologia-web.md),
 // procedimento WH-1 a WH-13 da Ref. 83 (LC-05/LC-06). scripts/check-skill.cjs
 // confere o template contra esta lista.
+const DP_ITENS = ["DP-1", "DP-2", "DP-3", "DP-4", "DP-5", "DP-6"];
 const WH_ITENS = ["WH-1.1", "WH-1.2", "WH-1.3", "WH-1.4", "WH-1.5", "WH-1.6", "WH-1.7", "WH-2.1", "WH-2.2", "WH-2.3", "WH-2.4", "WH-3.1", "WH-3.2", "WH-3.3", "WH-3.4", "WH-4.1", "WH-4.2", "WH-4.3", "WH-4.4", "WH-4.5", "WH-4.6", "WH-4.7", "WH-4.8", "WH-4.9", "WH-4.10", "WH-4.11", "WH-4.12", "WH-4.13", "WH-4.14", "WH-4.15", "WH-5.1", "WH-5.2", "WH-5.3", "WH-5.4", "WH-5.5", "WH-5.6", "WH-5.7", "WH-5.8", "WH-5.9", "WH-5.10", "WH-5.11", "WH-6.1", "WH-6.2", "WH-6.3", "WH-6.4", "WH-6.5", "WH-7.1", "WH-7.2", "WH-7.3", "WH-7.4", "WH-7.5", "WH-7.6", "WH-7.7", "WH-7.8", "WH-8.1", "WH-8.2", "WH-8.3", "WH-8.4", "WH-8.5", "WH-8.6", "WH-8.7", "WH-8.8", "WH-9.1", "WH-9.2", "WH-9.3", "WH-9.4", "WH-9.5", "WH-9.6", "WH-10.1", "WH-10.2", "WH-10.3", "WH-11.1", "WH-11.2", "WH-11.3", "WH-11.4", "WH-11.5", "WH-11.6", "WH-11.7", "WH-11.8", "WH-12.1", "WH-12.2", "WH-12.3", "WH-12.4", "WH-12.5", "WH-13.1", "WH-13.2", "WH-13.3"];
 
 function validarMetodologiaWeb(pasta, checklist, erros) {
@@ -142,11 +143,11 @@ function validarMetodologiaWeb(pasta, checklist, erros) {
   const linhas = texto.split(/\r?\n/);
   const evidencias = new Map();
   let marcados = 0;
-  for (const item of WH_ITENS) {
+  for (const item of [...WH_ITENS, ...DP_ITENS]) {
     const re = new RegExp(`^\\s*-\\s*\\[[ xX]\\]\\s*${item.replace(".", "\\.")}\\b`);
     const idx = linhas.findIndex((l) => re.test(l));
     if (idx < 0) {
-      erros.push(`checklist-metodologia-web.md: item ${item} omitido — apagar item WH é omissão silenciosa.`);
+      erros.push(`checklist-metodologia-web.md: item ${item} omitido — apagar item WH ou DP é omissão silenciosa.`);
       continue;
     }
     const linha = linhas[idx];
@@ -599,4 +600,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { validarGate, validarMetodologiaWeb, MINIMOS_POR_SECAO, WH_ITENS, VERSAO_SKILL };
+module.exports = { validarGate, validarMetodologiaWeb, MINIMOS_POR_SECAO, WH_ITENS, DP_ITENS, VERSAO_SKILL };

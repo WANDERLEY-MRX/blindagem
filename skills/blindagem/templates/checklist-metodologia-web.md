@@ -1,4 +1,4 @@
-# Checklist de metodologia web — blindagem v6.8.0 (WH-1 a WH-13, 87 itens)
+# Checklist de metodologia web — blindagem v6.8.1 (WH-1 a WH-13, 87 itens, mais anexo DP-1 a DP-6)
 
 Origem: capítulo 21, "A Web Application Hacker's Methodology", de *The Web
 Application Hacker's Handbook*, 2ª edição, Stuttard e Pinto, Wiley, 2011.
@@ -11,7 +11,7 @@ Copie este arquivo para a pasta da auditoria como
 `checklist-metodologia-web.md` sempre que houver superfície web ou API.
 Sem superfície web/API, a linha F14-08 do gate leva N/A justificado e este
 arquivo não é exigido. Havendo superfície, `scripts/validate-gate.cjs`
-cobra este arquivo preenchido: item WH omitido, sem veredito ou sem
+cobra este arquivo preenchido: item WH ou DP omitido, sem veredito ou sem
 evidência reprova o gate.
 
 Em cada item: marque `[x]`, troque o `veredito: ____` por um só veredito
@@ -185,3 +185,15 @@ Em cada item: marque `[x]`, troque o `veredito: ____` por um só veredito
 - [ ] WH-13.1 Todo vazamento vira pista nova no mapa: erro, versão, caminho, nome interno e comportamento diferente voltam para a frente 1 — veredito: ____ — evidência: ____
 - [ ] WH-13.2 Erro para fora é genérico, detalhe só no log interno limpo, sem segredo nem dado pessoal — veredito: ____ — evidência: ____
 - [ ] WH-13.3 Resíduo declarado: o que não foi testado, por quê, com dono e prazo, sem chamar de seguro o que não foi provado — veredito: ____ — evidência: ____
+
+## Anexo de profundidade DP-1 a DP-6 (v6.8.1, Ref. 83)
+
+Profundidade por classe do mesmo método, em síntese própria. Cada item
+aponta para a frente WH que aprofunda e exige o mesmo veredito e evidência.
+
+- [ ] DP-1 Doze padrões de falha de lógica procurados um a um, do etapa pulada à corrida entre contas, aprofundando WH-9 — veredito: ____ — evidência: ____
+- [ ] DP-2 Seis categorias de falha de controle de acesso conferidas como taxonomia fechada, aprofundando WH-6 — veredito: ____ — evidência: ____
+- [ ] DP-3 Taxonomia de token de sessão separando geração de tratamento, com aleatoriedade provada em amostra da própria conta de teste, aprofundando WH-5 — veredito: ____ — evidência: ____
+- [ ] DP-4 Catálogo fonte-para-sink por plataforma aplicado onde há código para revisar, ou N/A justificado sem acesso ao código — veredito: ____ — evidência: ____
+- [ ] DP-5 Modelo de fuzzing autorizado declarado antes de disparar, com sessão, taxa e parada, ou N/A justificado sem autorização de fuzzing, aprofundando WH-7 e WH-8 — veredito: ____ — evidência: ____
+- [ ] DP-6 Ordem de canonicalização conferida: forma canônica antes de validar, sem transformação depois da conferência, aprofundando WH-3 e WH-12 — veredito: ____ — evidência: ____

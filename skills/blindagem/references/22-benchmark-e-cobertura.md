@@ -37,7 +37,7 @@ O catálogo `mukul975/Anthropic-Cybersecurity-Skills` deixou de ser apenas bench
 ## Atualização v6.2.0
 São 15 fontes, Refs. 01–92, gate de 25 seções e benchmark de 6 alvos. A prova lógica (Refs. 86–87, gate seção 21) cobra regra formal antes de `confirmed` de autorização, estado, corrida, limite ou cripto; os princípios e o mapa das fontes moram na Ref. 88.
 
-## Atualização v6.8.0
+## Atualização v6.8.1
 São 15 fontes, Refs. 01–92, gate de 25 seções e benchmark de 7 alvos. O alvo
 novo, `target-07-logica-depuracao`, prova a metodologia web WH-1 a WH-13
 (Ref. 83, template `checklist-metodologia-web.md`): falha de lógica em etapas

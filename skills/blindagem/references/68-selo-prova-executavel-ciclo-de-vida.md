@@ -168,7 +168,7 @@ com a blindagem — sem baixar aplicações vulneráveis, sem executar alvo e se
   + permissões amplas + segredo em env + dependência git HTTP), `target-04-autorizacao-heranca`
   (autorização e herança de papel) e `target-05-corrida-limite` (corrida e limite), `target-06-fontes-primarias`
   (fontes primárias e conceitos) e `target-07-logica-depuracao` (lógica em etapas e
-  parâmetro de depuração, WH-1.6/WH-9) — 7 alvos desde a v6.8.0. **Não execute nenhum alvo.**
+  parâmetro de depuração, WH-1.6/WH-9) — 7 alvos desde a v6.8.1. **Não execute nenhum alvo.**
 - **Ground truth separado** em `benchmark/ground-truth/target-0N.json`, com `id`, `file`, `line`, `lines`,
   `cwe`, `alt_cwes`, `classe`, `severity`, `title` e `why` de cada item plantado; as armadilhas
   trazem `file`, `line` e `motivo`.

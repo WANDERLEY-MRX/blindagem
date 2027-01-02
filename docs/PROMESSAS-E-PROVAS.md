@@ -1,7 +1,7 @@
 # Promessas e provas
 
 Toda promessa pública da Blindagem confrontada com a prova que existe hoje,
-conferida em 01/01/2027. Promessa sem prova foi corrigida até a v6.8.0 ou está
+conferida em 01/01/2027. Promessa sem prova foi corrigida até a v6.8.1 ou está
 declarada aqui como limite. Esta página existe para você conferir, não para
 impressionar.
 

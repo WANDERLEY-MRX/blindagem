@@ -2,6 +2,11 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.8.1 (2027-01-02)
+
+- **Profundidade por classe na metodologia web:** a Fonte 14 ganha seis bibliotecas de conferência em síntese própria do método de *The Web Application Hacker's Handbook* (Stuttard e Pinto): doze padrões de falha de lógica, seis categorias de controle de acesso, taxonomia de token de sessão, catálogo fonte-para-sink, modelos de fuzzing autorizado e ordem de canonicalização. O checklist de metodologia web cobra o anexo DP-1 a DP-6 com veredito e evidência por item; omitir reprova no validador.
+- Números preservados: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 7 alvos, checklist WH de 87 itens.
+
 ## 6.8.0 (2027-01-01)
 
 - **Metodologia web WH-1 a WH-13:** o procedimento do capítulo 21 de *The Web Application Hacker's Handbook* (Stuttard e Pinto, 2ª ed., 2011), já citado na Fonte 14 como LC-05 e LC-06, vira checklist operacional em `templates/checklist-metodologia-web.md`: 13 frentes, 87 itens, um veredito e evidência por item, síntese própria sem texto copiado e itens de atualização marcados [2027]. O gate cobra o template preenchido na linha F14-08 quando há superfície web/API e o validador reprova item WH omitido, sem veredito ou sem evidência.

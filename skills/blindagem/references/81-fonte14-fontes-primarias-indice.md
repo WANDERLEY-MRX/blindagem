@@ -19,7 +19,7 @@
 | F14-05 | Pesquisa pública defensiva nomeada: classe nova vira busca local, causa raiz e variantes (FP-11 e FP-12) | Ref. 82 |
 | F14-06 | Anderson, *Security Engineering*: incentivo, atrito e falha segura (LC-01 e LC-02) | Ref. 83 |
 | F14-07 | Shostack, *Threat Modeling*: quatro perguntas e fronteira de confiança (LC-03 e LC-04) | Ref. 83 |
-| F14-08 | Stuttard e Pinto, WAHH como procedimento WH-1 a WH-13 em `templates/checklist-metodologia-web.md` (87 itens); Erickson, conceito defensivo (LC-05 a LC-08) | Ref. 83 |
+| F14-08 | Stuttard e Pinto, WAHH como procedimento WH-1 a WH-13 em `templates/checklist-metodologia-web.md` (87 itens WH mais anexo DP-1 a DP-6 de profundidade por classe); Erickson, conceito defensivo (LC-05 a LC-08) | Ref. 83 |
 | F14-09 | Schneier, *Applied Cryptography*: cripto pública e ciclo de vida da chave (LC-09 e LC-10) | Ref. 83 |
 | F14-10 | Google SRE (LC-11 e LC-12) e Sotiropoulos, IA adversarial: inventário com procedência, instrução separada de dado, ferramenta com menor privilégio e aprovação humana, vazamento e resposta (LC-13 a LC-16) | Ref. 83 |
 

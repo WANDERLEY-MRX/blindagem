@@ -96,6 +96,111 @@ metodologia como aplicada sem mapa, sem conta comparada e sem item WH
 preenchido.
 - Marcador sugerido: `LC-05/LC-06 procedimento-wh-1-a-wh-13`
 
+**Profundidade por classe (v6.8.1) — seis bibliotecas de conferência**
+
+Síntese própria do método do livro, aprofundando LC-05 e LC-06 onde o
+checklist WH cobra a frente. Referência pública de estrutura consultada:
+plugin `web-application-hackers-handbook` do projeto BookForge
+(bookforge-ai/bookforge-skills), que destila o mesmo livro em 13 skills.
+Nenhum texto dele foi copiado; a fonte do método é o livro. Cada item
+abaixo é cobrado no anexo DP-1 a DP-6 de
+`templates/checklist-metodologia-web.md`, com veredito e evidência.
+
+**DP-1 — Doze padrões de falha de lógica (aprofundam WH-9)**
+- Regra: procurar, um a um, os padrões em que a aplicação confia na
+  sequência ou na boa-fé do cliente: (1) etapa pulada; (2) ordem trocada
+  ou repetição da mesma ação com benefício novo; (3) parâmetro removido
+  que faz a conferência sumir; (4) valor negativo, zero ou extremo que
+  inverte o sinal do benefício; (5) qualificar para o benefício e retirar
+  o item qualificador antes de fechar; (6) cupom, crédito ou desconto
+  reaplicável; (7) estado compartilhado envenenado entre fluxos que não
+  deviam se falar; (8) oráculo de contagem ou de busca que revela o que a
+  tela esconde; (9) oráculo de criptografia, em que um contexto fraco
+  assina ou cifra para um contexto forte; (10) interação de defesas, em
+  que uma proteção desfaz a outra, como truncamento depois da validação;
+  (11) erro ou modo de depuração vazando sessão ou credencial de outra
+  conta; (12) corrida em que pedidos simultâneos trocam sessão, saldo ou
+  benefício entre contas.
+- Exemplo: checkout que aceita concluir sem a etapa de pagamento porque o
+  servidor confia no estado que o cliente declara (padrão 1).
+- Contraexemplo: declarar a lógica coberta porque o scanner não achou
+  nada; scanner não conhece a regra de negócio.
+- Marcador sugerido: `DP-1 doze-padroes-falha-logica`
+
+**DP-2 — Seis categorias de falha de controle de acesso (aprofundam WH-6)**
+- Regra: conferir a cobertura contra a taxonomia fechada: (1) função
+  sensível sem proteção nenhuma; (2) objeto acessado por identificador sem
+  conferir dono; (3) fluxo em etapas em que a autorização só é conferida
+  na primeira; (4) arquivo protegido servido direto pela URL; (5)
+  configuração da plataforma que libera por método, caminho ou host o que
+  a aplicação nega; (6) modelo de acesso controlado pelo cliente, como
+  campo de papel, cabeçalho de origem ou endereço de rede afirmado.
+- Exemplo: comparar duas contas de teste e registrar a recusa nas seis
+  categorias, ou o achado com reprodução mínima.
+- Contraexemplo: testar só o identificador trocado e chamar o controle de
+  acesso de conferido.
+- Marcador sugerido: `DP-2 seis-categorias-controle-acesso`
+
+**DP-3 — Taxonomia de token de sessão e aleatoriedade (aprofundam WH-5)**
+- Regra: separar falha de geração de falha de tratamento. Geração: token
+  com significado embutido, sequência previsível, dependência de relógio,
+  gerador pseudoaleatório fraco e token cifrado montável por blocos ou por
+  inversão de bits. Tratamento: transmissão sem proteção, vazamento em
+  URL, log ou erro, ligação errada entre token e sessão, término que não
+  revoga no servidor e escopo de cookie largo demais. A aleatoriedade se
+  prova com amostra grande de tokens da própria conta de teste, análise
+  de entropia e de padrão no estilo Sequencer, nunca coletando token de
+  terceiro.
+- Exemplo: emitir centenas de sessões da conta de teste, medir entropia e
+  procurar sequência, registrando método e resultado.
+- Contraexemplo: olhar três tokens, achar que parecem aleatórios e marcar
+  a sessão como forte.
+- Marcador sugerido: `DP-3 taxonomia-token-sessao-sequencer`
+
+**DP-4 — Catálogo fonte-para-sink por plataforma (revisão de código)**
+- Regra: em auditoria com código, listar as fontes de entrada de cada
+  plataforma e seguir o dado até os destinos perigosos. Fontes típicas:
+  requisição e cabeçalho no Java e no .NET, superglobais no PHP, objeto de
+  requisição e localização do documento no JavaScript, argumentos e
+  ambiente no Python. Destinos típicos: consulta montada por concatenação,
+  comando do sistema, caminho de arquivo, redirecionamento, avaliação
+  dinâmica de código, desserialização e saída sem codificação por
+  contexto. Cada caminho fonte-para-sink ou tem defesa nomeada entre os
+  dois pontos, ou vira achado ou `needs_validation`.
+- Exemplo: tabela por rota crítica com fonte, destino e defesa, conferida
+  linha a linha em autenticação, sessão e acesso.
+- Contraexemplo: buscar palavra perigosa no código e declarar revisão
+  feita sem seguir o dado.
+- Marcador sugerido: `DP-4 catalogo-fonte-para-sink`
+
+**DP-5 — Tipos de ataque de fuzzing autorizado (aprofundam WH-7 e WH-8)**
+- Regra: quando o escopo escrito autoriza fuzzing, declarar o modelo de
+  combinação antes de disparar, no desenho clássico do Intruder: uma
+  posição variada por vez contra uma lista; o mesmo valor em todas as
+  posições ao mesmo tempo; listas paralelas avançando juntas, posição a
+  posição; e o produto completo de todas as combinações. Declarar também
+  como a sessão se mantém durante a automação, macro de login e renovação
+  de token, limite de taxa, conta de teste e critério de parada.
+- Exemplo: plano de fuzzing com modelo nomeado, posições, listas por
+  classe, taxa e janela, tudo dentro do escopo assinado.
+- Contraexemplo: disparar combinação completa sem conta de taxa nem de
+  sessão, e chamar o ruído de cobertura.
+- Marcador sugerido: `DP-5 modelos-fuzzing-autorizado`
+
+**DP-6 — Ordem de canonicalização na validação (aprofundam WH-3 e WH-12)**
+- Regra: a entrada só é validada depois de posta na forma canônica, e uma
+  vez só: decodificar até a forma final, normalizar texto e caminho,
+  rejeitar forma ambígua ou codificação dupla, validar contra lista de
+  permitidos por tipo, tamanho e faixa, e codificar na saída conforme o
+  contexto. Truncar, cortar ou transformar depois de validar reabre a
+  falha, porque o que foi conferido não é o que é usado.
+- Exemplo: caminho recebido é decodificado, normalizado e só então
+  conferido contra a pasta permitida, com teste de codificação dupla
+  recusado.
+- Contraexemplo: validar o texto cru e decodificar depois, deixando a
+  forma perigosa nascer depois da conferência.
+- Marcador sugerido: `DP-6 ordem-canonicalizacao-validacao`
+
 ### B4. Jon Erickson — *Hacking: The Art of Exploitation* (conceito defensivo)
 
 O valor aqui é entender, em nível conceitual, como entrada malformada vira quebra de memória, de lógica ou de fronteira em código nativo e em parsers, para exigir as defesas correspondentes. Nada de receita ofensiva: a regra é de construção e de teste defensivo.
