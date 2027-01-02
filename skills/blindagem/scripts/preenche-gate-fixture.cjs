@@ -49,4 +49,18 @@ function preencherTemplate(perfil="STANDARD"){
   }).join("\n");
   return t;
 }
-module.exports={preencherTemplate};
+function preencherMetodologiaWeb(){
+  let t=fs.readFileSync(path.join(__dirname,"..","templates","checklist-metodologia-web.md"),"utf8");
+  let n=0;
+  t=t.split("\n").map(l=>{
+    if(!l.includes("[ ]")) return l;
+    n++;
+    l=l.replace("[ ]","[x]");
+    l=l.replace(/veredito: ____/,"veredito: APLICADA");
+    l=l.replace(/evidência: ____/,`evidência: src/fixture-wh-${n}.ts:${n} conferido nesta fixture`);
+    return l;
+  }).join("\n");
+  t=t.replace("- Projeto / perímetro / perfil: ____","- Projeto / perímetro / perfil: fixture STANDARD");
+  return t;
+}
+module.exports={preencherTemplate,preencherMetodologiaWeb};

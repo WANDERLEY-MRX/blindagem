@@ -51,6 +51,51 @@ Uso aqui é de método de teste autorizado no próprio escopo: mapear a aplicaç
 - Contraexemplo: disparar varredura ampla, juntar sinais fracos e declarar falha grave sem reprodução mínima.
 - Marcador sugerido: `LC-06 experimento-controlado-impacto-minimo`
 
+**Procedimento WH-1 a WH-13 — ordem operacional do método**
+
+LC-05 e LC-06 viram trabalho na ordem das 13 frentes abaixo, em síntese
+própria do método do livro, com atualização nossa marcada no template.
+O passo a passo cobrável, item a item, mora em
+`templates/checklist-metodologia-web.md` (87 itens WH), cobrado na linha
+F14-08 do gate quando há superfície web ou API e validado por
+`scripts/validate-gate.cjs`: item omitido, sem veredito ou sem evidência
+reprova.
+
+1. WH-1 mapear o conteúdo: visível, escondido, padrão, função por
+   identificador e parâmetro de depuração.
+2. WH-2 analisar: funcionalidade, pontos de entrada, tecnologias pela
+   versão instalada e superfície de ataque desenhada.
+3. WH-3 controles no cliente: nada que vem do cliente decide preço,
+   papel, dono ou limite.
+4. WH-4 autenticação: mecanismo inteiro, incluindo recuperação, lembrar
+   de mim e impersonação, tão fortes quanto o login.
+5. WH-5 sessão: token imprevisível, protegido no ciclo inteiro, término
+   e escopo de cookie conferidos um a um.
+6. WH-6 controle de acesso: regra escrita antes, contas comparadas,
+   leitura e escrita cruzadas recusadas.
+7. WH-7 entrada: uma variável por vez contra banco, navegador, comando,
+   arquivo e upload.
+8. WH-8 função específica: e-mail, parser nativo, SOAP, LDAP, XPath,
+   NoSQL, pedido interno e XXE, com N/A explícito onde não existir.
+9. WH-9 lógica: etapas, entrada incompleta, fronteira de confiança e
+   transação, com regra formal e contraexemplo.
+10. WH-10 hospedagem compartilhada: segregação entre inquilinos provada,
+    não presumida do diagrama.
+11. WH-11 servidor: padrão, método perigoso, proxy, hospedagem virtual,
+    software velho e WAF como camada, nunca como conserto.
+12. WH-12 diversas: DOM, privacidade local, TLS e mesma origem.
+13. WH-13 vazamento: toda pista nova reabre o mapa da frente WH-1;
+    resíduo declarado no fecho.
+
+Exemplo: auditoria de loja com checkout preenche WH-1 a WH-13 na ordem,
+acha parâmetro de depuração em WH-1.6 e etapa pulável em WH-9.2, e cada
+achado nasce com regra formal, reprodução mínima em conta de teste e
+evidência ligada ao item WH.
+Contraexemplo: rodar scanner, colar a saída no relatório e marcar a
+metodologia como aplicada sem mapa, sem conta comparada e sem item WH
+preenchido.
+- Marcador sugerido: `LC-05/LC-06 procedimento-wh-1-a-wh-13`
+
 ### B4. Jon Erickson — *Hacking: The Art of Exploitation* (conceito defensivo)
 
 O valor aqui é entender, em nível conceitual, como entrada malformada vira quebra de memória, de lógica ou de fronteira em código nativo e em parsers, para exigir as defesas correspondentes. Nada de receita ofensiva: a regra é de construção e de teste defensivo.

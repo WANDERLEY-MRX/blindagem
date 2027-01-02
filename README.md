@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Versão 6.7.0" src="https://img.shields.io/badge/vers%C3%A3o-6.7.0-0a1f44?style=for-the-badge">
+  <img alt="Versão 6.8.0" src="https://img.shields.io/badge/vers%C3%A3o-6.8.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -76,7 +76,7 @@ Sem recorte no pedido, vale o perfil **STANDARD**: o projeto inteiro passa pelas
 - **O que falta checar tem nome.** O não provado vira `needs_validation`, com o fato que falta. Nada some num "parece seguro".
 - **Sem segurança seletiva.** As 15 fontes e as Refs. 01–92 passam item por item, com evidência por linha. Omitir em silêncio reprova a auditoria; o que não se aplica é declarado com a prova da ausência.
 - **A regra vem antes do achado.** Cada achado nasce de uma regra escrita e, quando dá para executar, de prova executável. Sem regra quebrada e sem prova, não vira alarme.
-- **Instrumento para medir os próprios erros.** Um benchmark com 6 alvos sintéticos e gabarito permite rodar auditoria cega e contar acerto e erro. Até um resultado cego ser publicado, nenhum número de precisão é prometido.
+- **Instrumento para medir os próprios erros.** Um benchmark com 7 alvos sintéticos e gabarito permite rodar auditoria cega e contar acerto e erro. Até um resultado cego ser publicado, nenhum número de precisão é prometido.
 - **Selo só com revisão independente,** evidências com SHA-256 e zero `critical` ou `high` confirmado em aberto.
 - **Regra velha não passa por atual:** 31 âncoras com versão, fonte primária e prazo de revisão.
 - **Correção só com a sua autorização:** patch pequeno, reteste do caso que falhava e regressão do escopo afetado até `corrigido_validado`.

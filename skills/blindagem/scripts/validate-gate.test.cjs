@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.7.0).
+ * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.8.0).
  * A fixture completa nasce do template real preenchido (preenche-gate-fixture.cjs);
  * cada teste planta uma omissão e exige FAIL. Nenhum dado real.
  */
@@ -10,7 +10,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { preencherTemplate } = require("./preenche-gate-fixture.cjs");
+const { preencherTemplate, preencherMetodologiaWeb } = require("./preenche-gate-fixture.cjs");
 
 const VALIDADOR = path.join(__dirname, "validate-gate.cjs");
 const FINDINGS = [
@@ -26,12 +26,13 @@ const LEDGER = [
   { coverage_id: "fixture::u2", surface: "borda fixture", status: "candidate", result_fingerprints: ["fixture-a-validar"] },
 ];
 function estado(perfil) {
-  return { perfil, versaoSkill: "6.7.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  return { perfil, versaoSkill: "6.8.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
     pendencias: [], escopo: { perimetro: "projeto fixture inteiro commit 0000000" } };
 }
-function montar({ perfil = "STANDARD", checklist, findings = FINDINGS, ledger = LEDGER, estadoObj } = {}) {
+function montar({ perfil = "STANDARD", checklist, metodologia, findings = FINDINGS, ledger = LEDGER, estadoObj } = {}) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "blindagem-gate-"));
   fs.writeFileSync(path.join(pasta, "checklist-uso-total.md"), checklist ?? preencherTemplate(perfil), "utf8");
+  if (metodologia !== null) fs.writeFileSync(path.join(pasta, "checklist-metodologia-web.md"), metodologia ?? preencherMetodologiaWeb(), "utf8");
   if (findings !== null) fs.writeFileSync(path.join(pasta, "findings.json"), JSON.stringify(findings), "utf8");
   if (ledger !== null) fs.writeFileSync(path.join(pasta, "coverage-ledger.json"), JSON.stringify(ledger), "utf8");
   if (estadoObj !== null) fs.writeFileSync(path.join(pasta, "estado-auditoria.json"), JSON.stringify(estadoObj ?? estado(perfil)), "utf8");

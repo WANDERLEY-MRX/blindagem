@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-skill.cjs — regressão da própria skill blindagem (v6.7.0).
+// check-skill.cjs — regressão da própria skill blindagem (v6.8.0).
 // Uso: node scripts/check-skill.cjs
 // Confere consistência interna ANTES de publicar uma versão:
 //  1. versão igual em SKILL.md (frontmatter), index.json, retrieval-manifest.json e CHANGELOG.md (primeira entrada ##);
@@ -254,7 +254,7 @@ if (!errors.some(e => e.includes('seção 21') || e.includes('PL-') || e.include
   ok.push('gate v6.2: seção 21 presente com PL-01 a PL-10; templates invariantes e estado, trigger-cases e behavior-cases presentes e válidos');
 }
 
-// 5d. Anti-seletiva (v6.7.0): marcador ancorado em linha de checkbox, pisos do
+// 5d. Anti-seletiva (v6.7): marcador ancorado em linha de checkbox, pisos do
 // gate iguais ao validador, evidência em toda linha, COBERTURA e index com schema.
 {
   const linhasGate = gate.split('\n');
@@ -302,6 +302,32 @@ if (!errors.some(e => e.includes('seção 21') || e.includes('PL-') || e.include
   }
   if (!errors.some(e => e.includes('ancorado') || e.includes('piso do validador') || e.includes('COBERTURA') || e.includes('when/gate') || e.includes('sem evidência'))) {
     ok.push('anti-seletiva: marcadores ancorados em checkbox, pisos do gate iguais ao validador, evidência em toda linha, COBERTURA com Refs. 01–92 e index com when/gate');
+  }
+}
+
+
+// 5e. Metodologia web WH-1 a WH-13 (v6.8.0): template com os 87 itens do
+// validador, gate cobrando na F14-08 e BP-01 apontando a ordem.
+{
+  const { WH_ITENS } = require('./validate-gate.cjs');
+  const tpl = read('templates/checklist-metodologia-web.md');
+  const noTemplate = [...tpl.matchAll(/^- \[ \] (WH-\d+\.\d+)\b/gm)].map(m => m[1]);
+  if (WH_ITENS.length !== 87) errors.push(`metodologia web: WH_ITENS com ${WH_ITENS.length} itens, esperado 87`);
+  if (noTemplate.length !== WH_ITENS.length || WH_ITENS.some((item, i) => noTemplate[i] !== item)) {
+    errors.push(`metodologia web: template com ${noTemplate.length} itens WH divergentes da lista do validador (omissão ou ordem trocada)`);
+  }
+  for (const l of tpl.split('\n').filter(l => /^- \[ \] WH-/.test(l))) {
+    if (!l.includes('veredito: ____') || !l.includes('evidência: ____')) {
+      errors.push(`metodologia web: item sem campo veredito/evidência — ${l.trim().slice(0, 80)}`);
+    }
+  }
+  if (!gate.includes('F14-08') || !gate.includes('checklist-metodologia-web.md')) {
+    errors.push('gate sem a cobrança do checklist-metodologia-web.md na linha F14-08');
+  }
+  const bp01 = gate.split('\n').find(l => /^- \[ \] BP-01\b/.test(l)) || '';
+  if (!bp01.includes('checklist-metodologia-web.md')) errors.push('gate: BP-01 sem apontar para o checklist-metodologia-web.md como ordem de execução');
+  if (!errors.some(e => e.startsWith('metodologia web') || e.includes('checklist-metodologia-web'))) {
+    ok.push('metodologia web: template com 87 itens WH-1 a WH-13 iguais aos do validador, veredito e evidência por item, F14-08 cobrando e BP-01 apontando a ordem');
   }
 }
 

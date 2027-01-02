@@ -1,4 +1,4 @@
-# Benchmark cego — blindagem v6.7.0
+# Benchmark cego — blindagem v6.8.0
 
 Benchmark **estático, offline e sintético** para medir a qualidade de uma auditoria feita com a
 blindagem (Ref. 68 §4). Nenhum alvo é executado, nenhuma dependência é instalada, nada é baixado.
@@ -20,12 +20,16 @@ benchmark/
     target-03-serverless-gha/  alvo sintético (serverless + GitHub Actions)
     target-04-autorizacao-heranca/  alvo sintético (autorização e herança de papel)
     target-05-corrida-limite/  alvo sintético (corrida e limite)
+    target-06-fontes-primarias/ alvo sintético (fontes primárias e conceitos)
+    target-07-logica-depuracao/ alvo sintético (lógica em etapas e depuração)
   ground-truth/
     target-01.json             gabarito do alvo 01 — NÃO LER antes de registrar a submissão
     target-02.json             gabarito do alvo 02
     target-03.json             gabarito do alvo 03
     target-04.json             gabarito do alvo 04
     target-05.json             gabarito do alvo 05
+    target-06.json             gabarito do alvo 06
+    target-07.json             gabarito do alvo 07
   trigger-cases.json           frases que devem e não devem acordar a skill
   behavior-cases.json          casos de método com critério de passa ou falha
 ```
@@ -157,7 +161,7 @@ Saídas possíveis do CLI:
 
 ## Limites
 
-- Os 6 alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions, autorização com herança de papel, corrida e limite) e cobrem
+- Os 7 alvos são **sintéticos e pequenos** (Express, FastAPI, serverless + GitHub Actions, autorização com herança de papel, corrida e limite, fontes primárias e lógica em etapas com depuração) e cobrem
   só uma fração das classes que a blindagem trata; bom desempenho aqui não prova cobertura de
   sistemas reais.
 - O mantenedor conhece o gabarito: os números só valem para auditores/agentes que auditam o alvo

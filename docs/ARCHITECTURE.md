@@ -9,7 +9,7 @@ skills/blindagem/
 ├── references/*-originais/     # fontes de terceiro atribuídas e inertes
 ├── templates/                  # gate, ledger, findings, selo e sandbox
 ├── scripts/                    # validadores executáveis e testes
-├── benchmark/                  # 6 alvos sintéticos, ground truth e harness
+├── benchmark/                  # 7 alvos sintéticos, ground truth e harness
 ├── examples/                   # gates e relatórios calibrados
 ├── index.json                  # índice máquina-legível da skill
 ├── retrieval-manifest.json     # rotas de leitura por sinal
@@ -25,7 +25,7 @@ skills/blindagem/
 5. **Catálogo sob demanda:** roteia para classes não cobertas sem carregar 818 skills em bloco.
 6. **Ofensiva por classe:** 191 skills em 10 domínios como lente defensiva: enxergar o ataque para fechar a defesa. Operação só com escopo escrito.
 7. **Fontes 10–15:** bug hunting autorizado por classe, Supabase oficial, agentes/skills/MCP, qualidade de código, cânone de livros e Web Security Review, cada uma item a item no gate.
-8. **Prova:** decide se o relatório pode ser entregue. Prova lógica com regra formal e contraexemplo (Refs. 86–87), frescor das âncoras, ciclo de vida dos achados, selo, benchmark com 6 alvos e sandbox. Os princípios e o mapa das 15 fontes moram na Ref. 88.
+8. **Prova:** decide se o relatório pode ser entregue. Prova lógica com regra formal e contraexemplo (Refs. 86–87), frescor das âncoras, ciclo de vida dos achados, selo, benchmark com 7 alvos e sandbox. Os princípios e o mapa das 15 fontes moram na Ref. 88.
 
 ## Precedência
 

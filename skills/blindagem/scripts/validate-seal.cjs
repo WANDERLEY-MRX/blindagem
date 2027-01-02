@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// validate-seal.cjs — valida o selo de prova (selo.json) de uma auditoria da blindagem v6.7.0.
+// validate-seal.cjs — valida o selo de prova (selo.json) de uma auditoria da blindagem v6.8.0.
 // Uso: node scripts/validate-seal.cjs <pasta-da-auditoria> [--json]
 //
 // A pasta deve conter: checklist-uso-total.md, findings.json, coverage-ledger.json,
