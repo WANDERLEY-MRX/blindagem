@@ -5,7 +5,7 @@ Cada camada pega um tipo de erro que as outras deixam passar. Separar instruçã
 ```text
 skills/blindagem/
 ├── SKILL.md                    # regras-mestras e protocolo USO TOTAL
-├── references/01-92            # método, stack, gates, triagens e prova
+├── references/01-94            # método, stack, gates, triagens e prova
 ├── references/*-originais/     # fontes de terceiro atribuídas e inertes
 ├── templates/                  # gate, ledger, findings, selo e sandbox
 ├── scripts/                    # validadores executáveis e testes
@@ -24,8 +24,8 @@ skills/blindagem/
 4. **Revisão e arquitetura:** pega o que o código isolado não mostra. PR, vibe coding, threat model, CI/CD, segredos, autorização por objeto e SCA.
 5. **Catálogo sob demanda:** roteia para classes não cobertas sem carregar 818 skills em bloco.
 6. **Ofensiva por classe:** 191 skills em 10 domínios como lente defensiva: enxergar o ataque para fechar a defesa. Operação só com escopo escrito.
-7. **Fontes 10–15:** bug hunting autorizado por classe, Supabase oficial, agentes/skills/MCP, qualidade de código, cânone de livros e Web Security Review, cada uma item a item no gate.
-8. **Prova:** decide se o relatório pode ser entregue. Prova lógica com regra formal e contraexemplo (Refs. 86–87), frescor das âncoras, ciclo de vida dos achados, selo, benchmark com 7 alvos e sandbox. Os princípios e o mapa das 15 fontes moram na Ref. 88.
+7. **Fontes 10–16:** bug hunting autorizado por classe, Supabase oficial, agentes/skills/MCP, qualidade de código, cânone de livros e Web Security Review, cada uma item a item no gate.
+8. **Prova:** decide se o relatório pode ser entregue. Prova lógica com regra formal e contraexemplo (Refs. 86–87), frescor das âncoras, ciclo de vida dos achados, selo, benchmark com 7 alvos e sandbox. Os princípios e o mapa das 16 fontes moram na Ref. 88.
 
 ## Precedência
 

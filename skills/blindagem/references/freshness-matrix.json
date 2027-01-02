@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-freshness-v1",
-  "verified_at": "2026-12-26",
+  "verified_at": "2027-01-02",
   "items": [
     {
       "id": "owasp-top10",
@@ -280,6 +280,15 @@
       "verificado_em": "2026-12-26",
       "cadencia_dias": 90,
       "nota": "Guia público de segurança de MCP; não autoriza alegar revisão ou parceria (Ref. 89)."
+    },
+    {
+      "id": "compliance-agent-skills",
+      "nome": "compliance-agent-skills (Fonte 16)",
+      "versao": "1.6.3",
+      "fonte": "https://github.com/vaquarkhan/compliance-agent-skills",
+      "verificado_em": "2027-01-02",
+      "cadencia_dias": 90,
+      "nota": "30 skills de compliance em síntese própria (Refs. 93–94); prazo e requisito segundo a fonte, com procedência; não certifica conformidade."
     }
   ]
 }

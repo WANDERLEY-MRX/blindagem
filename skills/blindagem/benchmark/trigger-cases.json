@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-trigger-cases-v1",
-  "version": "6.8.1",
+  "version": "6.9.0",
   "nota": "Frases reais em PT-BR. devemAcordar: cada caso lista termos que precisam estar na description do SKILL.md para o agente reconhecer o pedido. naoDevemAcordar: pedidos fora do escopo, com termos que a description nao deve prometer.",
   "devemAcordar": [
     {
@@ -112,6 +112,42 @@
       "termos": [
         "API"
       ]
+    },
+    {
+      "frase": "audita compliance HIPAA desse app de saúde",
+      "termos": [
+        "audita compliance HIPAA"
+      ]
+    },
+    {
+      "frase": "está conforme PCI esse checkout?",
+      "termos": [
+        "está conforme PCI"
+      ]
+    },
+    {
+      "frase": "preciso de evidência SOC 2 para o auditor",
+      "termos": [
+        "evidência SOC 2"
+      ]
+    },
+    {
+      "frase": "preciso de compliance nesse sistema",
+      "termos": [
+        "compliance"
+      ]
+    },
+    {
+      "frase": "vazou dado de cliente, o que eu faço?",
+      "termos": [
+        "vazou"
+      ]
+    },
+    {
+      "frase": "quero o selo da auditoria",
+      "termos": [
+        "selo"
+      ]
     }
   ],
   "naoDevemAcordar": [
@@ -179,6 +215,12 @@
       "frase": "corrige a ortografia desse texto",
       "termosProibidos": [
         "ortografia"
+      ]
+    },
+    {
+      "frase": "redige um contrato de prestação de serviço",
+      "termosProibidos": [
+        "contrato"
       ]
     }
   ]

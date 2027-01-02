@@ -23,6 +23,7 @@ Material de terceiro aqui é referência para leitura: não executa sozinho. Que
 | `vulk-corp/audit-code-quality` (Fonte 13) | MIT | `skills/blindagem/references/seguranca-github-originais/audit-code-quality/LICENSE` |
 | Fonte 14: OWASP, CIS, MITRE, CISA, NIST, pesquisa pública nomeada e livros citados por autor/título | © dos respectivos donos; nenhum texto copiado, só síntese própria com URL oficial | Refs. 81 a 83 |
 | `security-review` Web Security Review, Luiz Siqueira (Fonte 15) | MIT; síntese própria item a item, sem cópia vendorizada | Refs. 84 a 85 |
+| `vaquarkhan/compliance-agent-skills` (Fonte 16) | MIT; síntese própria das 30 skills, sem cópia e sem código executado | Refs. 93 a 94 |
 
 Itens sem licença clara ou sem acesso verificável entraram só como síntese própria, sem cópia de arquivos. Os manifestos SHA-256 permitem conferir que os originais vendorizados são os que foram registrados. A auditoria de completude de todas as fontes, com faltantes e exclusões justificadas, está em `skills/blindagem/references/73-auditoria-completude-fontes.md`.
 

@@ -6,7 +6,7 @@
 
 O repositório é um **catálogo** de procedimentos de segurança escritos para agentes, com namespace plano (`skills/<nome>/SKILL.md`), nomes em gerúndio (`analyzing-…`, `detecting-…`, `implementing-…`, `performing-…`) e cobertura de 26+ plataformas. O próprio `SCOPE.md` diz o que é uma skill: procedimento atômico, executável, com descrição que roteia e referências de apoio — não um assunto, não um runtime, não um produto.
 
-**É:** um índice de consulta quando a classe de problema não está coberta pelas Refs. 01–57, ou quando se quer um segundo procedimento sobre um tema específico (ex.: “testar JWT”, “auditar RBAC do Kubernetes”).
+**É:** um índice de consulta quando a classe de problema não está coberta pelas demais referências (Refs. 01–57 e 59–94), ou quando se quer um segundo procedimento sobre um tema específico (ex.: “testar JWT”, “auditar RBAC do Kubernetes”).
 
 **Não é:** uma dependência da blindagem, um motor de execução, uma fonte que sobrepõe o `SKILL.md`, nem autorização para rodar 818 scripts. A seleção AppSec é um **mapa de roteamento**, não uma importação.
 
@@ -58,10 +58,10 @@ O catálogo também inclui forense, malware, OT/ICS, hardware e rádio. Isso fic
 
 ## Integração com o Protocolo USO TOTAL
 
-- **Uso normal:** o catálogo é **opcional** e não substitui nenhuma das fontes 1–6. Ele entra quando há uma classe específica que as refs não cobrem em detalhe, ou como segundo procedimento para confirmar um método.
+- **Uso normal:** o catálogo é **opcional** e não substitui nenhuma das demais fontes (1–6 e 8–16). Ele entra quando há uma classe específica que as refs não cobrem em detalhe, ou como segundo procedimento para confirmar um método.
 - **Fase 2:** consulta pontual; registre `skill consultada`, `classe`, `o que foi aplicado`.
 - **Fase 4:** procedimento de catálogo não é evidência; o achado continua precisando de traço no código e validação da Ref. 44.
-- **Gate:** na seção da Fonte 7, marque `APLICADA` (com a lista de skills consultadas) ou `N/A` (com justificativa: “nenhuma classe fora das Refs. 01–57, 59–65 e 70–72”).
+- **Gate:** na seção da Fonte 7, marque `APLICADA` (com a lista de skills consultadas) ou `N/A` (com justificativa: “nenhuma classe fora das Refs. 01–57 e 59–94”).
 - **Perfil DIFF:** use só se a mudança tocar uma classe que o catálogo cobre melhor; não transforme DIFF em varredura de 818 skills.
 
 ## Licença e atribuição

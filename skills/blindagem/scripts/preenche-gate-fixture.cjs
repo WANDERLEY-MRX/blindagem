@@ -16,7 +16,7 @@ function preencherTemplate(perfil="STANDARD"){
   t=t.replace("- Data e auditor:","- Data e auditor: 2026-12-28, auditor fixture");
   t=t.replace(/- Sinais procurados[^:\n]*:/,"- Sinais procurados: package.json e src/ varridos, stack Node sem Supabase nem LLM:");
   t=t.replace("- `node scripts/validate-retrieval.cjs` rodado antes da caça — saída:",
-    "- `node scripts/validate-retrieval.cjs` rodado antes da caça — saída: PASS 33 rotas");
+    "- `node scripts/validate-retrieval.cjs` rodado antes da caça — saída: PASS 34 rotas");
   t=t.replace("- Gatilhos disparados e onde foram auditados em STANDARD (seção/linha):",
     "- Gatilhos disparados e onde foram auditados em STANDARD (seção/linha): nenhum, fixture sem superfície de gatilho");
   t=t.replace("**Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):",

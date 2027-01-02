@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.8.1).
+ * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.9.0).
  * A fixture completa nasce do template real preenchido (preenche-gate-fixture.cjs);
  * cada teste planta uma omissão e exige FAIL. Nenhum dado real.
  */
@@ -26,7 +26,7 @@ const LEDGER = [
   { coverage_id: "fixture::u2", surface: "borda fixture", status: "candidate", result_fingerprints: ["fixture-a-validar"] },
 ];
 function estado(perfil) {
-  return { perfil, versaoSkill: "6.8.1", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  return { perfil, versaoSkill: "6.9.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
     pendencias: [], escopo: { perimetro: "projeto fixture inteiro commit 0000000" } };
 }
 function montar({ perfil = "STANDARD", checklist, metodologia, findings = FINDINGS, ledger = LEDGER, estadoObj } = {}) {
@@ -137,4 +137,26 @@ test("item DP omitido reprova", () => {
 test("item DP sem evidência reprova", () => {
   const m = preencherMetodologiaWeb().replace(/(DP-1[^\n]*evidência: )[^\n]*/, "$1ok");
   deveFalhar({ metodologia: m }, /item DP-1 sem evidência/);
+});
+
+test("linha F16 apagada reprova", () => {
+  const c = preencherTemplate().replace(/- \[x\] F16-18[^\n]*\n/, "");
+  deveFalhar({ checklist: c }, /seção 26 sem o marcador obrigatório — Fonte 16 F16-18|seção 26 com \d+ linha.*abaixo do piso/);
+});
+test("seção 26 apagada reprova", () => {
+  const c = preencherTemplate().replace(/## 26\. Fonte 16[\s\S]*$/, "");
+  deveFalhar({ checklist: c }, /seção obrigatória ausente — Fonte 16/);
+});
+test("estado sem Fonte 16 reprova", () => {
+  const e = estado("STANDARD");
+  e.fontesPassadas = e.fontesPassadas.filter((f) => f !== 16);
+  deveFalhar({ estadoObj: e }, /fontesPassadas sem a Fonte 16/);
+});
+test("N/A copiado na Fonte 16 reprova", () => {
+  const c = preencherTemplate().replace(/(- \[x\] F16-05[^\n]*?)APLICADA/, "$1N/A: nao se aplica");
+  deveFalhar({ checklist: c }, /N\/A sem justificativa própria/);
+});
+test("linha F14-11 (Erickson) apagada reprova", () => {
+  const c = preencherTemplate().replace(/- \[x\] F14-11[^\n]*\n/, "");
+  deveFalhar({ checklist: c }, /seção 15 sem o marcador obrigatório — Fonte 14 F14-11/);
 });

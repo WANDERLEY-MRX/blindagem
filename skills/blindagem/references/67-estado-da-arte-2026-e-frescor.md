@@ -294,3 +294,5 @@ de nova edição.
 
 
 Âncoras adicionadas na v6.3.0 (Ref. 89): `nist-ssdf`, `nist-800-207`, `cisa-kev` e `nsa-mcp`, conferidas em 2026-12-26 nas fontes oficiais.
+
+Âncora adicionada na v6.9.0 (Fonte 16): `compliance-agent-skills` v1.6.3, conferida em 2027-01-02 no repositório público da fonte; prazo e requisito segundo a fonte, com procedência (Refs. 93–94).

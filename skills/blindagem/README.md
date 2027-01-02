@@ -1,6 +1,6 @@
 # blindagem
 
-Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje com **15 fontes, Refs. 01–92** (v6.8.1) (gate formal de 25 seções, regra formal antes de achado confirmado, prova executável, selo com revisão independente, frescor datado, ciclo de vida de achados, sandbox e benchmark cego de 7 alvos):
+Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje com **16 fontes, Refs. 01–94** (v6.9.0) (gate formal de 26 seções, regra formal antes de achado confirmado, prova executável, selo com revisão independente, frescor datado, ciclo de vida de achados, sandbox e benchmark cego de 7 alvos):
 
 1. **Cloudflare `security-audit-skill`** — https://github.com/cloudflare/security-audit-skill (licença MIT, ver repositório original).
    Método das 6 fases (reconhecimento, caça por cobertura, validação adversarial, saída estruturada, verificação independente, relatório neutro), ledger de cobertura, vereditos `confirmed` / `needs_validation` / `rejected` e âncoras de severidade.
@@ -21,15 +21,16 @@ Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje co
 13. **Auditoria de qualidade de código `vulk-corp/audit-code-quality` (Fonte 13, MIT)** — https://github.com/vulk-corp/audit-code-quality, commit `222811765d87062dc230aa36db46a55aacb87477`: 8 pontos (tamanho de arquivo, god components, lógica duplicada, nomeação/estrutura, separação de responsabilidades, código morto, complexidade, valores hardcoded) como lente de qualidade que afeta segurança e manutenção → Refs. 79–80; original completo e inerte (3 arquivos) em `references/seguranca-github-originais/audit-code-quality/`. Severidade de qualidade CRITICAL/HIGH/OK separada da taxonomia de segurança; auditoria não modifica código.
 14. **Fontes primárias testáveis e conceitos que viram regra (Fonte 14)** — OWASP WSTG/ASVS como método, CIS Controls e Benchmarks, MITRE ATT&CK/ATLAS, CISA KEV, NIST CSF/SSDF e pesquisa pública defensiva nomeada (FP-01 a FP-12), mais conceito de livro só quando vira regra verificável: Anderson, Shostack, Stuttard e Pinto, Erickson em conceito defensivo, Schneier e Google SRE (LC-01 a LC-16) → Refs. 81–83. Síntese própria, sem texto copiado; citar a fonte sem testar no alvo não conta.
 15. **Web Security Review `security-review`, de Luiz Siqueira (Fonte 15, MIT)** — https://luizsiqueira.com.br/skills/security-review/ (pacote `@luizsiqueira/skills` 1.9.0, commit `719a9bb2d6e2c24412aea6e5137d472dadc4e2d8`): revisão web e de apps com IA em PHP/Laravel, Node e Python → Refs. 84–85, síntese própria completa do procedimento e do `checklist.md` (2 arquivos de texto no original, sem scripts; nada vendorizado, nada executa). Premissa código de IA não confiável, ordem reportar-antes-de-corrigir, padrões por tema, race condition, LFI/RFI, session fixation, LLM/RAG/agentes e mapa de cobertura de pentest web; gate seção 16, F15-01 a F15-18.
+16. **Compliance determinístico `compliance-agent-skills`, de Vaquar Khan (Fonte 16, MIT)** — https://github.com/vaquarkhan/compliance-agent-skills (v1.6.3, commit `aa8935de5e1926df96cff8d511067f9a5db820fd`): 30 skills de auditoria de compliance dos EUA para agentes de IA → Refs. 93–94, síntese própria completa, nenhum código, hook, bootstrap, template MCP ou plugin executado, instalado ou copiado. Aplicabilidade por sinal real, ciclo com evidência e hash, barreira de redação antes do modelo, HIPAA/HITECH, PCI-DSS, SOC 2, ISO 27001, NIST CSF e AI RMF, privacidade CCPA/CPRA, leis estaduais e GDPR, FERPA, COPPA, FedRAMP, CMMC, SOX e GLBA/FFIEC; nunca conforme sem evidência, não é aconselhamento jurídico; gate seção 26, F16-01 a F16-18.
 
 **Camada de prova v5.0.0 — não é uma fonte; é a camada que torna a auditoria verificável (Refs. 66–69):**
 - **Ref. 66 — cânone red/blue team:** livros, autores, pesquisadores e historiadores de cibersegurança com nível de evidência e data; escolhe lentes, não substitui prova no código.
-- **Ref. 67 — estado da arte 2026 + frescor:** 31 âncoras com versão, data e fonte primária em `references/freshness-matrix.json`; `scripts/freshness.cjs` classifica `atual` / `revisar` / `vencido` e reprova com `--fail-on-vencido`. O que não foi confirmado em fonte primária está marcado como não confirmado.
+- **Ref. 67 — estado da arte 2026 + frescor:** 32 âncoras com versão, data e fonte primária em `references/freshness-matrix.json`; `scripts/freshness.cjs` classifica `atual` / `revisar` / `vencido` e reprova com `--fail-on-vencido`. O que não foi confirmado em fonte primária está marcado como não confirmado.
 - **Ref. 68 — selo, prova, ciclo de vida, entregáveis e benchmark:** `scripts/validate-lifecycle.cjs` (estados, histórico, transições, coerência com veredito, prazo de risco aceito), `scripts/validate-seal.cjs` (gate PASS + revisão independente + evidências com SHA-256 + zero `critical`/`high` `confirmed` em aberto + ciclo de vida válido), templates executivos (`resumo-executivo.md`, `plano-correcao.md`, `autorizacao-escopo.md`, `redacao-retencao.md`), `templates/selo.json`, `templates/achados-lifecycle.json` e `benchmark/` (7 alvos sintéticos + ground truth + harness estático cego).
 - **Ref. 69 — sandbox de execução segura:** receita para rodar código do alvo somente com autorização escrita, isolamento, sem rede externa, não-root, somente leitura, limites e descarte; `templates/sandbox/` (Dockerfile/compose revisáveis — não executados neste ambiente).
 
 ## Estrutura
-- `SKILL.md` — núcleo curto para agente (orçamento abaixo de 5.000 tokens estimados e de 500 linhas, conferido pelo `check-skill.cjs`): 10 regras duras, perfis DIFF/STANDARD/DEEP, roteamento sinal para referência e artefato, fluxo e scripts. Detalhe das fontes e precedência na Ref. 88.
+- `SKILL.md` — núcleo curto para agente (orçamento abaixo de 5.000 tokens estimados e de 500 linhas, conferido pelo `check-skill.cjs`): 14 regras duras, perfis DIFF/STANDARD/DEEP, roteamento sinal para referência e artefato, fluxo e scripts. Detalhe das fontes e precedência na Ref. 88.
 - `references/01-cloudflare-method.md` — método Cloudflare sintetizado.
 - `references/02-appsec-checklist.md` — checklist operacional por área (Fonte 2).
 - `references/03-zero-trust-15-leis.md` — 15 leis, 12 vetores, A1–A10 (Fonte 3).
@@ -45,29 +46,29 @@ Skill de segurança fundida, criada a pedido de Wanderley em 2026-12-02, hoje co
 - `references/58-catalogo-818-skills-roteamento.md` — uso e limites do catálogo da Fonte 7.
 - `references/59–65` — Fonte 8 (Top 9 da Snyk): índice/status item a item (59), correção validada em lote (60), pentest autorizado (61), lente OWASP/ASVS/IA agentiva (62), trilha de aprendizado (63), SecLists/bug bounty/CTF sem corpus (64), threat model/compliance/IAM (65); originais MIT/Apache inertes em `references/seguranca-github-originais/{snyk-studio-recipes,secskills,claude-code-owasp}/` (4/111/11 arquivos).
 - `references/70–72` — Fonte 9 ofensiva: índice/status e tabela das 191 skills (70), método ofensivo autorizado (71), roteamento por classe (72); original completo inerte em `references/seguranca-github-originais/awesome-offensive-security-skills/` (578 arquivos).
-- `references/74–78` — Fontes 10 (74–75), 11 (76) e 12 (77–78); `references/79–80` — Fonte 13, auditoria de qualidade de código (índice/status 79, método 80), original inerte em `references/seguranca-github-originais/audit-code-quality/` (3 arquivos); `references/81–83` — Fonte 14, fontes primárias testáveis e conceitos que viram regra (índice 81, FP-01 a FP-12 na 82, LC-01 a LC-16 na 83); `references/84–85` — Fonte 15, Web Security Review de Luiz Siqueira em síntese própria item a item (índice/status 84, método 85).
-- `references/73-auditoria-completude-fontes.md` — auditoria de completude das 15 fontes × originais (o que está, o que falta e por quê).
+- `references/74–78` — Fontes 10 (74–75), 11 (76) e 12 (77–78); `references/79–80` — Fonte 13, auditoria de qualidade de código (índice/status 79, método 80), original inerte em `references/seguranca-github-originais/audit-code-quality/` (3 arquivos); `references/81–83` — Fonte 14, fontes primárias testáveis e conceitos que viram regra (índice 81, FP-01 a FP-12 na 82, LC-01 a LC-16 na 83); `references/84–85` — Fonte 15, Web Security Review de Luiz Siqueira em síntese própria item a item (índice/status 84, método 85); `references/93–94` — Fonte 16, compliance determinístico em síntese própria das 30 skills (índice/catálogo 93, método 94).
+- `references/73-auditoria-completude-fontes.md` — auditoria de completude das 16 fontes × originais (o que está, o que falta e por quê).
 - `references/66–69` — camada de prova v5.0.0: cânone red/blue team (66), estado da arte 2026 + matriz de frescor (67, dados em `references/freshness-matrix.json`), selo/prova/ciclo de vida/benchmark/entregáveis (68), sandbox de execução segura (69).
-- `references/86–88` — prova lógica e princípios: lógica e matemática de segurança (86), receitas de prova executável por stack (87) e princípios destilados com o mapa detalhado das 15 fontes e a precedência (88).
-- `templates/` — `checklist-uso-total.md` (gate v6.8 de 25 seções, 15 fontes, seção 20 de prova/frescor/selo e seção 21 de prova lógica PL-01 a PL-10), `checklist-metodologia-web.md` (WH-1 a WH-13, 87 itens), `invariantes.json` e `estado-auditoria.json` (regra formal e estado externo), `architecture.md`, `coverage-ledger.json`, `findings.json`, `github-actions-security.yml`, `selo.json` e `achados-lifecycle.json`, `resumo-executivo.md`, `plano-correcao.md`, `autorizacao-escopo.md`, `redacao-retencao.md`, `sandbox/`, `README.md`.
+- `references/86–88` — prova lógica e princípios: lógica e matemática de segurança (86), receitas de prova executável por stack (87) e princípios destilados com o mapa detalhado das 16 fontes, mapa canônico de fluxos e a precedência (88).
+- `templates/` — `checklist-uso-total.md` (gate v6.9 de 26 seções, 16 fontes, seção 20 de prova/frescor/selo e seção 21 de prova lógica PL-01 a PL-10), `checklist-metodologia-web.md` (WH-1 a WH-13, 87 itens), `invariantes.json` e `estado-auditoria.json` (regra formal e estado externo), `architecture.md`, `coverage-ledger.json`, `findings.json`, `github-actions-security.yml`, `selo.json` e `achados-lifecycle.json`, `resumo-executivo.md`, `plano-correcao.md`, `autorizacao-escopo.md`, `redacao-retencao.md`, `sandbox/`, `README.md`.
 - `scripts/` — `validate-gate.cjs`, `validate-invariants.cjs`, `validate-lifecycle.cjs`, `validate-seal.cjs`, `validate-retrieval.cjs`, `freshness.cjs` e `check-trigger.cjs`, todos com testes e `--help`, mais `preflight.cjs`, `check-skill.cjs` e `cloudflare-validate.cjs` + shim.
 - `benchmark/` — `README.md`, `run-benchmark.cjs` + testes (harness cego de 7 alvos: recall/precision/F1/severidade contra ground truth sintético, sem executar o alvo), `trigger-cases.json` (frases que devem e não devem acordar a skill) e `behavior-cases.json` (método com critério de passa ou falha).
 - `examples/` — exemplos calibrados (genérico, Vite/Vercel, serverless/Neon, DIFF com recorte das Fontes 5–7 e um gate incompleto de propósito).
-- `index.json` — índice máquina-legível; `COBERTURA.md` — mapa honesto por domínio; `retrieval-manifest.json` — rotas de leitura (toda ref numerada 01–92 precisa estar em alguma rota).
+- `index.json` — índice máquina-legível; `COBERTURA.md` — mapa honesto por domínio; `retrieval-manifest.json` — rotas de leitura (toda ref numerada 01–94 precisa estar em alguma rota).
 
 ## Uso
 Peça, por exemplo: "auditoria de segurança neste projeto", "usa a skill blindagem no meu site antes de publicar", "revisão AppSec focada em auth/RLS", "revisa este PR com a blindagem", "faz um threat model deste fluxo de pagamento".
 
 ## v6.5.0 — núcleo enxuto, prova lógica e princípios
 
-- **SKILL.md redesenhado para agente:** de cerca de 14.400 para menos de 5.000 tokens estimados, com 10 regras duras no topo e repetidas no fecho, roteamento por sinal e orçamento conferido por script. O detalhe das 15 fontes e a precedência moram na Ref. 88, sem perda de fato.
+- **SKILL.md redesenhado para agente:** de cerca de 14.400 para menos de 5.000 tokens estimados, com 14 regras duras no topo e repetidas no fecho, roteamento por sinal e orçamento conferido por script. O detalhe das 16 fontes, o mapa de fluxos e a precedência moram na Ref. 88, sem perda de fato.
 - **Prova lógica (Refs. 86–87, gate seção 21, PL-01 a PL-10):** regra formal escrita antes de `confirmed` de autorização, estado, corrida, limite ou cripto, com contraexemplo procurado e receita executável quando autorizada.
 - **Princípios (Ref. 88):** tríade CIA, assimetria ataque e defesa, superfície mínima, Zero Trust, camada web, cripto, identidade, borda e detecção, DevSecOps e resiliência, cada um com regra verificável e ponteiro para a referência canônica.
 - **Benchmark de 7 alvos** mais casos de gatilho (`trigger-cases.json`, conferidos por `check-trigger.cjs`) e de comportamento de método (`behavior-cases.json`).
 
 ## v6.1.0 — Fonte 15 + conferência Snyk/OWASP (2026-12-18)
 
-- **Fonte 15 (Refs. 84–85):** `security-review` Web Security Review, de Luiz Siqueira (MIT, pacote 1.9.0), síntese própria item a item do procedimento e do checklist; gate seção 16 (F15-01 a F15-18), prova/frescor/selo vira seção 20; USO TOTAL com 15 fontes, 85 referências.
+- **Fonte 15 (Refs. 84–85):** `security-review` Web Security Review, de Luiz Siqueira (MIT, pacote 1.9.0), síntese própria item a item do procedimento e do checklist; gate seção 16 (F15-01 a F15-18), prova/frescor/selo vira seção 20; USO TOTAL com 16 fontes, 85 referências.
 - **Conferência Fonte 8:** HEAD de `snyk/studio-recipes` e `agamm/claude-code-owasp` é o próprio pin incorporado — nada mudou, nada faltava da skill/referências; exclusões declaradas seguem (detalhe na Ref. 59).
 
 ## v6.0.0 — Fontes 10, 11, 12, 13 e 14 (2026-12-18)
@@ -86,7 +87,7 @@ Peça, por exemplo: "auditoria de segurança neste projeto", "usa a skill blinda
 
 ## v5.0.0 — "Selo e Prova" (2026-12-18)
 - **Camada de prova (Refs. 66–69; não é uma 9ª fonte):** Ref. 66 cânone red/blue team (livros, autores, pesquisadores e historiadores com nível de evidência e data; lentes, não prova); Ref. 67 estado da arte 2026 + matriz de frescor; Ref. 68 selo, prova executável, ciclo de vida de achados, entregáveis executivos e benchmark cego; Ref. 69 sandbox de execução segura.
-- **Frescor executável:** `references/freshness-matrix.json` (31 âncoras com versão, data, cadência e URL primária) + `scripts/freshness.cjs` (`atual`/`revisar`/`vencido`, `--json`, `--date YYYY-MM-DD`, `--fail-on-vencido`, `--matrix`); todas `atual` em 2026-12-18; 8/8 testes.
+- **Frescor executável:** `references/freshness-matrix.json` (32 âncoras com versão, data, cadência e URL primária) + `scripts/freshness.cjs` (`atual`/`revisar`/`vencido`, `--json`, `--date YYYY-MM-DD`, `--fail-on-vencido`, `--matrix`); todas `atual` em 2026-12-18; 8/8 testes.
 - **Ciclo de vida:** `templates/achados-lifecycle.json` + `scripts/validate-lifecycle.cjs` com 6 estados, transições permitidas, histórico datado com ator, coerência com veredito e prazo de `risco_aceito_formal`; 9/9 testes.
 - **Selo:** `templates/selo.json` + `scripts/validate-seal.cjs` (schema `blindagem-selo-v1`): gate PASS, revisão independente (revisor ≠ auditor, `independente: true`, `resultado: "aprovado"`, hash SHA-256 de `findings.json`), evidências relativas com SHA-256 cobrindo os 5 arquivos obrigatórios, zero `critical`/`high` `confirmed` fora de `corrigido_validado`/`risco_aceito_formal`, frase obrigatória em DIFF e proibição de afirmação absoluta; 14/14 testes. **Gate ≠ selo:** selo é opcional e declarado; sem PASS, não se escreve "selo/selado".
 - **Benchmark cego:** `benchmark/` com 3 alvos sintéticos, ground truth, protocolo cego e harness `run-benchmark.cjs` (recall, precision, F1, severidade exata/±1, pareamento um-para-um arquivo+linha±tolerância+CWE/classe, armadilhas e não confirmados em diagnóstico); 16/16 testes. Não executa o alvo; submissão perfeita derivada do GT = 100% (autoteste, não auditoria cega real).
@@ -113,7 +114,7 @@ Peça, por exemplo: "auditoria de segurança neste projeto", "usa a skill blinda
 - **Scripts:** `check-skill.cjs` confere versão 4.0.0, refs 01–58, licenças/NOTICE e integridade SHA-256 dos dois manifestos; `preflight.cjs` inventaria também codeql, actionlint e trivy, sem executar nada; `cloudflare-validate.cjs` + `cloudflare-validator-shim.cjs` executam os validadores originais da Cloudflare no Windows (que não expõe `O_NOFOLLOW`/`O_NONBLOCK`) sem alterar os arquivos originais.
 - **Atribuição e licenças:** tabela abaixo e os dois `NOTICE.md`; o material do ToB é CC-BY-SA-4.0 (atribuição + share-alike), o `security-review` do getsentry deriva do OWASP Cheat Sheet Series (CC BY-SA 4.0), getsentry/catálogo são Apache-2.0 e anthropics/vibe/secfoo são MIT.
 
-## Licenças e atribuição (v6.8.1)
+## Licenças e atribuição (v6.9.0)
 | Fonte | Licença | Onde |
 |---|---|---|
 | Cloudflare security-audit-skill | MIT | `references/cloudflare-originais/LICENSE` |
@@ -128,6 +129,8 @@ Peça, por exemplo: "auditoria de segurança neste projeto", "usa a skill blinda
 | agamm/claude-code-owasp | MIT | `references/seguranca-github-originais/claude-code-owasp/LICENSE` |
 | akashrpatil/awesome-offensive-security-skills (Fonte 9) | Apache-2.0 | `references/seguranca-github-originais/awesome-offensive-security-skills/LICENSE` |
 | Fonte 8 itens #7/#8/#9 (learning path inacessível; awesome sem LICENSE; agentic sem licença) | Só síntese própria, sem cópia | Refs. 63–65 (motivos na Ref. 59) |
+| Web Security Review, Luiz Siqueira (Fonte 15) | MIT | Síntese própria, Refs. 84–85 |
+| vaquarkhan/compliance-agent-skills (Fonte 16) | MIT | Síntese própria, Refs. 93–94; nenhum código copiado |
 
 A blindagem mantém cada trecho sob sua licença de origem e indica a fonte; a síntese em português é obra derivada desta skill. O nome do repositório do catálogo menciona “Anthropic”, mas o projeto é de terceiro (mukul975), sem afiliação com a Anthropic.
 

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WANDERLEY-MRX/blindagem/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/WANDERLEY-MRX/blindagem?style=for-the-badge&color=0a1f44"></a>
-  <img alt="Version 6.8.1" src="https://img.shields.io/badge/vers%C3%A3o-6.8.1-0a1f44?style=for-the-badge">
+  <img alt="Version 6.9.0" src="https://img.shields.io/badge/vers%C3%A3o-6.9.0-0a1f44?style=for-the-badge">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111111?style=for-the-badge">
   <img alt="OWASP" src="https://img.shields.io/badge/OWASP-2025%20%7C%20ASVS%205.0-1f6feb?style=for-the-badge">
 </p>
@@ -13,7 +13,7 @@
 
 **You are about to ship. First, find the flaw an attacker would use, with proof of the attack path.**
 
-Blindagem is a security audit skill for AI agents: 15 AppSec sources, 92 numbered references, and a 25-section gate that can fail the audit itself if anything is left blank. You get what was covered, what was proven, and what still needs checking. Read only: your code changes only with your authorization.
+Blindagem is a security audit skill for AI agents: 16 AppSec sources, 94 numbered references, and a 26-section gate that can fail the audit itself if anything is left blank. You get what was covered, what was proven, and what still needs checking. Read only: your code changes only with your authorization.
 
 [Landing](https://wanderley-mrx.github.io/blindagem/) · [Português](README.md) · [Installation](docs/INSTALLATION.md) · [Usage](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [Sources and licenses](docs/SOURCES-AND-LICENSES.md) · [Manifesto](MANIFESTO.md) (in Portuguese) · [Guide: audit before release](https://wanderley-mrx.github.io/blindagem/guia-auditoria-seguranca-ia.html) (in Portuguese)
 
@@ -61,7 +61,7 @@ Review this PR with blindagem in the DIFF profile.
 Build a threat model of this payment flow and mark what still needs proof.
 ```
 
-With no scope in your request, the **STANDARD** profile applies: the whole project goes through all 15 sources.
+With no scope in your request, the **STANDARD** profile applies: the whole project goes through all 16 sources.
 
 | Profile | When to use it | What you get |
 |---|---|---|
@@ -78,7 +78,7 @@ With no scope in your request, the **STANDARD** profile applies: the whole proje
 - **The rule comes before the finding.** Each finding starts from a written rule and, when it can be executed, from executable proof. No broken rule and no proof, no alarm.
 - **The skill measures its own mistakes.** A benchmark with 7 synthetic targets and ground truth to measure errors in a blind run; no accuracy number is promised until a blind result is published.
 - **A seal needs independent review,** evidence with SHA-256 hashes, and zero confirmed `critical` or `high` findings open.
-- **Old guidance does not pass as current:** 31 anchors with a version, a primary source, and a review deadline.
+- **Old guidance does not pass as current:** 32 anchors with a version, a primary source, and a review deadline.
 - **Fixes only with your authorization:** a small patch, a regression test, and a fresh scan until `corrigido_validado`.
 
 - **Tested the way a pentester with Burp would test it.** Full surface recon, hand-replayed requests swapping ID, role and tenant, rate-limited brute force, measured token entropy, out-of-band callbacks where authorized, and invariants for every critical flow. No known flaw stays open unrecorded, and whatever was not tested is written down. A proof standard, not a promise of invulnerability.
@@ -98,9 +98,9 @@ Anchors: OWASP Top 10:2025, OWASP API Security 2023, OWASP ASVS 5.0.0, CWE, CVSS
 Request
   -> DIFF, STANDARD, or DEEP profile
   -> reconnaissance and coverage map
-  -> hunt across the 15 sources
+  -> hunt across the 16 sources
   -> adversarial validation of each finding
-  -> USO TOTAL gate with 25 sections
+  -> USO TOTAL gate with 26 sections
   -> report of what was proven and what still needs proof
 ```
 
@@ -113,6 +113,7 @@ A synthesis in Portuguese built on public sources and material from the maintain
 - **Web and API attacks in code:** Cloudflare `security-audit-skill`, Trail of Bits Skills, Sentry Skills, Anthropic `claude-code-security-review`, Claude-BugHunter, and the Web Security Review by Luiz Siqueira, which covers the typical flaws of PHP/Laravel, Node, Python, and LLM/RAG.
 - **Attack classes a short list forgets:** the catalog of 818 skills by `mukul975`, the checked items from the Snyk Top 9, and the offensive collection `awesome-offensive-security-skills`, with 191 skills across 10 domains.
 - **Configuration mistakes that expose data:** official Supabase material for RLS, authentication, and policies, plus the agents, skills, and MCP material for the risk of tools and prompts becoming an entry point.
+- **Compliance with evidence:** `compliance-agent-skills` (Source 16) adds 30 deterministic audit skills — HIPAA, PCI-DSS, SOC 2, ISO 27001, NIST, privacy, FERPA/COPPA, FedRAMP/CMMC, SOX and GLBA — as an original synthesis: applicability by real signal, evidence packages with hashes, and never "compliant" without evidence. It is not legal advice and does not certify compliance.
 - **Better decisions:** `vulk-corp/audit-code-quality` (8 points) separates quality from vulnerability. Source 14 brings primary sources you check against the target: OWASP WSTG/ASVS as method, CIS Benchmarks with expected value against read value, MITRE ATT&CK/ATLAS with tested detection, CISA KEV driving the fix queue, and book concepts only when they become a rule with proof.
 
 Third party excerpts keep their original license. Full table and attribution in [docs/SOURCES-AND-LICENSES.md](docs/SOURCES-AND-LICENSES.md) and in the `NOTICE.md` files in the references.
@@ -153,6 +154,9 @@ Free, public repository. Sources keep their authors' licenses; original material
 
 **Does it cover OWASP, Supabase/RLS, and LGPD?**
 Yes: OWASP Top 10:2025, ASVS 5.0.0, API Security 2023, Supabase/RLS, LGPD, GitHub Actions, SAST/SCA, cloud, PR review, and threat modeling.
+
+**Does it make my project HIPAA, PCI-DSS, or SOC 2 compliant?**
+It does not declare compliance. Source 16 checks which frameworks apply to your project and what evidence is missing for each item; without evidence, the item stays `needs_validation`. Certification, formal audits, and legal advice stay with a qualified professional.
 
 **Does it guarantee my site is secure?**
 No, no honest audit guarantees that. It guarantees process: declared coverage, proof to confirm, and written limits.

@@ -2,6 +2,18 @@
 
 O que cada versão passa a pegar, cobrir ou decidir melhor para quem usa a Blindagem.
 
+## 6.9.0 (2027-01-02)
+
+- **Fonte 16, compliance determinístico:** as 30 skills de `vaquarkhan/compliance-agent-skills` (MIT, v1.6.3) entram em síntese própria nas Refs. 93–94 e na seção 26 do gate (F16-01 a F16-18), sem código de terceiro executado ou copiado. Aplicabilidade por sinal real, evidência com hash e procedência, barreira de redação antes do modelo e nunca "conforme" sem evidência; não é aconselhamento jurídico nem certifica conformidade.
+- **Fluxos otimizados para o agente:** mapa canônico de fluxos na Ref. 88, gatilhos de compliance e casos de comportamento novos, para qualquer agente executar cada fluxo sem adivinhar etapa.
+- Inclui o reforço da v6.8.1 (anexo DP-1 a DP-6 da Fonte 14).
+- Cobertura conferível: 16 fontes, 94 referências, gate de 26 seções, 32 âncoras de frescor.
+
+## 6.8.2 (2027-01-02)
+
+- **Landing contando referência do jeito certo:** o contador da página somava arquivos numerados (93) em vez de números de referência distintos (92, porque o prefixo 70 tem dois arquivos), e um trecho da landing mostrava 93 contra 92 em todo o resto. O `sync-site` passa a contar prefixos distintos e o `validate-repo` passa a ler o `site-data.js` gerado, reprovando se versão, fontes, referências, seções do gate ou alvos do benchmark divergirem do declarado na skill. Divergência plantada reprova, provado em teste.
+- Números preservados: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 7 alvos, checklist WH de 87 itens e anexo DP-1 a DP-6.
+
 ## 6.8.1 (2027-01-02)
 
 - **Profundidade por classe na metodologia web:** a Fonte 14 ganha seis bibliotecas de conferência em síntese própria do método de *The Web Application Hacker's Handbook* (Stuttard e Pinto): doze padrões de falha de lógica, seis categorias de controle de acesso, taxonomia de token de sessão, catálogo fonte-para-sink, modelos de fuzzing autorizado e ordem de canonicalização. O checklist de metodologia web cobra o anexo DP-1 a DP-6 com veredito e evidência por item; omitir reprova no validador.

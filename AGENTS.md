@@ -13,6 +13,8 @@ Toda mudança em `skills/blindagem/` precisa conferir, no mesmo commit:
 5. `node tools/sync-site.cjs --check`, `node tools/validate-repo.cjs` e `node skills/blindagem/scripts/check-skill.cjs` verdes.
 6. Release nova com tag `vX.Y.Z` quando a versão da skill mudar. O workflow de release empacota `skills/blindagem/` em ZIP com SHA-256.
 
+`DESIGN.md` e `PRODUCT.md` na raiz são a fonte de design e de produto da landing (convenção da ferramenta de design): mudança visual ou de posicionamento confere os dois antes de editar `docs/`.
+
 Não edite `docs/site-data.js` manualmente. Não copie a skill para outro lugar do repositório. A fonte única é `skills/blindagem/`.
 
 ## Segurança e licenças

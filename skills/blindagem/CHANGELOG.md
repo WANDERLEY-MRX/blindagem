@@ -1,5 +1,18 @@
 # CHANGELOG — blindagem
 
+## 6.9.0 (2027-01-02)
+
+- **Fonte 16 — compliance determinístico:** as 30 skills de `vaquarkhan/compliance-agent-skills` (MIT, v1.6.3, commit pinado) entram em síntese própria nas Refs. 93–94, sem código, hook, bootstrap, template MCP ou plugin executado, instalado ou copiado. Catálogo skill a skill com framework, sinal, artefato e linha do gate; método de aplicabilidade por sinal real, ciclo escopo→auditoria→evidência→correção→relatório, anti-invenção de requisito com procedência, barreira de redação antes do modelo, framework a framework (HIPAA/HITECH, PCI-DSS, SOC 2, ISO 27001, NIST CSF e AI RMF, CCPA/CPRA e leis estaduais, GDPR, FERPA, COPPA, FedRAMP, CMMC, SOX, GLBA/FFIEC), controles cruzados, compliance como código, MCP com menor privilégio e pacote de evidência com hash, procedência e cadeia de custódia.
+- **Gate seção 26, F16-01 a F16-18:** cada linha APLICADA ou N/A justificado com busca negativa, em qualquer perfil, sem renumerar as seções existentes. Nunca "conforme" ou "certificado" sem evidência e sem quem atesta; não é aconselhamento jurídico, não substitui QSA, Privacy Officer ou CPA; no Brasil, a LGPD manda e framework estrangeiro só entra com sinal real. `validate-gate.cjs` e `check-skill.cjs` cobram seção, marcadores, Refs. 01–94 e `fontesPassadas` 1–16; omissão plantada reprova.
+- **Fluxos otimizados para o agente:** mapa canônico de fluxos na Ref. 88 (entrada, perfil, roteamento, auditoria, achado, correção, compliance, especiais, degradação e retomada), gatilhos novos de compliance no `check-trigger` sem acordar para pedido jurídico puro, casos de comportamento novos no benchmark e âncora de frescor da Fonte 16 na matriz (32 âncoras).
+- Inclui o reforço da v6.8.1 (anexo DP-1 a DP-6 da Fonte 14) sem alteração.
+- Números da versão: 16 fontes, Refs. 01–94, gate de 26 seções, benchmark de 7 alvos.
+
+## 6.8.2 (2027-01-02)
+
+- **Contador de referências corrigido na origem:** a landing pública mostrava 93 referências num trecho e 92 nos outros porque o gerador de dados do site contava arquivos numerados, e o prefixo 70 tem dois arquivos para um número só. A contagem passa a ser de prefixos distintos, igual à cobrança do `check-skill`, e o validador do repositório lê o dado gerado e reprova divergência de versão, fontes, referências, seções do gate ou alvos do benchmark contra o declarado. Nenhuma referência, fonte ou seção mudou.
+- Números preservados: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 7 alvos, checklist WH de 87 itens e anexo DP-1 a DP-6.
+
 ## 6.8.1 (2027-01-02)
 
 - **Profundidade por classe na Fonte 14:** seis bibliotecas de conferência em síntese própria do método de *The Web Application Hacker's Handbook* (Stuttard e Pinto), aprofundando LC-05 e LC-06 na Ref. 83: doze padrões de falha de lógica, seis categorias de controle de acesso, taxonomia de token de sessão com análise de aleatoriedade, catálogo fonte-para-sink por plataforma, modelos de fuzzing autorizado e ordem de canonicalização. Referência pública de estrutura consultada: plugin do projeto BookForge que destila o mesmo livro; nenhum texto dele copiado, sem payload e sem hook.

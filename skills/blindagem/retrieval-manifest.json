@@ -1,6 +1,6 @@
 {
   "schema": "blindagem-retrieval-v1",
-  "version": "6.8.1",
+  "version": "6.9.0",
   "limits": "O manifesto é roteamento estático: prova que as rotas e caminhos existem e cobrem as referências numeradas (scripts/validate-retrieval.cjs), não que o agente carregou ou aplicou cada referência. O protocolo USO TOTAL e o gate continuam sendo a regra de uso.",
   "routes": [
     {
@@ -30,7 +30,7 @@
         "references/69-sandbox-execucao-segura-receita.md",
         "references/88-principios-e-mapa.md"
       ],
-      "gate": "gate de 25 seções inteiro; o sinal decide ordem e profundidade da leitura, nunca se a fonte entra"
+      "gate": "gate de 26 seções inteiro; a tabela do SKILL.md é o piso de leitura do começo (Refs. 01, 02, 03, 05, 88) e esta rota é o teto por sinal; o sinal decide ordem e profundidade, nunca se a fonte entra"
     },
     {
       "id": "nextjs-react",
@@ -266,7 +266,7 @@
         "templates/plano-correcao.md",
         "templates/achados-lifecycle.json"
       ],
-      "gate": "seção 9 item #3; seção 20 (ciclo de vida/selo se afirmado)"
+      "gate": "seção 9 item #3; seção 20 (ciclo de vida/selo se afirmado); seção 23 (reteste e fechamento provado)"
     },
     {
       "id": "pentest-autorizado",
@@ -460,7 +460,7 @@
         "references/77-fonte12-agentes-skills-mcp.md",
         "references/78-fonte12-catalogo-de-checagens.md"
       ],
-      "gate": "seção 13 (F12-01 a F12-26)"
+      "gate": "seção 13 (F12-01 a F12-30)"
     },
     {
       "id": "fonte13-qualidade-codigo",
@@ -501,6 +501,19 @@
       ]
     },
     {
+      "id": "fonte16-compliance-deterministico",
+      "quando": [
+        "compliance HIPAA PCI SOC 2 ISO 27001 NIST GDPR CCPA FERPA COPPA FedRAMP CMMC SOX GLBA",
+        "evidencia de auditoria pacote de evidencias aplicabilidade regulatoria",
+        "dado de saude cartao educacao crianca financeiro regulado"
+      ],
+      "carregar": [
+        "references/93-fonte16-indice-e-status.md",
+        "references/94-fonte16-metodo-compliance-deterministico.md"
+      ],
+      "gate": "seção 26 (F16-01 a F16-18); linha a linha, APLICADA ou N/A justificado com busca negativa; nunca conforme sem evidência"
+    },
+    {
       "id": "prova-logica",
       "quando": [
         "autorizacao IDOR dono do objeto papel heranca",
@@ -521,7 +534,7 @@
       "id": "principios-mapa",
       "quando": [
         "principios de seguranca CIA assimetria superficie minima",
-        "mapa das 15 fontes e precedencia entre fontes",
+        "mapa das 16 fontes e precedencia entre fontes",
         "cripto identidade borda deteccao DevSecOps resiliencia em sintese"
       ],
       "carregar": [
@@ -529,7 +542,7 @@
         "references/89-padroes-publicos-agencias.md",
         "references/90-reteste-correcao-provada.md"
       ],
-      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 25 seções"
+      "gate": "leitura de orientacao; a regra completa vive na referencia canonica apontada e no gate de 26 seções"
     },
     {
       "id": "reteste-fechamento",

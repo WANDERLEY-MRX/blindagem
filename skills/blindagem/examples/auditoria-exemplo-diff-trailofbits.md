@@ -16,7 +16,7 @@ Arquivos do perímetro:
 - `app/(app)/documents/[id]/ShareButton.tsx` (novo)
 - `prisma/schema.prisma` (campo `shareToken`)
 
-Gatilhos de subida disparados (auditados em profundidade STANDARD, com as 15 fontes sobre a superfície; tabela-resumo abaixo recorta as Fontes 5–7):
+Gatilhos de subida disparados (auditados em profundidade STANDARD, com as fontes da época sobre a superfície (histórico); tabela-resumo abaixo recorta as Fontes 5–7):
 - **Autenticação/autorização:** SIM — endpoint novo que altera documento.
 - **Segredo/telemetria:** SIM — logger novo recebendo objeto de integração.
 - **Deploy/CI:** SIM — workflow de preview alterado.

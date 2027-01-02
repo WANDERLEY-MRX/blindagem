@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // validate-retrieval.cjs — valida o manifesto de recuperação (retrieval-manifest.json) da
-// blindagem v6.8.1.
+// blindagem v6.9.0.
 // Uso: node scripts/validate-retrieval.cjs [--json] [--root <pasta-da-skill>]
 // O que prova: o manifesto é bem formado, todo caminho citado existe dentro da skill, toda
 // referência numerada do disco (NN-*.md) aparece em alguma rota e a rota "sempre" inclui o
@@ -47,7 +47,7 @@ const ROTAS_ESPERADAS = [
   "arquitetura-compliance-iam","incidente-lgpd","prova-selo-frescor","execucao-sandbox",
   "benchmark-calibracao","retrieval-roteamento","fonte9-ofensiva","fonte10-bughunter",
   "fonte11-supabase","fonte12-agentes-mcp","fonte13-qualidade-codigo",
-  "fonte14-fontes-primarias","fonte15-web-security-review","prova-logica","principios-mapa",
+  "fonte14-fontes-primarias","fonte15-web-security-review", "fonte16-compliance-deterministico","prova-logica","principios-mapa",
   "reteste-fechamento","prova-burp-pentester","arquitetura-avancada",
 ];
 

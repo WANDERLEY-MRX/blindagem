@@ -15,11 +15,11 @@ node skills/blindagem/scripts/freshness.cjs --fail-on-vencido
 
 `sync-site.cjs --check` confere se landing, README, CITATION e index da raiz continuam coerentes com a versão e as contagens da skill. Se falhar, algum número da página não é o número da skill instalada.
 
-`validate-repo.cjs` confere a estrutura pública, o frontmatter da skill, as 92 referências, JSONs da raiz, links relativos da documentação, padrões óbvios de segredo ou caminho local no material próprio e número velho em superfície atual: contagem de referências abaixo de 92, gate abaixo de 25 seções, benchmark abaixo de 7 alvos ou versão anterior à atual fora de changelog e de linha histórica rotulada reprovam.
+`validate-repo.cjs` confere a estrutura pública, o frontmatter da skill, as 94 referências, JSONs da raiz, links relativos da documentação, padrões óbvios de segredo ou caminho local no material próprio e número velho em superfície atual: contagem de referências abaixo de 92, gate abaixo de 26 seções, benchmark abaixo de 7 alvos ou versão anterior à atual fora de changelog e de linha histórica rotulada reprovam.
 
 `check-skill.cjs` confere versão, índice, manifestos SHA-256, contagem dos originais, templates, benchmark de 7 alvos, matriz de frescor e testes internos. Se passar, a pasta instalada é a pasta publicada.
 
-`freshness.cjs` classifica as 31 âncoras como `atual`, `revisar` ou `vencido`. Âncora vencida exige releitura da fonte primária antes de publicar uma edição nova, para a auditoria não cobrar uma regra que já mudou.
+`freshness.cjs` classifica as 32 âncoras como `atual`, `revisar` ou `vencido`. Âncora vencida exige releitura da fonte primária antes de publicar uma edição nova, para a auditoria não cobrar uma regra que já mudou.
 
 Nenhum desses comandos prova que um projeto auditado está seguro. Eles provam consistência, integridade e frescor declarado da skill. O veredito sobre o seu projeto vem da auditoria, com evidência e limite escrito.
 
