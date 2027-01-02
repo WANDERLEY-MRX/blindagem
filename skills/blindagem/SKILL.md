@@ -4,7 +4,7 @@ description: "Auditoria de segurança AppSec e correção autorizada de site, ap
 license: "Ver README.md e NOTICEs das fontes"
 compatibility: "Claude Code, Codex, Cursor, OpenCode e agentes que leem SKILL.md"
 metadata:
-  version: "6.8.0"
+  version: "6.8.1"
   domain: "cybersecurity"
   subdomain: "application-security"
   author: "Wanderley"

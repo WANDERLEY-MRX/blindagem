@@ -1,4 +1,4 @@
-# Benchmark cego — blindagem v6.8.0
+# Benchmark cego — blindagem v6.8.1
 
 Benchmark **estático, offline e sintético** para medir a qualidade de uma auditoria feita com a
 blindagem (Ref. 68 §4). Nenhum alvo é executado, nenhuma dependência é instalada, nada é baixado.

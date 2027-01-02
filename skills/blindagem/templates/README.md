@@ -1,8 +1,8 @@
-# templates/ — ativos prontos da blindagem (v6.8.0)
+# templates/ — ativos prontos da blindagem (v6.8.1)
 
 | Arquivo | Uso |
 |---|---|
-| `checklist-metodologia-web.md` | Metodologia web WH-1 a WH-13 (87 itens, Ref. 83): copiar para a pasta da auditoria quando houver superfície web/API, um veredito e evidência por item; cobrado na linha F14-08 do gate e validado por `scripts/validate-gate.cjs`. Sem superfície web/API, F14-08 leva N/A justificado. |
+| `checklist-metodologia-web.md` | Metodologia web WH-1 a WH-13 (87 itens WH mais anexo DP-1 a DP-6, Ref. 83): copiar para a pasta da auditoria quando houver superfície web/API, um veredito e evidência por item; cobrado na linha F14-08 do gate e validado por `scripts/validate-gate.cjs`. Sem superfície web/API, F14-08 leva N/A justificado. |
 | `architecture.md` | Preencher na Fase 1 de toda auditoria completa (Ref. 01). |
 | `coverage-ledger.json` | Exemplo **válido** do ledger (array no topo, formato exato do validador); validar com `scripts/cloudflare-validate.cjs ledger <arquivo>` (no Windows, o wrapper carrega o shim; no Linux/macOS ele também funciona). Substituir todos os valores de exemplo pelos do projeto. |
 | `checklist-uso-total.md` | **Gate obrigatório v6.8, 25 seções:** copiar, preencher todas as linhas (na seção 19, só o bloco do perfil declarado) (APLICADA ou N/A justificado, incl. Fontes 8–15 item a item nas seções 9–16), **a seção 20** (Refs. 66–69, `freshness.cjs`, `validate-lifecycle.cjs`, `validate-seal.cjs`) **e a seção 21** (prova lógica, Refs. 86–87, marcadores PL-01 a PL-10) e anexar ao relatório. Sem ele preenchido, a auditoria é incompleta. Validar com `node scripts/validate-gate.cjs <pasta-da-auditoria>`. |

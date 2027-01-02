@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.8.0).
+ * validate-gate.test.cjs — Testes do gate anti-seletivo (blindagem v6.8.1).
  * A fixture completa nasce do template real preenchido (preenche-gate-fixture.cjs);
  * cada teste planta uma omissão e exige FAIL. Nenhum dado real.
  */
@@ -26,7 +26,7 @@ const LEDGER = [
   { coverage_id: "fixture::u2", surface: "borda fixture", status: "candidate", result_fingerprints: ["fixture-a-validar"] },
 ];
 function estado(perfil) {
-  return { perfil, versaoSkill: "6.8.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  return { perfil, versaoSkill: "6.8.1", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
     pendencias: [], escopo: { perimetro: "projeto fixture inteiro commit 0000000" } };
 }
 function montar({ perfil = "STANDARD", checklist, metodologia, findings = FINDINGS, ledger = LEDGER, estadoObj } = {}) {
@@ -129,4 +129,12 @@ test("estado ausente reprova", () => deveFalhar({ estadoObj: null }, /Arquivo au
 test("referência apagada reprova", () => {
   const c = preencherTemplate().replace(/- \[x\] Ref\. 73[^\n]*\n/, "");
   deveFalhar({ checklist: c }, /Ref\. 73 sem linha cobrada|abaixo do piso/);
+});
+test("item DP omitido reprova", () => {
+  const m = preencherMetodologiaWeb().replace(/- \[x\] DP-3[^\n]*\n/, "");
+  deveFalhar({ metodologia: m }, /item DP-3 omitido/);
+});
+test("item DP sem evidência reprova", () => {
+  const m = preencherMetodologiaWeb().replace(/(DP-1[^\n]*evidência: )[^\n]*/, "$1ok");
+  deveFalhar({ metodologia: m }, /item DP-1 sem evidência/);
 });

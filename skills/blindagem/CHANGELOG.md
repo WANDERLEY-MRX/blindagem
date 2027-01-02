@@ -1,5 +1,11 @@
 # CHANGELOG — blindagem
 
+## 6.8.1 (2027-01-02)
+
+- **Profundidade por classe na Fonte 14:** seis bibliotecas de conferência em síntese própria do método de *The Web Application Hacker's Handbook* (Stuttard e Pinto), aprofundando LC-05 e LC-06 na Ref. 83: doze padrões de falha de lógica, seis categorias de controle de acesso, taxonomia de token de sessão com análise de aleatoriedade, catálogo fonte-para-sink por plataforma, modelos de fuzzing autorizado e ordem de canonicalização. Referência pública de estrutura consultada: plugin do projeto BookForge que destila o mesmo livro; nenhum texto dele copiado, sem payload e sem hook.
+- **Anexo DP-1 a DP-6 cobrado:** `templates/checklist-metodologia-web.md` ganha o anexo de profundidade, um veredito e evidência por item, cobrado na linha F14-08 e validado por `validate-gate.cjs`; item DP omitido ou sem evidência reprova, com teste plantando a omissão.
+- Números preservados: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 7 alvos, checklist WH de 87 itens.
+
 ## 6.8.0 (2027-01-01)
 
 - **Metodologia web WH-1 a WH-13:** o procedimento do capítulo 21 de *The Web Application Hacker's Handbook* (Stuttard e Pinto, 2ª ed., 2011), já citado na Fonte 14 como LC-05 e LC-06, vira checklist operacional em `templates/checklist-metodologia-web.md`: 13 frentes, 87 itens, um veredito e evidência por item, síntese própria sem texto copiado e itens de atualização marcados [2027]. Ref. 83, seção B3, expandida com o procedimento; gate seção 15 com a linha F14-08 desdobrada cobrando o template preenchido quando há superfície web/API (sem superfície, N/A justificado) e Erickson em linha própria; BP-01 apontando o template como ordem de execução.
