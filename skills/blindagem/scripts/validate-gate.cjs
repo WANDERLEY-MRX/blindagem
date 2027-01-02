@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.8.1).
+ * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.9.0).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json,
  * coverage-ledger.json e estado-auditoria.json.
  *
  * O que ele prova (desde a v6.7.0, fechando a segurança seletiva):
- * - seções 0, 0.1 e 1–25 presentes, na ordem, com piso de linhas marcadas por
+ * - seções 0, 0.1 e 1–26 presentes, na ordem, com piso de linhas marcadas por
  *   seção igual ao template: apagar seção, fonte ou linha reprova;
- * - Fontes 1–15 nomeadas nas suas seções e Refs. 01–92 citadas em linha de
+ * - Fontes 1–16 nomeadas nas suas seções e Refs. 01–94 citadas em linha de
  *   checkbox marcada: referência sem linha cobrada reprova;
- * - marcadores (Item #1–9, F9–F15, PL, PA, RT, BP, AR, triagens 24–40) como
+ * - marcadores (Item #1–9, F9–F16, PL, PA, RT, BP, AR, triagens 24–40) como
  *   checkbox dentro da própria seção: citar em prosa não conta;
  * - cada linha com UM veredito escolhido (APLICADA ou N/A, nunca os dois),
  *   N/A com justificativa própria e `evidência:` preenchida com âncora;
  *   placeholder, evidência genérica ou repetida em bloco reprova;
  * - perfil, perímetro, sinais e veredito coerentes entre seção 0, gatilhos
- *   0.1, bloco da seção 19 e estado-auditoria.json (fontesPassadas 1–15,
+ *   0.1, bloco da seção 19 e estado-auditoria.json (fontesPassadas 1–16,
  *   pendências vazias, versão da skill);
  * - checklist de metodologia web (WH-1 a WH-13, 87 itens) cobrado quando
  *   a linha F14-08 é APLICADA: arquivo ausente, item WH omitido, sem
@@ -37,18 +37,18 @@
 const fs = require("fs");
 const path = require("path");
 
-const VERSAO_SKILL = "6.8.1";
+const VERSAO_SKILL = "6.9.0";
 const LIMITE =
   "Limite: este validador prova consistência e completude dos registros e reprova omissão silenciosa; " +
   "não prova que a caça foi bem feita, não substitui a validação adversarial e não prova que o projeto está seguro.";
 
-// Piso de linhas marcadas por seção, igual ao template v6.8.1.
+// Piso de linhas marcadas por seção, igual ao template v6.9.0.
 // scripts/check-skill.cjs confere o template contra este mapa.
 const MINIMOS_POR_SECAO = {
   "0.1": 8, "1": 32, "2": 12, "3": 5, "4": 9, "5": 14, "6": 10, "7": 8,
   "8": 2, "9": 10, "10": 11, "11": 7, "12": 4, "13": 31, "14": 9, "15": 12,
   "16": 19, "17": 17, "18": 9, "20": 5, "21": 11, "22": 11, "23": 9,
-  "24": 12, "25": 12,
+  "24": 12, "25": 12, "26": 19,
 };
 
 const SECOES = [
@@ -79,6 +79,7 @@ const SECOES = [
   ["23", /^##\s+23\.\s+Reteste\b/, "Reteste (seção 23)"],
   ["24", /^##\s+24\.\s+Prova contra Burp\b/, "Prova contra Burp (seção 24)"],
   ["25", /^##\s+25\.\s+Arquitetura\b/, "Arquitetura (seção 25)"],
+  ["26", /^##\s+26\.\s+Fonte 16\b/, "Fonte 16 — compliance determinístico (seção 26)"],
 ];
 
 function lerArquivo(pasta, nome, erros) {
@@ -206,7 +207,7 @@ function validarGate(pasta) {
     const posicoes = new Map();
     for (const [chave, regex, nome] of SECOES) {
       const idx = linhas.findIndex((l) => regex.test(l));
-      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.8).`);
+      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.9).`);
       else posicoes.set(chave, idx);
     }
     const ordem = SECOES.map(([c]) => c).filter((c) => posicoes.has(c));
@@ -332,7 +333,7 @@ function validarGate(pasta) {
     exigirMarcadores("12", faixa("F11", 4), "Fonte 11");
     exigirMarcadores("13", faixa("F12", 26), "Fonte 12");
     exigirMarcadores("14", faixa("F13", 8), "Fonte 13");
-    exigirMarcadores("15", faixa("F14", 10), "Fonte 14");
+    exigirMarcadores("15", faixa("F14", 11), "Fonte 14");
     exigirMarcadores("16", faixa("F15", 18), "Fonte 15");
     exigirMarcadores("17", Array.from({ length: 17 }, (_, i) => `Ref. ${24 + i}`), "Triagem");
     exigirMarcadores("21", faixa("PL", 10), "prova lógica");
@@ -340,6 +341,7 @@ function validarGate(pasta) {
     exigirMarcadores("23", faixa("RT", 8), "reteste");
     exigirMarcadores("24", faixa("BP", 12), "prova Burp");
     exigirMarcadores("25", faixa("AR", 12), "arquitetura");
+    exigirMarcadores("26", faixa("F16", 18), "Fonte 16");
     // Linhas de conteúdo das seções 20–25.
     const conteudo = [
       ["20", [["Ref. 66", /Ref\.\s*66\b/], ["Ref. 67", /Ref\.\s*67\b/], ["Ref. 68", /Ref\.\s*68\b/], ["Ref. 69", /Ref\.\s*69\b/],
@@ -355,6 +357,8 @@ function validarGate(pasta) {
         ["invariante", /invariante/i], ["payload original", /payload original/i]]],
       ["25", [["Ref. 92", /Ref\.\s*92\b/], ["Zero Trust", /Zero Trust/], ["SLSA", /SLSA/],
         ["restauração testada", /restauração testada/i], ["invariante", /invariante/i]]],
+      ["26", [["Refs. 93–94", /Refs\.\s*93[–-]94\b/], ["aplicabilidade", /aplicabilidade/i],
+        ["evidência", /evidência/i], ["nenhuma alegação de conformidade sem evidência", /nenhuma alegação de conformidade sem evidência/i]]],
     ];
     for (const [secao, itens] of conteudo) {
       const linhasSec = checkboxesDaSecao(secao);
@@ -365,9 +369,9 @@ function validarGate(pasta) {
       }
     }
 
-    // Refs. 01–92 citadas em linha marcada.
+    // Refs. 01–94 citadas em linha marcada.
     const linhasMarcadas = linhas.filter((l) => /^\s*-\s*\[[xX]\]/.test(l));
-    for (let ref = 1; ref <= 92; ref++) {
+    for (let ref = 1; ref <= 94; ref++) {
       const re = new RegExp(`Ref\\.\\s*0?${ref}\\b`);
       const cobertaPorFaixa = linhasMarcadas.some((l) => {
         for (const m of l.matchAll(/Refs\.\s*(\d+)\s*[–-]\s*(\d+)/g)) {
@@ -530,7 +534,7 @@ function validarGate(pasta) {
         const m = String(f).match(/(\d+)/);
         return m ? Number(m[1]) : NaN;
       }));
-      for (let fonte = 1; fonte <= 15; fonte++) {
+      for (let fonte = 1; fonte <= 16; fonte++) {
         if (!numeros.has(fonte)) erros.push(`estado-auditoria.json: fontesPassadas sem a Fonte ${fonte} — fonte omitida no estado.`);
       }
       if (Array.isArray(estado.pendencias) && estado.pendencias.length > 0) {
@@ -558,7 +562,7 @@ function validarGate(pasta) {
 const AJUDA = [
   "Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>",
   "A pasta deve conter checklist-uso-total.md (preenchido), findings.json, coverage-ledger.json e estado-auditoria.json; com superfície web/API, também checklist-metodologia-web.md preenchido (WH-1 a WH-13).",
-  "Exit 0 com PASS quando o gate de 25 seções está completo sem omissão silenciosa; exit 1 com FAIL e um motivo por linha.",
+  "Exit 0 com PASS quando o gate de 26 seções está completo sem omissão silenciosa; exit 1 com FAIL e um motivo por linha.",
   LIMITE,
 ].join("\n");
 

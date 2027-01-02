@@ -1,7 +1,7 @@
-# Checklist USO TOTAL — blindagem v6.8.1 (gate obrigatório, 25 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 e arquitetura avançada Ref. 92 na seção 25 desde a v6.4)
+# Checklist USO TOTAL — blindagem v6.9.0 (gate obrigatório, 26 seções; perfis desde a v3.2; Fonte 8 item por item desde a v4.1; prova, frescor e selo desde a v5.0; Fonte 9 domínio a domínio desde a v5.1; prova lógica Refs. 86–87 na seção 21 desde a v6.2; padrões públicos de agências Ref. 89 na seção 22 desde a v6.3; reteste Ref. 90 na seção 23 e prova Burp Ref. 91 na seção 24 e arquitetura avançada Ref. 92 na seção 25 desde a v6.4; compliance determinístico Fonte 16 Refs. 93–94 na seção 26 desde a v6.9)
 
 Copie este arquivo para a pasta da auditoria, preencha **todas** as linhas e anexe ao relatório. Na seção 19, apague o bloco do perfil que não é o seu.
-Regra anti-seletiva: cada linha termina com UM veredito escolhido (`APLICADA` ou `N/A`, apague o termo não escolhido) e `evidência:` preenchida com âncora conferível do projeto (arquivo:linha, comando e saída, fingerprint, busca negativa com onde procurou). N/A exige justificativa própria do perímetro mais a evidência da ausência; justificativa copiada do template não vale. Placeholder `____`, evidência repetida em bloco, linha apagada, seção apagada ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página. O sinal decide ordem e profundidade da leitura, nunca se a fonte entra: as 15 fontes e as Refs. 01–92 passam pelo gate em qualquer perfil.
+Regra anti-seletiva: cada linha termina com UM veredito escolhido (`APLICADA` ou `N/A`, apague o termo não escolhido) e `evidência:` preenchida com âncora conferível do projeto (arquivo:linha, comando e saída, fingerprint, busca negativa com onde procurou). N/A exige justificativa própria do perímetro mais a evidência da ausência; justificativa copiada do template não vale. Placeholder `____`, evidência repetida em bloco, linha apagada, seção apagada ou validador não rodado = **auditoria INCOMPLETA**, e o relatório deve dizer isso na primeira página. O sinal decide ordem e profundidade da leitura, nunca se a fonte entra: as 16 fontes e as Refs. 01–94 passam pelo gate em qualquer perfil.
 
 ## 0. Identificação
 - Projeto / repo / commit:
@@ -14,7 +14,7 @@ Regra anti-seletiva: cada linha termina com UM veredito escolhido (`APLICADA` ou
 - `node scripts/validate-retrieval.cjs` rodado antes da caça — saída:
 
 ## 0.1 Gatilhos de subida (obrigatório em perfil DIFF; em STANDARD/DEEP, marcar "já é STANDARD")
-A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–17 e 20–21 deste gate preenchidas **para ela** (fechamento nas seções 18–19, uma vez, sobre o perímetro declarado):
+A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIFF e a audita em profundidade STANDARD, com as seções 1–17 e 20–26 deste gate preenchidas **para ela** (fechamento nas seções 18–19, uma vez, sobre o perímetro declarado):
 - [ ] Autenticação / sessão — SIM / NÃO — evidência: ____
 - [ ] Pagamento — SIM / NÃO — evidência: ____
 - [ ] Dado pessoal / LGPD — SIM / NÃO — evidência: ____
@@ -130,7 +130,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] Originais seletivos em `references/seguranca-github-originais/` consultados; scripts/actions/agentes não executados — evidência: ____
 
 ## 8. Fonte 7 — catálogo de 818 skills (Ref. 58)
-- [ ] Ref. 58 `index.json` consultado para classe não coberta pelas demais refs (01–57, 59–92) — APLICADA / N/A: ____ — evidência: ____
+- [ ] Ref. 58 `index.json` consultado para classe não coberta pelas demais refs (01–57, 59–94) — APLICADA / N/A: ____ — evidência: ____
 - [ ] Nenhuma importação em bloco; nenhuma skill ofensiva/dual-use usada fora de pentest autorizado (Ref. 34) — evidência: ____
 
 ## 9. Fonte 8 — Top 9 da Snyk (Refs. 59–65; CADA item APLICADA ou N/A justificado, em qualquer perfil)
@@ -227,7 +227,7 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 - [ ] F14-06 Anderson, Security Engineering: incentivo e atrito do controle; falha segura e erro honesto no modelo (LC-01 e LC-02, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F14-07 Shostack, Threat Modeling: quatro perguntas registradas; fronteira de confiança nomeada e testada (LC-03 e LC-04, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F14-08 WAHH como procedimento autorizado: `checklist-metodologia-web.md` preenchido na pasta da auditoria (WH-1 a WH-13, 87 itens, mais anexo de profundidade DP-1 a DP-6, um veredito e evidência por item) ou não aplicável, justificado, sem superfície web/API (LC-05, LC-06, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
-- [ ] Erickson em conceito defensivo, parser e privilégio mínimo (LC-07, LC-08, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
+- [ ] F14-11 Erickson em conceito defensivo, parser e privilégio mínimo (LC-07, LC-08, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F14-09 Schneier, Applied Cryptography: cripto pública e biblioteca mantida; chave com ciclo de vida, dono e rotação (LC-09 e LC-10, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
 - [ ] F14-10 Google SRE: indicador e objetivo ligados ao usuário, orçamento de erro que muda decisão; postmortem sem culpado, com ação, dono e prazo (LC-11 e LC-12); IA adversarial de Sotiropoulos: inventário de modelo/dado/documento/ferramenta com procedência, instrução separada de dado com teste de injeção direta e indireta, menor privilégio por ferramenta com aprovação humana antes de ação irreversível, saída validada, log sem dado sensível e plano de resposta (LC-13 a LC-16, Ref. 83) — APLICADA / N/A: ____ — evidência: ____
 - [ ] Fonte 14 aplicada = evidência no alvo por linha aplicada; citar fonte ou livro sem testar não conta; conceito não é certificado e pesquisa pública é só defensiva — evidência: ____
@@ -287,21 +287,21 @@ A mudança toca alguma destas superfícies? Cada `SIM` tira a superfície do DIF
 
 ### 19-DIFF (perfil DIFF)
 - [ ] Primeira página do relatório traz a frase obrigatória: "Auditoria de mudança (perfil DIFF) — não é auditoria completa do projeto." — evidência: ____
-- [ ] As 15 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto, Fonte 14 linha a linha e Fonte 15 linha a linha) e a prova lógica da seção 21 (PL-01 a PL-10) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro — evidência: ____
-- [ ] Os 2 validadores rodados sobre os registros **da mudança** — saída colada no relatório: — evidência: ____
+- [ ] As 16 fontes foram passadas (incl. Fonte 8 item a item, Fonte 9 domínio a domínio, Fonte 10 grupo a grupo, Fonte 11 linha a linha, Fonte 12 linha a linha, Fonte 13 ponto a ponto, Fonte 14 linha a linha, Fonte 15 linha a linha e Fonte 16 linha a linha na seção 26) e a prova lógica da seção 21 (PL-01 a PL-10) sobre o perímetro declarado e sobre cada superfície de gatilho (0.1), com ledger e findings restritos a esse perímetro — evidência: ____
+- [ ] Os validadores rodados sobre os registros **da mudança** (`cloudflare-validate.cjs` ledger e findings, mais `validate-gate.cjs` sobre a pasta) — saída colada no relatório: — evidência: ____
 - [ ] Nenhum uso de "COMPLETA", "blindado", "seguro" ou nota/scorecard **do projeto** no relatório (scorecard, se houver, é só da mudança e diz isso) — evidência: ____
 - [ ] Superfícies fora do perímetro listadas como **não auditadas** no relatório — evidência: ____
 - **Veredito do gate (mudança):** MUDANÇA COMPLETA / MUDANÇA INCOMPLETA (motivo):
 
 ### 19-STANDARD / 19-DEEP (perfis STANDARD e DEEP)
-- [ ] Seções 1–25 deste gate preenchidas por completo para o projeto inteiro — evidência: ____
+- [ ] Seções 1–26 deste gate preenchidas por completo para o projeto inteiro — evidência: ____
 - [ ] (Só DEEP) Ondas de crítica registradas até uma onda passar limpa — nº de ondas: — evidência: ____
 - [ ] (Só DEEP) Verificação independente em duas etapas separadas registrada (etapa 1: vereditos; etapa 2: consistência relatório × registros) — quem fez cada etapa: — evidência: ____
 - **Veredito do gate (projeto):** COMPLETA / INCOMPLETA (motivo):
 
 ## 20. Prova, frescor e selo (v5.0.0 — obrigatória em qualquer perfil)
 - [ ] Ref. 66 cânone lido e aplicado às lentes escolhidas — APLICADA (obra/lente → decisão que mudou) ou N/A: registrar a justificativa ligada a evidência do perímetro — evidência: ____
-- [ ] Ref. 67 estado da arte 2026 conferido e `node scripts/freshness.cjs` rodado — saída resumida colada no relatório (nenhuma âncora `vencido` sem releitura da fonte primária registrada): — evidência: ____
+- [ ] Ref. 67 estado da arte 2026 conferido e `node scripts/freshness.cjs --fail-on-vencido` rodado — saída resumida colada no relatório (nenhuma âncora `vencido` sem releitura da fonte primária registrada): — evidência: ____
 - [ ] Ref. 68 prova e ciclo de vida: evidências nomeadas com SHA-256; `node scripts/validate-lifecycle.cjs <pasta-da-auditoria>` rodado quando houver `achados-lifecycle.json` — saída colada no relatório: — evidência: ____
 - [ ] Ref. 69 sandbox: execução do alvo só nas condições da receita (autorização escrita + sem rede externa + alvo somente leitura + não-root + limites + descarte) ou N/A: nenhum código do alvo executado; o que dependia de execução está como `needs_validation` — evidência: ____
 - [ ] Selo: se o relatório afirmar "selo/selado", `node scripts/validate-seal.cjs <pasta-da-auditoria>` PASS com saída colada no relatório; sem PASS, retirar a palavra — APLICADA (PASS colado) ou N/A: relatório não afirma selo/selado — evidência: ____
@@ -380,3 +380,25 @@ Alvo: controles e evidência acima da linha de base pública governamental e emp
 - [ ] AR-10 Lógica matemática: invariante por fluxo crítico declarado e exercitado com property-based ou fuzz, matrizes e contagens conferidas por script — APLICADA / N/A: ____ — evidência: ____
 - [ ] AR-11 Fonte pública de cada controle nomeada no relatório, sem alegação de endosso e sem comparação com sistema classificado ou desconhecido — APLICADA / N/A: ____ — evidência: ____
 - [ ] AR-12 Camada sem teste registrada como ausente ou needs_validation, nunca como implantada; controle novo só conta depois de exercitado e retestado — APLICADA / N/A: ____ — evidência: ____
+
+## 26. Fonte 16 — compliance determinístico, compliance-agent-skills (Refs. 93–94; CADA linha APLICADA ou N/A justificado, em qualquer perfil)
+Alvo: aplicabilidade regulatória por sinal real e evidência de compliance sem alegação sem prova. Framework dos EUA ou GDPR só entra com sinal (dado, mercado, contrato, setor); no Brasil, a LGPD (Ref. 18) manda. Prazo e requisito citados são segundo a fonte, com procedência, nunca texto de lei. Não é aconselhamento jurídico, não certifica conformidade e não substitui QSA, Privacy Officer, CPA ou auditor.
+- [ ] F16-01 Refs. 93–94 Aplicabilidade por sinal: mapa framework a framework (HIPAA/HITECH, PCI-DSS, SOC 2, ISO 27001, NIST CSF/AI RMF, CCPA/CPRA e estados, GDPR, FERPA, COPPA, FedRAMP, CMMC, SOX, GLBA/FFIEC) com sinal real ou exclusão por busca negativa registrada; uma skill primária por thread; LGPD manda no Brasil — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-02 Ciclo determinístico escopo aprovado → auditoria → evidência com hash → correção com dono e prazo → relatório, artefato verificável por etapa, correção fechada só com reteste — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-03 Anti-invenção de requisito: toda exigência com procedência (framework, controle ou artigo como a fonte resume, skill da Fonte 16); sem procedência vira needs_validation; checklist com rodapé de procedência e revisão SME registrada — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-04 Barreira de redação antes do modelo: PHI, cartão e identificador pessoal nunca crus ao provedor, fail-closed sem redação, mínimo necessário por finalidade, desanonimização só opt-in autorizado e logado, limite da redação medido em corpus representativo — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-05 HIPAA/HITECH: salvaguardas técnicas onde há ePHI, BAA assinado antes do piloto com subprocessadores revisados, mínimo necessário e direitos do paciente pelo canal próprio, violação avaliada e notificada no prazo segundo a fonte — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-06 PCI-DSS: scripts da página de pagamento inventariados com hash e justificativa, DOM renderizado conferido em cadência registrada, segmentação do CDE provada por teste, dado de cartão inventariado inclusive em log, criptografia e gestão de chaves documentadas com rotação evidenciada — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-07 SOC 2: escopo pelos critérios que o serviço promete, agente e MCP dentro da fronteira, evidência amostrada ao longo do período com exceção documentada, monitoramento contínuo com baseline, alerta com dono e desvio virando ticket — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-08 ISO 27001: escopo e registro de riscos escritos, declaração de aplicabilidade (SoA) controle a controle com justificativa de risco, agente e fornecedor dentro do escopo, auditoria interna e revisão da gestão em cadência registrada — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-09 NIST CSF 2.0 e AI RMF: perfil atual e alvo com roadmap e dono, governança não pulada, risco de modelo e agente avaliado com métrica e teste documentado, mapeamento entre frameworks com o que não cobre nomeado — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-10 Privacidade CCPA/CPRA, leis estaduais e GDPR: aplicabilidade por residência e papel, direitos do titular operáveis com registro DSAR e prazo acompanhado segundo a fonte, mapa de dados, aviso conferido no fluxo real, RoPA e DPIA onde o framework pede, violação no relógio certo de cada framework — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-11 FERPA e COPPA: registro educacional inventariado inclusive log de agente, fornecedor só com interesse educacional legítimo e contrato; menor de 13 anos com memo de aplicabilidade, aviso direto, consentimento parental verificável e retenção mínima com exclusão registrada — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-12 FedRAMP e CMMC: fronteira de autorização ou enclave desenhada, matriz de responsabilidade, POA&M vivo com progresso, avaliação requisito a requisito sem autoatestação inflada, incidente no prazo do contrato e do framework registrados separados — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-13 SOX e GLBA/FFIEC: controles gerais de TI e segregação de funções provados por relatório, mudança emergencial com aprovação retroativa, recertificação com atestação do dono; programa de segurança do cliente aprovado e revisado, responsável nomeado, MFA e supervisão de fornecedor sem delegar responsabilidade — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-14 Controles cruzados de identidade e log: inventário inclusive conta de serviço de agente e MCP, MFA e menor privilégio por ferramenta, desligamento no mesmo dia, certificação de acesso em cadência registrada; log íntegro centralizado com catálogo de eventos, revisão e retenção declaradas, sem prompt inteiro virando repositório de dado sensível — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-15 Incidente, violação e terceiro: plano com dono e linha do tempo reconstruível, forense preservada, relógio de notificação por framework e contrato nomeado; registro de risco por fornecedor com nível, revisão, certificação vigente, subprocessador e prazo contratual de aviso — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-16 Compliance como código e MCP: política codificada com matriz política-controle, scan em CI, falha crítica bloqueando merge e exceção com expiração que vira falha; MCP inventariado com ferramenta por papel, OAuth 2.1 com PKCE segundo a fonte, token curto, leitura como padrão e redação fail-closed — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-17 Pacote de evidência: artefato com hash SHA-256, procedência de coleta, manifesto ligando artefato a controle e pedido, cadeia de custódia, amostra por intervalo do período, retenção e descarte declarados, revisão SME registrada, nenhum dado sensível bruto circulando para provar compliance — APLICADA / N/A: ____ — evidência: ____
+- [ ] F16-18 Anti-padrões e veredito: desculpa nomeada refutada, nunca conforme ou certificado sem evidência e sem quem atesta, achado de compliance separado do de segurança com cruzamento só por fronteira e dano, limite jurídico e de certificação declarado no relatório — APLICADA / N/A: ____ — evidência: ____
+- [ ] Nenhum código, hook, bootstrap, template MCP ou plugin da Fonte 16 executado, instalado ou copiado; nenhuma alegação de conformidade sem evidência — evidência: ____

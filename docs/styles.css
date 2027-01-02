@@ -149,13 +149,10 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
 .sources-main-text span{color:var(--muted);font-size:17px;line-height:1.5;max-width:1050px}
 .source-arrow{font-size:26px;color:var(--accent-text);transition:transform .25s}
 .sources-main:hover .source-arrow{transform:translate(4px,-4px)}
-.sources-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.sources-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .source-cell{position:relative;display:flex;flex-direction:column;gap:8px;padding:30px 28px 34px;text-decoration:none;border-top:0;transition:background .25s}
-.source-cell:nth-child(-n+10){border-bottom:1px solid var(--border)}
-.source-cell:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px;padding:26px 28px}
-.source-cell:last-child .source-tile{margin-bottom:0}
-.source-cell:last-child span{max-width:640px}
-.source-cell:not(:nth-child(5n)){border-right:1px solid var(--border)}
+.source-cell:nth-child(-n+8){border-bottom:1px solid var(--border)}
+.source-cell:not(:nth-child(4n)){border-right:1px solid var(--border)}
 .source-cell:hover{background:var(--surface-hover)}
 .source-cell .source-tile{width:48px;height:48px;font-size:14px;margin-bottom:8px}
 .source-cell strong{font-size:19px;letter-spacing:-.02em}
@@ -354,7 +351,6 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
   .source-cell:not(:nth-child(5n)){border-right:0}
   .source-cell:not(:nth-child(3n)){border-right:1px solid var(--border)}
   .source-cell:nth-child(-n+9){border-bottom:1px solid var(--border)}
-  .source-cell:last-child{grid-column:span 2}
   .feature-card{grid-template-columns:1fr}
   .feature-visual{min-height:400px;order:-1}
   .feature-copy{padding:36px 34px 44px}
@@ -389,8 +385,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:700}
   .sources-grid{grid-template-columns:1fr 1fr}
   .source-cell:not(:nth-child(3n)){border-right:0}
   .source-cell:not(:nth-child(2n)){border-right:1px solid var(--border)}
-  .source-cell:nth-child(-n+8){border-bottom:1px solid var(--border)}
-  .source-cell:last-child{grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:8px}
+  .source-cell:nth-child(-n+10){border-bottom:1px solid var(--border)}
   .feature-visual{min-height:340px}
   .mini-window{width:92%}
   .ledger-row{grid-template-columns:104px 1fr 40px}

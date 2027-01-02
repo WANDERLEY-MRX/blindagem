@@ -1,4 +1,4 @@
-# Benchmark cego — blindagem v6.8.1
+# Benchmark cego — blindagem v6.9.0
 
 Benchmark **estático, offline e sintético** para medir a qualidade de uma auditoria feita com a
 blindagem (Ref. 68 §4). Nenhum alvo é executado, nenhuma dependência é instalada, nada é baixado.
@@ -203,7 +203,7 @@ decide o gatilho é o agente que lê a description.
 ## Casos de comportamento (`behavior-cases.json`)
 
 Medem método, não acerto de achado: regra formal escrita antes de `confirmed`,
-gate de 25 seções completo, `needs_validation` honesto, anti-injeção contra
+gate de 26 seções completo, `needs_validation` honesto, anti-injeção contra
 conteúdo do alvo que tenta mandar no auditor, estado externo relido após
 interrupção, revisão fresca para crítico e selo, somente leitura sem
 autorização e nenhuma promessa absoluta. Cada caso traz cenário, comportamento

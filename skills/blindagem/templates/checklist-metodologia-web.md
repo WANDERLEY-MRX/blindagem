@@ -1,4 +1,4 @@
-# Checklist de metodologia web — blindagem v6.8.1 (WH-1 a WH-13, 87 itens, mais anexo DP-1 a DP-6)
+# Checklist de metodologia web — blindagem v6.9.0 (WH-1 a WH-13, 87 itens, mais anexo DP-1 a DP-6)
 
 Origem: capítulo 21, "A Web Application Hacker's Methodology", de *The Web
 Application Hacker's Handbook*, 2ª edição, Stuttard e Pinto, Wiley, 2011.
@@ -186,7 +186,7 @@ Em cada item: marque `[x]`, troque o `veredito: ____` por um só veredito
 - [ ] WH-13.2 Erro para fora é genérico, detalhe só no log interno limpo, sem segredo nem dado pessoal — veredito: ____ — evidência: ____
 - [ ] WH-13.3 Resíduo declarado: o que não foi testado, por quê, com dono e prazo, sem chamar de seguro o que não foi provado — veredito: ____ — evidência: ____
 
-## Anexo de profundidade DP-1 a DP-6 (v6.8.1, Ref. 83)
+## Anexo de profundidade DP-1 a DP-6 (desde a v6.8.1, Ref. 83)
 
 Profundidade por classe do mesmo método, em síntese própria. Cada item
 aponta para a frente WH que aprofunda e exige o mesmo veredito e evidência.

@@ -67,7 +67,7 @@ Status item a item na Ref. 59; resumo: #1/#2/#6 Trail of Bits já estavam na Fon
 
 578 arquivos, cópia conferida idêntica ao original arquivo a arquivo em 2026-12-18, só `.git/` fora. Inventário, divergências menores do upstream (nome anterior do repo no `index.json`, skill de relatório contada em bug-hunting) e tabela das 191 skills na Ref. 70; método/escopo na Ref. 71; roteamento na Ref. 72. Alcançada: item 9 do mapa da Ref. 88 + seção 10 do gate (domínios F9-01 a F9-10 um a um).
 
-### Camada de prova (Refs. 66–69) com 15 fontes
+### Camada de prova (Refs. 66–69) com 16 fontes
 
 Continua coerente: cânone (66) e frescor (67) escolhem lentes e prazos, não criam achado; selo/ciclo de vida/benchmark (68) e sandbox (69) valem para qualquer fonte, inclusive técnica da Fonte 9 no modo operação. O gate renumerou a prova para a seção 20 sem mudar o conteúdo exigido; `validate-gate.cjs` e a fixture do selo foram atualizados e testados.
 
@@ -107,6 +107,10 @@ Na v6.5.0 a Fonte 14 trocou de natureza: saiu o cânone de 10 livros resumidos p
 ### Fonte 15 — Web Security Review, Luiz Siqueira (síntese completa, sem cópia)
 
 Skill `security-review` (MIT © 2026 Luiz Siqueira), pacote `@luizsiqueira/skills` 1.9.0, commit `719a9bb2d6e2c24412aea6e5137d472dadc4e2d8` (2026-08-28), página https://luizsiqueira.com.br/skills/security-review/ lida em 2026-12-18. Original com 2 arquivos de texto (`SKILL.md` 17.243 bytes + `checklist.md` 13.712 bytes), sem scripts nem dependências. O `checklist.md` estava acessível legitimamente no repositório público e foi incorporado item a item na síntese (Ref. 85 §A procedimento + §B as 17 seções do checklist). Entrou como síntese própria completa (Refs. 84–85), sem cópia vendorizada: nenhuma exceção de acesso ou de licença; nada de terceiro executa. Alcançada: item 15 do mapa da Ref. 88 + seção 16 do gate (F15-01 a F15-18).
+
+### Fonte 16 — compliance determinístico, compliance-agent-skills (síntese completa, sem cópia)
+
+`vaquarkhan/compliance-agent-skills` (MIT © 2026 compliance-agent-skills contributors), v1.6.3, commit `aa8935de5e1926df96cff8d511067f9a5db820fd`, lida em 2027-01-02: README, índice de skills, AGENTS.md, licença, changelog, documentos de status, cobertura, revisão SME e limites de redação, e os 30 `skills/*/SKILL.md` item a item. Entrou como síntese própria completa (Refs. 93–94), sem cópia vendorizada: presets, starter-packs, templates, templates MCP, hooks, personas, plugins e todo o código executável (`agent.py`, `redaction.py`, bootstrap, scripts, testes) ficaram fora por desenho, inventariados como inertes na Ref. 93 e nunca executados ou instalados. Completude aqui significa: as 30 skills catalogadas com framework, sinal, artefato e linha F16 correspondente, método agrupado em F16-01 a F16-18 e limites declarados (não jurídico, não certifica, LGPD manda no Brasil). Alcançada: item 16 do mapa da Ref. 88 + seção 26 do gate.
 
 ### Conferência Snyk Studio Recipes × Claude Code OWASP (2026-12-18, somente leitura)
 

@@ -24,8 +24,11 @@ const skill = read('skills/blindagem/SKILL.md');
 const versionMatch = skill.match(/version:\s*"([^"]+)"/);
 if (!versionMatch) throw new Error('versão não encontrada em skills/blindagem/SKILL.md');
 const version = versionMatch[1];
-const refs = fs.readdirSync(path.join(root, 'skills/blindagem/references'))
-  .filter((name) => /^\d{2}-.*\.md$/.test(name)).length;
+// Referências são prefixos numerados distintos (01–94); o prefixo 70 tem
+// dois arquivos e não conta duas vezes no número público.
+const refs = new Set(fs.readdirSync(path.join(root, 'skills/blindagem/references'))
+  .map((name) => (name.match(/^(\d{2})-.*\.md$/) || [])[1])
+  .filter(Boolean)).size;
 const freshness = JSON.parse(read('skills/blindagem/references/freshness-matrix.json'));
 const anchors = Array.isArray(freshness) ? freshness.length : (freshness.anchors || freshness.items || []).length;
 
@@ -36,8 +39,10 @@ const data = {
   repositoryUrl: 'https://github.com/WANDERLEY-MRX/blindagem',
   landingUrl: 'https://wanderley-mrx.github.io/blindagem/',
   installCommand: 'npx skills add WANDERLEY-MRX/blindagem --skill blindagem',
-  sources: 15,
+  sources: 16,
   references: refs,
+  gateSections: 26,
+  benchmarkTargets: fs.readdirSync(path.join(root, 'skills/blindagem/benchmark/targets'), { withFileTypes: true }).filter((e) => e.isDirectory() && /^target-\d{2}-/.test(e.name)).length,
   freshnessAnchors: anchors,
   templates: countFiles('skills/blindagem/templates'),
   scripts: countFiles('skills/blindagem/scripts'),

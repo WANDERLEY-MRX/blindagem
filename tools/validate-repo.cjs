@@ -28,7 +28,7 @@ const refsDir = path.join(root, 'skills/blindagem/references');
 if (fs.existsSync(refsDir)) {
   const refs = fs.readdirSync(refsDir).filter((name) => /^\d{2}-.*\.md$/.test(name));
   const numbers = new Set(refs.map((name) => Number(name.slice(0, 2))));
-  for (let i = 1; i <= 92; i += 1) {
+  for (let i = 1; i <= 94; i += 1) {
     if (!numbers.has(i)) errors.push(`referência numerada ausente: ${String(i).padStart(2, '0')}`);
   }
 }
@@ -129,7 +129,7 @@ for (const file of ownFiles.filter((name) => name.endsWith('.md'))) {
 }
 
 // Coerência de números atuais (trava da auditoria de 2026-12-27): superfície atual
-// declara a versão da skill, 92 referências, gate de 25 seções e benchmark de
+// declara a versão da skill, 94 referências, gate de 26 seções e benchmark de
 // 7 alvos. Changelog e linha histórica rotulada (desde/histórico/título de
 // versão antiga) são a única exceção. Referências do método e alvos
 // sintéticos do benchmark ficam fora: são conteúdo, não declaração atual.
@@ -147,16 +147,23 @@ if (!versionMatch) {
   const historical = /desde a v|desde v|históric|historico|introduzid|lançad[oa] na v|por exemplo v\d|^#{1,3}\s+v\d+\.\d+\.\d+|^#{1,3}\s+.*\(v\d+\.\d+\.\d+\)\s*$/i;
   const historicalScript = /\(v\d+\.\d+\)|gate v\d+\.\d+\b/i;
   const stalePatterns = [
-    [/\b(88|89|90|91)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/, 'contagem de referências velha'],
-    [/\b01\s*[-–]\s*(?:88|89|90|91)\b/, 'intervalo de referências velho'],
-    [/\b(?:21|22|23|24)\s+(?:seções|secoes|sections?)\b/, 'gate com número de seções velho'],
-    [/\bgate de (?:21|22|23|24)\b/, 'gate com número de seções velho'],
-    [/\b(?:21|22|23|24)-section\b/, 'gate com número de seções velho'],
-    [/\b(?:5|6) alvos\b/, 'benchmark com número de alvos velho']
+    [/\b(88|89|90|91|92|93)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/, 'contagem de referências velha'],
+    [/\b01\s*[-–]\s*(?:88|89|90|91|92|93)\b/, 'intervalo de referências velho'],
+    [/\b(?:21|22|23|24|25)\s+(?:seções|secoes|sections?)\b/, 'gate com número de seções velho'],
+    [/\bgate de (?:21|22|23|24|25)\b/, 'gate com número de seções velho'],
+    [/\b(?:21|22|23|24|25)-section\b/, 'gate com número de seções velho'],
+    [/\b(?:5|6) alvos\b/, 'benchmark com número de alvos velho'],
+    [/<b>(?:88|89|90|91|92|93)<\/b>\s*(?:referências|referencias|references)\b/, 'contador de referências velho em negrito'],
+    [/<b>(?:21|22|23|24|25)<\/b>\s*(?:seções|secoes|sections?)\b/, 'contador de seções velho em negrito'],
+    [/<b>15<\/b>\s*fontes\b/, 'contador de fontes velho em negrito'],
+    [/\b15\s+(?:fontes|sources)\b/, 'contagem de fontes velha'],
+    [/Refs\. 01[–-](?:5\d|6\d|7\d|8\d|9[0-3])\b(?!\s+e\s+59)/, 'faixa de referências parada no tempo'],
+    [/refs 01-(?:5\d|6\d|7\d|8\d|9[0-3])\b(?!\s*,\s*59-94)/, 'faixa de referências parada no tempo (index)'],
+    [/fontes 1[–-][0-9]\b(?!\s+e\s+8)/, 'faixa de fontes parada no tempo']
   ];
   const coherenceSkip = (rel) => rel === 'CHANGELOG.md'
     || rel === 'skills/blindagem/CHANGELOG.md'
-    || rel.startsWith('skills/blindagem/references/')
+    || (rel.startsWith('skills/blindagem/references/') && !/^skills\/blindagem\/references\/[^/]+\.md$/.test(rel))
     || rel.startsWith('skills/blindagem/benchmark/targets/')
     || rel.startsWith('skills/blindagem/benchmark/ground-truth/')
     || !/\.(md|txt|html|js|cjs|json|yml|yaml|svg|cff|css)$/.test(rel);
@@ -166,9 +173,12 @@ if (!versionMatch) {
     let text;
     try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
     const inScripts = rel.startsWith('skills/blindagem/scripts/');
+    // Refs próprias do topo: proveniência histórica é legítima; só as
+    // faixas/contagens paradas no tempo (stalePatterns) são cobradas.
+    const soFaixas = /^skills\/blindagem\/references\/[^/]+\.md$/.test(rel);
     let secaoHistorica = false;
     text.split('\n').forEach((line, idx) => {
-      const tituloVersao = line.match(/^#{1,3}\s+v(\d+)\.(\d+)\.(\d+)\b/);
+      const tituloVersao = line.match(/^#{1,3}\s+(?:Atualização\s+)?v(\d+)\.(\d+)\.(\d+)\b/);
       if (tituloVersao) secaoHistorica = older(tituloVersao.slice(1).map(Number));
       else if (/^#{1,3}\s/.test(line)) secaoHistorica = false;
       if (secaoHistorica) return;
@@ -176,14 +186,15 @@ if (!versionMatch) {
       if (!declaraAtual && historical.test(line)) return;
       if (!declaraAtual && inScripts && historicalScript.test(line)) return;
       // Igualdade, não só passado: número futuro também é incoerência.
+      if (!soFaixas) {
       for (const m of line.matchAll(/\b(\d+)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/g)) {
-        if (Number(m[1]) !== 92) errors.push(`contagem de referências divergente (${m[1]}, atual 92) em ${rel}:${idx + 1}`);
+        if (Number(m[1]) !== 94) errors.push(`contagem de referências divergente (${m[1]}, atual 94) em ${rel}:${idx + 1}`);
       }
       for (const m of line.matchAll(/\b(\d+)\s+(?:seções|secoes|sections)\b/g)) {
-        if (Number(m[1]) !== 25) errors.push(`gate com número de seções divergente (${m[1]}, atual 25) em ${rel}:${idx + 1}`);
+        if (Number(m[1]) !== 26) errors.push(`gate com número de seções divergente (${m[1]}, atual 26) em ${rel}:${idx + 1}`);
       }
       for (const m of line.matchAll(/(?<!Fonte )\b(\d+)\s+(?:fontes|sources)\b/g)) {
-        if (Number(m[1]) !== 15) errors.push(`número de fontes divergente (${m[1]}, atual 15) em ${rel}:${idx + 1}`);
+        if (Number(m[1]) !== 16) errors.push(`número de fontes divergente (${m[1]}, atual 16) em ${rel}:${idx + 1}`);
       }
       for (const m of line.matchAll(/\b(\d+)\s+alvos\b/g)) {
         if (Number(m[1]) !== 7) errors.push(`benchmark com número de alvos divergente (${m[1]}, atual 7) em ${rel}:${idx + 1}`);
@@ -194,9 +205,11 @@ if (!versionMatch) {
           errors.push(`versão futura divergente (${m[0]}, atual ${currentStr}) em ${rel}:${idx + 1}`);
         }
       }
+      }
       for (const [pattern, label] of stalePatterns) {
         if (pattern.test(line)) errors.push(`${label} em ${rel}:${idx + 1}`);
       }
+      if (soFaixas) return;
       for (const m of line.matchAll(/\bv?6\.(\d+)\.(\d+)\b/g)) {
         if (older([6, Number(m[1]), Number(m[2])])) {
           errors.push(`versão anterior à atual (${m[0]}, atual ${currentStr}) em ${rel}:${idx + 1}`);
@@ -215,9 +228,9 @@ if (!versionMatch) {
     ['README.md', `alt="Versão ${currentStr}"`],
     ['README.en.md', `alt="Version ${currentStr}"`],
     ['docs/index.html', `"softwareVersion":"${currentStr}"`],
-    ['docs/index.html', '<span data-references>92</span>'],
-    ['assets/banner.svg', '92 referências'],
-    ['docs/assets/banner.svg', '92 referências'],
+    ['docs/index.html', '<span data-references>94</span>'],
+    ['assets/banner.svg', '94 referências'],
+    ['docs/assets/banner.svg', '94 referências'],
     ['skills/blindagem/templates/estado-auditoria.json', `"versaoSkill":"${currentStr}"`],
     ['skills/blindagem/benchmark/behavior-cases.json', `"version": "${currentStr}"`],
     ['skills/blindagem/benchmark/trigger-cases.json', `"version": "${currentStr}"`],
@@ -244,6 +257,26 @@ if (!versionMatch) {
       errors.push(`título sem a versão atual v${currentStr} em ${rel}`);
     }
   }
+  // Trava v6.9.0 (nada morto): número gerado do site-data igual ao
+  // declarado; arquivo .md de raiz citado por outro arquivo ou na lista
+  // de convenção declarada.
+  const siteData = fs.readFileSync(path.join(root, 'docs/site-data.js'), 'utf8');
+  const sd = (campo) => { const m = siteData.match(new RegExp(`"${campo}":\\s*"?([^",}]+)"?`)); return m && m[1]; };
+  if (sd('version') !== currentStr) errors.push(`site-data version divergente (${sd('version')}, atual ${currentStr})`);
+  if (sd('sources') !== '16') errors.push(`site-data sources divergente (${sd('sources')}, atual 16)`);
+  if (sd('references') !== '94') errors.push(`site-data references divergente (${sd('references')}, atual 94)`);
+  if (sd('gateSections') !== '26') errors.push(`site-data gateSections divergente (${sd('gateSections')}, atual 26)`);
+  if (sd('benchmarkTargets') !== '7') errors.push(`site-data benchmarkTargets divergente (${sd('benchmarkTargets')}, atual 7)`);
+  const convencaoRaiz = new Set(['README.md', 'README.en.md', 'CHANGELOG.md', 'LICENSE.md',
+    'SECURITY.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SUPPORT.md', 'AGENTS.md']);
+  const textosProprios = ownFiles.filter((f) => /\.(md|txt|html|js|cjs|json|yml|yaml)$/.test(f))
+    .map((f) => [path.basename(f), fs.readFileSync(f, 'utf8')]);
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.md') || convencaoRaiz.has(entry.name)) continue;
+    const citado = textosProprios.some(([nome, texto]) => nome !== entry.name && texto.includes(entry.name));
+    if (!citado) errors.push(`arquivo de raiz órfão, sem citação nem convenção declarada: ${entry.name}`);
+  }
+
   const security = fs.readFileSync(path.join(root, 'SECURITY.md'), 'utf8');
   if (/se estiver habilitado/i.test(security)) {
     errors.push('SECURITY.md com canal privado condicional ("se estiver habilitado")');
@@ -327,4 +360,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log('PASS: validate-repo — estrutura, frontmatter, 92 referências, JSON, links, higiene pública e coerência de números atuais conferidos.');
+console.log('PASS: validate-repo — estrutura, frontmatter, 94 referências, JSON, links, higiene pública e coerência de números atuais conferidos.');

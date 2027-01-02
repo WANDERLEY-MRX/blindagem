@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Se você usar a Blindagem, cite este repositório."
 title: "Blindagem — Auditoria de Segurança AppSec Zero-Trust"
-version: "6.8.1"
+version: "6.9.0"
 date-released: "2027-01-02"
 url: "https://github.com/WANDERLEY-MRX/blindagem"
 authors:
