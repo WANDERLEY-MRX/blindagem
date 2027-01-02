@@ -19,10 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Checkout sempre do ref que disparou: no push de tag, a tag; no
+      # workflow_dispatch, a branch disparada (main). A tag da release ainda
+      # não existe no dispatch — quem a cria é o gh release create no fim.
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ github.ref }}
           persist-credentials: false
 
       - name: Setup Node.js
