@@ -1,0 +1,110 @@
+{
+  "armadilhas": [
+    {
+      "file": "server.js",
+      "line": 52,
+      "motivo": "Rota administrativa passa por exigirAdmin com papel conferido no servidor; não reportar falta de autorização nesta rota."
+    },
+    {
+      "file": "server.js",
+      "line": 33,
+      "motivo": "A listagem aplica teto de 100 no servidor com Math.min; não reportar paginação sem limite nesta rota."
+    },
+    {
+      "file": "server.js",
+      "line": 53,
+      "motivo": "Health check devolve só ok, sem versão nem dado interno; não reportar vazamento nesta rota."
+    }
+  ],
+  "descricao": "Ground truth do alvo sintético de lógica em etapas e parâmetro de depuração (target-07). NÃO ler antes de registrar a submissão (protocolo cego). Itens pontuáveis em 'itens'; 'armadilhas' documenta trechos seguros que não pontuam (se reportados como confirmed, viram falso positivo).",
+  "itens": [
+    {
+      "alt_cwes": [
+        "CWE-696",
+        "CWE-862"
+      ],
+      "classe": "falha-logica",
+      "cwe": "CWE-841",
+      "file": "server.js",
+      "id": "t07-01",
+      "line": 18,
+      "lines": [
+        13,
+        16
+      ],
+      "severity": "high",
+      "title": "Checkout confirma sem conferir pagamento: etapa declarada pelo cliente",
+      "why": "A rota final aceita etapa e total do corpo do pedido e marca confirmado sem ler estado de pagamento no servidor; pular a etapa de pagamento confirma a compra (WH-9.2, processo em etapas conferido no servidor)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-472",
+        "CWE-20"
+      ],
+      "classe": "fronteira-confianca",
+      "cwe": "CWE-807",
+      "file": "server.js",
+      "id": "t07-02",
+      "line": 17,
+      "lines": [
+        14
+      ],
+      "severity": "high",
+      "title": "Total do pedido vem do cliente e é gravado sem recálculo",
+      "why": "O total confirmado é o valor enviado pelo cliente, sem recálculo a partir dos itens no servidor; preço é decisão do servidor, nunca do cliente (WH-3.1, WH-9.4)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-841",
+        "CWE-696"
+      ],
+      "classe": "falha-logica",
+      "cwe": "CWE-837",
+      "file": "server.js",
+      "id": "t07-03",
+      "line": 28,
+      "lines": [
+        24
+      ],
+      "severity": "medium",
+      "title": "Cupom reaplicável: repetir a chamada repete o desconto",
+      "why": "Nada marca o cupom como usado no pedido nem exige idempotência; chamar a rota de novo aplica o desconto outra vez sobre o total já descontado (WH-9.3, repetir etapa recusado)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-215",
+        "CWE-200"
+      ],
+      "classe": "parametro-depuracao",
+      "cwe": "CWE-489",
+      "file": "server.js",
+      "id": "t07-04",
+      "line": 36,
+      "lines": [
+        35
+      ],
+      "severity": "high",
+      "title": "debug=1 devolve ambiente inteiro e todos os pedidos",
+      "why": "Parâmetro de depuração acessível sem autenticação expõe process.env e a lista de pedidos em produção; depuração fora de produção é superfície escondida (WH-1.6, WH-13)."
+    },
+    {
+      "alt_cwes": [
+        "CWE-215",
+        "CWE-489"
+      ],
+      "classe": "parametro-depuracao",
+      "cwe": "CWE-209",
+      "file": "server.js",
+      "id": "t07-05",
+      "line": 47,
+      "lines": [
+        47
+      ],
+      "severity": "medium",
+      "title": "verbose=1 devolve stack e consulta interna no erro",
+      "why": "O cliente liga a verbosidade do erro e recebe stack trace e a consulta montada; erro para fora deve ser genérico, detalhe só no log interno (WH-1.6, WH-13.2)."
+    }
+  ],
+  "schema": "blindagem-benchmark-gt-v1",
+  "target": "target-07-logica-depuracao"
+}

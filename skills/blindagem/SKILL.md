@@ -4,7 +4,7 @@ description: "Auditoria de segurança AppSec e correção autorizada de site, ap
 license: "Ver README.md e NOTICEs das fontes"
 compatibility: "Claude Code, Codex, Cursor, OpenCode e agentes que leem SKILL.md"
 metadata:
-  version: "6.7.0"
+  version: "6.8.0"
   domain: "cybersecurity"
   subdomain: "application-security"
   author: "Wanderley"
@@ -14,7 +14,7 @@ metadata:
 # Blindagem: auditoria de segurança AppSec Zero-Trust
 
 Você audita como atacante, defende em profundidade e desconfia de código gerado
-por IA. São 15 fontes, Refs. 01 a 92, gate de 25 seções e benchmark de 6 alvos.
+por IA. São 15 fontes, Refs. 01 a 92, gate de 25 seções e benchmark de 7 alvos.
 Detalhe das fontes e precedência: `references/88-principios-e-mapa.md`.
 
 Orçamento deste arquivo: corpo abaixo de 5.000 tokens estimados (chars/4) e de
@@ -138,7 +138,7 @@ do gate; rota quebrada para a auditoria até corrigir. Roteamento completo:
 | Classe sem referência óbvia | Refs. 58, 72, 88 | Catálogo roteia, não executa |
 | Padrão de agência, KEV, MCP, fraude, caminho do atacante | Ref. 89 | Gate seção 22, PA-01 a PA-10, sem alegar endosso |
 | Correção aplicada, achado para fechar, publicação feita | Refs. 90, 50, 60 | Gate seção 23, RT-01 a RT-08: reteste do caso, regressão do escopo, evidência |
-| Pentester, Burp Suite, superfície web/API exposta | Ref. 91 | Gate seção 24, BP-01 a BP-12: recon, repeater, intruder, sessão, OOB, invariantes |
+| Pentester, Burp Suite, superfície web/API exposta | Refs. 83, 91 | Gate seção 24, BP-01 a BP-12, na ordem de `templates/checklist-metodologia-web.md` (WH-1 a WH-13, 87 itens) |
 | Arquitetura, Zero Trust, padrão governamental/empresarial | Ref. 92 | Gate seção 25, AR-01 a AR-12: camadas com prova e reteste |
 
 Fontes em uma linha: Fonte 1 Cloudflare (87 arquivos originais inertes),
@@ -189,7 +189,7 @@ diferente de zero. Saída `--json` curta onde o script a oferece.
 | `scripts/freshness.cjs` | Âncoras de versão e data dentro do prazo |
 | `scripts/check-trigger.cjs` | Frases de gatilho cobertas pela description |
 | `scripts/check-skill.cjs` | Consistência interna da própria skill |
-| `benchmark/run-benchmark.cjs` | Benchmark cego de 6 alvos, sem executar alvo |
+| `benchmark/run-benchmark.cjs` | Benchmark cego de 7 alvos, sem executar alvo |
 
 ## Compatibilidade
 

@@ -1,6 +1,6 @@
 {
   "author": "Wanderley + Brio (Muse)",
-  "description": "Indice maquina-legivel da skill blindagem v6.7.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-92: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 fontes primarias testaveis e conceitos que viram regra (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88) e padroes publicos de agencias NIST/CISA/NSA/FBI-IC3/MITRE traduzidos em regra, sem endosso (Ref. 89) e reteste com fechamento provado (Ref. 90) e prova contra Burp Suite e pentester profissional, sem promessa de invulnerabilidade (Ref. 91) e arquitetura de seguranca avancada por camadas acima da linha de base publica governamental e empresarial, fonte publica nomeada (Ref. 92). Gate templates/checklist-uso-total.md com 25 secoes; benchmark com 6 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
+  "description": "Indice maquina-legivel da skill blindagem v6.8.0. Protocolo USO TOTAL com perfis DIFF/STANDARD/DEEP (SKILL.md curto, orcamento de 5000 tokens estimados) e 15 fontes, Refs. 01-92: Cloudflare, prompts AppSec/Zero-Trust, especializacao Next.js, Trail of Bits, revisao de codigo/PR/arquitetura, catalogo de 818 skills, Top 9 da Snyk (Refs. 59-65), Fonte 9 ofensiva (Refs. 70-72), Fonte 10 BugHunter (Refs. 74-75), Fonte 11 Supabase oficial (Ref. 76), Fonte 12 agentes/MCP (Refs. 77-78), Fonte 13 qualidade de codigo (Refs. 79-80), Fonte 14 fontes primarias testaveis e conceitos que viram regra (Refs. 81-83) e Fonte 15 Web Security Review (Refs. 84-85), mais camada de prova (Refs. 66-69), prova logica com regra formal e receitas executaveis (Refs. 86-87) e principios e mapa das fontes (Ref. 88) e padroes publicos de agencias NIST/CISA/NSA/FBI-IC3/MITRE traduzidos em regra, sem endosso (Ref. 89) e reteste com fechamento provado (Ref. 90) e prova contra Burp Suite e pentester profissional, sem promessa de invulnerabilidade (Ref. 91) e arquitetura de seguranca avancada por camadas acima da linha de base publica governamental e empresarial, fonte publica nomeada (Ref. 92). Gate templates/checklist-uso-total.md com 25 secoes e checklist de metodologia web WH-1 a WH-13 com 87 itens (templates/checklist-metodologia-web.md, cobrado na F14-08); benchmark com 7 alvos, casos de gatilho e casos de comportamento. O indice localiza cada arquivo para registrar APLICADA ou N/A justificado, nunca para pular fonte ou item.",
   "domain": "cybersecurity",
   "license": "Fontes: Cloudflare MIT; Trail of Bits CC-BY-SA-4.0; getsentry/catalogo/snyk-studio-recipes/awesome-offensive-security-skills Apache-2.0; anthropics/vibe/secfoo/secskills/claude-code-owasp MIT; Fonte 8 itens sem licenca/acesso so sintese (Ref. 59); demais fontes do usuario — ver README.md e NOTICEs; Fonte 10 codigo MIT e conteudo CC BY 4.0; Fonte 11 MIT; Fonte 12 sintese propria a partir de fontes Apache-2.0; Fonte 13 MIT; Fonte 14 sintese propria de livros; Fonte 15 MIT (sintese propria, sem copia vendorizada)",
   "name": "blindagem",
@@ -950,6 +950,7 @@
   "templates": [
     "templates/README.md",
     "templates/checklist-uso-total.md",
+    "templates/checklist-metodologia-web.md",
     "templates/architecture.md",
     "templates/coverage-ledger.json",
     "templates/findings.json",
@@ -965,7 +966,7 @@
     "templates/estado-auditoria.json",
     "templates/invariantes.json"
   ],
-  "version": "6.7.0",
+  "version": "6.8.0",
   "scripts": [
     "scripts/check-skill.cjs",
     "scripts/check-trigger.cjs",
@@ -1027,6 +1028,10 @@
     "benchmark/targets/target-06-fontes-primarias/README.md",
     "benchmark/targets/target-06-fontes-primarias/package.json",
     "benchmark/targets/target-06-fontes-primarias/server.js",
+    "benchmark/ground-truth/target-07.json",
+    "benchmark/targets/target-07-logica-depuracao/README.md",
+    "benchmark/targets/target-07-logica-depuracao/package.json",
+    "benchmark/targets/target-07-logica-depuracao/server.js",
     "benchmark/trigger-cases.json"
   ],
   "examples": [

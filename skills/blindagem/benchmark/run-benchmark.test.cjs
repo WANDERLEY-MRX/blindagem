@@ -278,7 +278,7 @@ test("entradas inválidas: verdict, campos obrigatórios, tolerância e threshol
   assert.ok(av.erros.some((e) => e.includes("não é objeto")));
 });
 
-test("ground truths reais dos 6 alvos carregam; alvo inválido/inexistente falha", () => {
+test("ground truths reais dos 7 alvos carregam; alvo inválido/inexistente falha", () => {
   const esperado = [
     ["target-01-express-auth", 12, 5],
     ["target-02-fastapi-notes", 13, 6],
@@ -286,6 +286,7 @@ test("ground truths reais dos 6 alvos carregam; alvo inválido/inexistente falha
     ["target-04-autorizacao-heranca", 5, 5],
     ["target-05-corrida-limite", 6, 4],
     ["target-06-fontes-primarias", 5, 1],
+    ["target-07-logica-depuracao", 5, 3],
   ];
   for (const [nome, itens, armadilhas] of esperado) {
     const r = carregarGroundTruth(nome);
@@ -300,7 +301,7 @@ test("ground truths reais dos 6 alvos carregam; alvo inválido/inexistente falha
   }
 });
 
-test("CLI: submissão perfeita derivada do GT nos 6 alvos → 100% e exit 0", () => {
+test("CLI: submissão perfeita derivada do GT nos 7 alvos → 100% e exit 0", () => {
   const pasta = pastaTemp();
   for (const nome of [
     "target-01-express-auth",
@@ -309,6 +310,7 @@ test("CLI: submissão perfeita derivada do GT nos 6 alvos → 100% e exit 0", ()
     "target-04-autorizacao-heranca",
     "target-05-corrida-limite",
     "target-06-fontes-primarias",
+    "target-07-logica-depuracao",
   ]) {
     const { gt } = gtReal(nome);
     const sub = submissaoPerfeita(gt);

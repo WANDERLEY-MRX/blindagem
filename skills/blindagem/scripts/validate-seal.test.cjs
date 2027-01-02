@@ -21,7 +21,7 @@ const {
   validarSelo,
 } = require("./validate-seal.cjs");
 
-const { preencherTemplate } = require("./preenche-gate-fixture.cjs");
+const { preencherTemplate, preencherMetodologiaWeb } = require("./preenche-gate-fixture.cjs");
 const CHECKLIST = preencherTemplate("STANDARD");
 
 const FINDINGS_BASE = [
@@ -86,12 +86,13 @@ function criarPasta(opcoes = {}) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "blindagem-selo-"));
   const conteudo = {
     "checklist-uso-total.md": opcoes.checklist !== undefined ? opcoes.checklist : CHECKLIST,
+    "checklist-metodologia-web.md": opcoes.metodologia !== undefined ? opcoes.metodologia : preencherMetodologiaWeb(),
     "findings.json": opcoes.findings !== undefined ? opcoes.findings : FINDINGS_BASE,
     "coverage-ledger.json": opcoes.ledger !== undefined ? opcoes.ledger : LEDGER_BASE,
     "achados-lifecycle.json": opcoes.lifecycle !== undefined ? opcoes.lifecycle : LIFECYCLE_BASE,
     "relatorio.md": opcoes.relatorio !== undefined ? opcoes.relatorio : RELATORIO_BASE,
     "estado-auditoria.json": opcoes.estado !== undefined ? opcoes.estado : {
-      perfil: "STANDARD", versaoSkill: "6.7.0",
+      perfil: "STANDARD", versaoSkill: "6.8.0",
       fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [],
       escopo: { perimetro: "projeto fixture inteiro commit abc1234" },
     },
@@ -189,7 +190,7 @@ test("perfil DIFF exige a frase obrigatória; com a frase → PASS", () => {
 
   const comFrase = criarPasta({
     checklist: preencherTemplate("DIFF"),
-    estado: { perfil: "DIFF", versaoSkill: "6.7.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [], escopo: { perimetro: "mudanca fixture commit abc1234" } },
+    estado: { perfil: "DIFF", versaoSkill: "6.8.0", fontesPassadas: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], pendencias: [], escopo: { perimetro: "mudanca fixture commit abc1234" } },
     relatorio: `${RELATORIO_BASE.replaceAll("STANDARD", "DIFF")}\n${FRASE_DIFF}\n`,
     selo: ({ seloPadrao }) => {
       seloPadrao.auditoria.perfil = "DIFF";

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.7.0).
+ * validate-gate.cjs — Validador do gate USO TOTAL anti-seletivo (blindagem, v6.8.0).
  *
  * Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>
  * A pasta deve conter: checklist-uso-total.md (preenchido), findings.json,
@@ -20,6 +20,9 @@
  * - perfil, perímetro, sinais e veredito coerentes entre seção 0, gatilhos
  *   0.1, bloco da seção 19 e estado-auditoria.json (fontesPassadas 1–15,
  *   pendências vazias, versão da skill);
+ * - checklist de metodologia web (WH-1 a WH-13, 87 itens) cobrado quando
+ *   a linha F14-08 é APLICADA: arquivo ausente, item WH omitido, sem
+ *   veredito ou sem evidência reprova igual ao resto do gate;
  * - findings com veredito do enum e substância mínima por veredito; ledger
  *   não vazio, sem unidade planejada/em andamento/adiada, e amarrado aos
  *   findings nos dois sentidos (confirmed e needs_validation com unidade).
@@ -34,16 +37,16 @@
 const fs = require("fs");
 const path = require("path");
 
-const VERSAO_SKILL = "6.7.0";
+const VERSAO_SKILL = "6.8.0";
 const LIMITE =
   "Limite: este validador prova consistência e completude dos registros e reprova omissão silenciosa; " +
   "não prova que a caça foi bem feita, não substitui a validação adversarial e não prova que o projeto está seguro.";
 
-// Piso de linhas marcadas por seção, igual ao template v6.7.0.
+// Piso de linhas marcadas por seção, igual ao template v6.8.0.
 // scripts/check-skill.cjs confere o template contra este mapa.
 const MINIMOS_POR_SECAO = {
   "0.1": 8, "1": 32, "2": 12, "3": 5, "4": 9, "5": 14, "6": 10, "7": 8,
-  "8": 2, "9": 10, "10": 11, "11": 7, "12": 4, "13": 31, "14": 9, "15": 11,
+  "8": 2, "9": 10, "10": 11, "11": 7, "12": 4, "13": 31, "14": 9, "15": 12,
   "16": 19, "17": 17, "18": 9, "20": 5, "21": 11, "22": 11, "23": 9,
   "24": 12, "25": 12,
 };
@@ -117,6 +120,76 @@ function textoUtil(s) {
   return typeof s === "string" && s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]/g, "").length >= 10;
 }
 
+// Itens do checklist de metodologia web (templates/checklist-metodologia-web.md),
+// procedimento WH-1 a WH-13 da Ref. 83 (LC-05/LC-06). scripts/check-skill.cjs
+// confere o template contra esta lista.
+const WH_ITENS = ["WH-1.1", "WH-1.2", "WH-1.3", "WH-1.4", "WH-1.5", "WH-1.6", "WH-1.7", "WH-2.1", "WH-2.2", "WH-2.3", "WH-2.4", "WH-3.1", "WH-3.2", "WH-3.3", "WH-3.4", "WH-4.1", "WH-4.2", "WH-4.3", "WH-4.4", "WH-4.5", "WH-4.6", "WH-4.7", "WH-4.8", "WH-4.9", "WH-4.10", "WH-4.11", "WH-4.12", "WH-4.13", "WH-4.14", "WH-4.15", "WH-5.1", "WH-5.2", "WH-5.3", "WH-5.4", "WH-5.5", "WH-5.6", "WH-5.7", "WH-5.8", "WH-5.9", "WH-5.10", "WH-5.11", "WH-6.1", "WH-6.2", "WH-6.3", "WH-6.4", "WH-6.5", "WH-7.1", "WH-7.2", "WH-7.3", "WH-7.4", "WH-7.5", "WH-7.6", "WH-7.7", "WH-7.8", "WH-8.1", "WH-8.2", "WH-8.3", "WH-8.4", "WH-8.5", "WH-8.6", "WH-8.7", "WH-8.8", "WH-9.1", "WH-9.2", "WH-9.3", "WH-9.4", "WH-9.5", "WH-9.6", "WH-10.1", "WH-10.2", "WH-10.3", "WH-11.1", "WH-11.2", "WH-11.3", "WH-11.4", "WH-11.5", "WH-11.6", "WH-11.7", "WH-11.8", "WH-12.1", "WH-12.2", "WH-12.3", "WH-12.4", "WH-12.5", "WH-13.1", "WH-13.2", "WH-13.3"];
+
+function validarMetodologiaWeb(pasta, checklist, erros) {
+  const linhasGate = checklist.split(/\r?\n/);
+  const linhaF1408 = linhasGate.find((l) => /^\s*-\s*\[[xX]\]/.test(l) && /\bF14-08\b/.test(l));
+  const arquivo = path.join(pasta, "checklist-metodologia-web.md");
+  const existe = fs.existsSync(arquivo);
+  if (!linhaF1408) return 0; // marcador ausente já reprova acima
+  if (/\bAPLICADA\b/.test(linhaF1408) && !existe) {
+    erros.push("checklist-metodologia-web.md ausente na pasta da auditoria — F14-08 APLICADA cobra o checklist WH-1 a WH-13 preenchido (sem superfície web/API, F14-08 leva N/A justificado).");
+    return 0;
+  }
+  if (!existe) return 0; // F14-08 N/A justificado: template não exigido
+  let texto;
+  try { texto = fs.readFileSync(arquivo, "utf8"); }
+  catch (e) { erros.push(`Não foi possível ler checklist-metodologia-web.md: ${e.message}`); return 0; }
+  const linhas = texto.split(/\r?\n/);
+  const evidencias = new Map();
+  let marcados = 0;
+  for (const item of WH_ITENS) {
+    const re = new RegExp(`^\\s*-\\s*\\[[ xX]\\]\\s*${item.replace(".", "\\.")}\\b`);
+    const idx = linhas.findIndex((l) => re.test(l));
+    if (idx < 0) {
+      erros.push(`checklist-metodologia-web.md: item ${item} omitido — apagar item WH é omissão silenciosa.`);
+      continue;
+    }
+    const linha = linhas[idx];
+    const numero = idx + 1;
+    if (!/^\s*-\s*\[[xX]\]/.test(linha)) {
+      erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} não marcado (em branco).`);
+      continue;
+    }
+    marcados += 1;
+    if (/____/.test(linha)) {
+      erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} com placeholder ____ restante — veredito e evidência por preencher.`);
+      continue;
+    }
+    const mVer = linha.match(/veredito:\s*(APLICADA|N\/A|needs_validation)\b(.*?)\s*—\s*evidência:/i);
+    if (!mVer) {
+      erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} sem veredito escolhido (APLICADA, N/A justificado ou needs_validation com o fato que falta): "${linha.trim().slice(0, 120)}"`);
+    } else if (mVer[1].toUpperCase() !== "APLICADA") {
+      const justificativa = mVer[2].replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9 ]/g, "").trim();
+      if (justificativa.length < 20) {
+        erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} com ${mVer[1]} sem justificativa própria escrita depois do veredito.`);
+      }
+    }
+    const mEv = linha.match(/evidência:\s*(.+)$/i);
+    const evidencia = mEv ? mEv[1].trim() : "";
+    if (!mEv || evidencia.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]/g, "").length < 12) {
+      erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} sem evidência preenchida (âncora conferível ou busca registrada).`);
+    } else {
+      if (!/[/.:`0-9]/.test(evidencia)) {
+        erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} com evidência sem âncora: "${evidencia.slice(0, 80)}"`);
+      }
+      if (/^(ok|conferido|verificado|feito|sim|n\/a|aplicada)[.\s]*$/i.test(evidencia)) {
+        erros.push(`checklist-metodologia-web.md linha ${numero}: item ${item} com evidência genérica: "${evidencia.slice(0, 80)}"`);
+      }
+      const chave = evidencia.toLowerCase();
+      evidencias.set(chave, (evidencias.get(chave) || 0) + 1);
+    }
+  }
+  for (const [ev, n] of evidencias) {
+    if (n > 3) erros.push(`checklist-metodologia-web.md: evidência repetida ${n} vezes ("${ev.slice(0, 80)}") — copiar e colar não é cobertura WH.`);
+  }
+  return marcados;
+}
+
 function validarGate(pasta) {
   const erros = [];
   const checklist = lerArquivo(pasta, "checklist-uso-total.md", erros);
@@ -132,7 +205,7 @@ function validarGate(pasta) {
     const posicoes = new Map();
     for (const [chave, regex, nome] of SECOES) {
       const idx = linhas.findIndex((l) => regex.test(l));
-      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.7).`);
+      if (idx < 0) erros.push(`checklist-uso-total.md: seção obrigatória ausente — ${nome} (use o template v6.8).`);
       else posicoes.set(chave, idx);
     }
     const ordem = SECOES.map(([c]) => c).filter((c) => posicoes.has(c));
@@ -348,6 +421,9 @@ function validarGate(pasta) {
     }
   }
 
+  let itensWH = 0;
+  if (checklist !== null) itensWH = validarMetodologiaWeb(pasta, checklist, erros);
+
   // findings.json — enum, substância mínima, fingerprints únicos.
   const findings = lerArrayJson(pasta, "findings.json", erros);
   const fingerprints = new Map();
@@ -470,6 +546,7 @@ function validarGate(pasta) {
     erros,
     resumo: {
       checkboxesMarcados,
+      itensWH,
       perfil,
       findings: findings ? findings.length : null,
       unidadesLedger: ledger ? ledger.length : null,
@@ -479,7 +556,7 @@ function validarGate(pasta) {
 
 const AJUDA = [
   "Uso: node scripts/validate-gate.cjs <pasta-da-auditoria>",
-  "A pasta deve conter checklist-uso-total.md (preenchido), findings.json, coverage-ledger.json e estado-auditoria.json.",
+  "A pasta deve conter checklist-uso-total.md (preenchido), findings.json, coverage-ledger.json e estado-auditoria.json; com superfície web/API, também checklist-metodologia-web.md preenchido (WH-1 a WH-13).",
   "Exit 0 com PASS quando o gate de 25 seções está completo sem omissão silenciosa; exit 1 com FAIL e um motivo por linha.",
   LIMITE,
 ].join("\n");
@@ -522,4 +599,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { validarGate, MINIMOS_POR_SECAO, VERSAO_SKILL };
+module.exports = { validarGate, validarMetodologiaWeb, MINIMOS_POR_SECAO, WH_ITENS, VERSAO_SKILL };

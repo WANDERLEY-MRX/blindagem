@@ -1,5 +1,12 @@
 # CHANGELOG — blindagem
 
+## 6.8.0 (2027-01-01)
+
+- **Metodologia web WH-1 a WH-13:** o procedimento do capítulo 21 de *The Web Application Hacker's Handbook* (Stuttard e Pinto, 2ª ed., 2011), já citado na Fonte 14 como LC-05 e LC-06, vira checklist operacional em `templates/checklist-metodologia-web.md`: 13 frentes, 87 itens, um veredito e evidência por item, síntese própria sem texto copiado e itens de atualização marcados [2027]. Ref. 83, seção B3, expandida com o procedimento; gate seção 15 com a linha F14-08 desdobrada cobrando o template preenchido quando há superfície web/API (sem superfície, N/A justificado) e Erickson em linha própria; BP-01 apontando o template como ordem de execução.
+- **Validador cobra o checklist:** `validate-gate.cjs` reprova arquivo WH ausente com F14-08 aplicada, item WH omitido, sem veredito ou sem evidência, igual ao resto do gate. Testes plantando cada omissão WH reprovando e o template real preenchido passando.
+- **Benchmark de 7 alvos:** `target-07-logica-depuracao` prova a metodologia nova com falha de lógica em etapas e parâmetro de depuração exposto, classes que scanner sozinho costuma perder.
+- Números da versão: 15 fontes, Refs. 01–92, gate de 25 seções, benchmark de 7 alvos.
+
 ## 6.7.0 (2026-12-28)
 
 - **Fontes atualizadas contra os repositórios oficiais.** Fonte 1 Cloudflare recopiada no commit atual: 87 arquivos originais inertes com subpastas e manifesto SHA-256 conferido, textos novos de delegação, revisão de diff, defaults de framework, contexto da organização, threat model e revisão por unidade com linha própria no gate. Fonte 10 Claude-BugHunter recopiada: 483 arquivos, 88 skills, incluindo `hunt-crypto`. Fonte 12 com pins novos dos três scanners e quatro checagens novas no gate (F12-27 a F12-30): hooks/settings escondidos por nome, sandbox desligado em settings, taxonomia Cisco 2.2.0 e evasão em regra YARA de MCP.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-trigger.test.cjs - Testes do scripts/check-trigger.cjs (blindagem v6.7.0).
+// check-trigger.test.cjs - Testes do scripts/check-trigger.cjs (blindagem v6.8.0).
 // Rodar com: node scripts/check-trigger.test.cjs
 "use strict";
 const { test } = require("node:test");

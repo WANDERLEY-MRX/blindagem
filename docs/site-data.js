@@ -1,7 +1,7 @@
 // Gerado por tools/sync-site.cjs. Não edite manualmente.
 window.BLINDAGEM_DATA = {
   "name": "blindagem",
-  "version": "6.7.0",
+  "version": "6.8.0",
   "repository": "WANDERLEY-MRX/blindagem",
   "repositoryUrl": "https://github.com/WANDERLEY-MRX/blindagem",
   "landingUrl": "https://wanderley-mrx.github.io/blindagem/",
@@ -9,8 +9,8 @@ window.BLINDAGEM_DATA = {
   "sources": 15,
   "references": 93,
   "freshnessAnchors": 31,
-  "templates": 16,
+  "templates": 17,
   "scripts": 19,
   "examples": 5,
-  "benchmarkFiles": 36
+  "benchmarkFiles": 40
 };

@@ -130,7 +130,7 @@ for (const file of ownFiles.filter((name) => name.endsWith('.md'))) {
 
 // Coerência de números atuais (trava da auditoria de 2026-12-27): superfície atual
 // declara a versão da skill, 92 referências, gate de 25 seções e benchmark de
-// 6 alvos. Changelog e linha histórica rotulada (desde/histórico/título de
+// 7 alvos. Changelog e linha histórica rotulada (desde/histórico/título de
 // versão antiga) são a única exceção. Referências do método e alvos
 // sintéticos do benchmark ficam fora: são conteúdo, não declaração atual.
 const versionMatch = fs.existsSync(skillPath)
@@ -152,7 +152,7 @@ if (!versionMatch) {
     [/\b(?:21|22|23|24)\s+(?:seções|secoes|sections?)\b/, 'gate com número de seções velho'],
     [/\bgate de (?:21|22|23|24)\b/, 'gate com número de seções velho'],
     [/\b(?:21|22|23|24)-section\b/, 'gate com número de seções velho'],
-    [/\b5 alvos\b/, 'benchmark com número de alvos velho']
+    [/\b(?:5|6) alvos\b/, 'benchmark com número de alvos velho']
   ];
   const coherenceSkip = (rel) => rel === 'CHANGELOG.md'
     || rel === 'skills/blindagem/CHANGELOG.md'
@@ -175,7 +175,7 @@ if (!versionMatch) {
       const declaraAtual = /\b(hoje|atual|atualmente|current|today)\b/i.test(line);
       if (!declaraAtual && historical.test(line)) return;
       if (!declaraAtual && inScripts && historicalScript.test(line)) return;
-      // Igualdade, não só passado (v6.7.0): número futuro também é incoerência.
+      // Igualdade, não só passado: número futuro também é incoerência.
       for (const m of line.matchAll(/\b(\d+)\s+(?:numbered\s+)?(?:referências|referencias|references)\b/g)) {
         if (Number(m[1]) !== 92) errors.push(`contagem de referências divergente (${m[1]}, atual 92) em ${rel}:${idx + 1}`);
       }
@@ -186,7 +186,7 @@ if (!versionMatch) {
         if (Number(m[1]) !== 15) errors.push(`número de fontes divergente (${m[1]}, atual 15) em ${rel}:${idx + 1}`);
       }
       for (const m of line.matchAll(/\b(\d+)\s+alvos\b/g)) {
-        if (Number(m[1]) !== 6) errors.push(`benchmark com número de alvos divergente (${m[1]}, atual 6) em ${rel}:${idx + 1}`);
+        if (Number(m[1]) !== 7) errors.push(`benchmark com número de alvos divergente (${m[1]}, atual 7) em ${rel}:${idx + 1}`);
       }
       for (const m of line.matchAll(/\bv(\d+)\.(\d+)\.(\d+)\b/g)) {
         const v = [Number(m[1]), Number(m[2]), Number(m[3])];
